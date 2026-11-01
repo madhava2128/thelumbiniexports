@@ -12,10 +12,21 @@ export interface CompanyHeaderContent {
   intro: string;
 }
 
+export interface KeyStrengthItem {
+  title: string;
+  description: string;
+}
+
 export interface CompanyStoryContent {
   eyebrow: string;
+  tagline: string;
   heading: string;
   paragraphs: string[];
+  keyStrengthsHeading: string;
+  keyStrengths: KeyStrengthItem[];
+  commitmentHeading: string;
+  commitmentStatement: string;
+  motto: string;
   imageKey: ImageSlotKey;
 }
 
@@ -86,14 +97,47 @@ export const companyContent: CompanyPageContent = {
       "A dedicated granite cutting and polishing unit based in Elkathurthy, Hanamkonda District, Telangana. Established in 2023.",
   },
 
-  // 2. Our Story (strictly factual, 2 paragraphs)
+  // 2. Our Story / Background
   story: {
     eyebrow: "Our Background",
-    heading: "From Quarry Source to Finished Architectural Granite",
+    tagline: "Experience. Innovation. Quality. Trust.",
+    heading: "20+ Years of Manufacturing Excellence",
     paragraphs: [
-      "The Lumbini Exports was established in 2023 as a granite cutting and polishing unit located at Elkathurthy Village and Mandal in the Hanamkonda District of Telangana, India. Our operations supply building granite directly to builders, commercial developers, stone distributors, and overseas importers.",
-      "Operating from our dedicated facility, we process raw granite blocks quarried across South Indian stone belts. With multi-blade block sawing, precision dimensional sizing, and surface polishing handled at our unit, we offer reliable granite supply tailored to architectural project specifications.",
+      "With over 20 years of industry experience, THE LUMBINI EXPORTS is committed to delivering premium-quality granite products through advanced technology, skilled workmanship and reliable service.",
+      "Our advanced manufacturing facility, established in 2023 and powered by solar energy, reflects our commitment to modern technology and sustainable manufacturing.",
+      "Supported by a dedicated workforce and experienced technical team, we ensure consistent quality and customer satisfaction. With a strong dealer and distributor network, we proudly serve customers across India.",
     ],
+    keyStrengthsHeading: "Our Key Strengths",
+    keyStrengths: [
+      {
+        title: "20+ Years Experience",
+        description: "Proven industry knowledge and expertise.",
+      },
+      {
+        title: "Advanced Factory",
+        description: "Modern manufacturing facility established in 2023.",
+      },
+      {
+        title: "Solar Powered",
+        description: "Commitment to sustainable manufacturing.",
+      },
+      {
+        title: "Expert Team",
+        description: "Dedicated workforce and experienced technical professionals.",
+      },
+      {
+        title: "Customer Trust",
+        description: "Positive feedback and satisfied customers.",
+      },
+      {
+        title: "Market Presence",
+        description: "Strong dealer and distributor network serving customers across India.",
+      },
+    ],
+    commitmentHeading: "Our Commitment",
+    commitmentStatement:
+      "Quality in Every Product. Trust in Every Relationship. Excellence in Every Delivery.",
+    motto: "Your Trust Inspires Us. Your Satisfaction Drives Us.",
     imageKey: "company_unit_exterior",
   },
 

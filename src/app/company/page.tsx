@@ -88,18 +88,27 @@ export default function CompanyPage() {
         </Container>
       </Section>
 
-      {/* 2. Our Story (Ivory, 2 paragraphs maximum, factual) */}
+      {/* 2. Our Background & Excellence */}
       <Section background="ivory" spacing="spacious" className="border-b border-stone/20">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             {/* Story Copy */}
             <div className="lg:col-span-7 space-y-6">
-              <Eyebrow accent="gold" withLine>
-                {story.eyebrow}
-              </Eyebrow>
+              <div>
+                <Eyebrow accent="gold" withLine>
+                  {story.eyebrow}
+                </Eyebrow>
+                {story.tagline && (
+                  <p className="mt-2 text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-hover">
+                    {story.tagline}
+                  </p>
+                )}
+              </div>
+
               <Heading variant="section" as="h2" className="text-obsidian">
                 {story.heading}
               </Heading>
+
               <div className="space-y-4 type-body text-stone-grey-text text-base sm:text-lg leading-relaxed">
                 {story.paragraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
@@ -108,7 +117,7 @@ export default function CompanyPage() {
             </div>
 
             {/* Image Slot */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
               <div className="relative p-2 border border-stone/30 rounded-xs bg-ivory-surface shadow-sm">
                 <SiteImage
                   imageKey={story.imageKey}
@@ -121,6 +130,58 @@ export default function CompanyPage() {
               </div>
             </div>
           </div>
+
+          {/* Key Strengths Grid */}
+          {story.keyStrengths && story.keyStrengths.length > 0 && (
+            <div className="mt-14 pt-12 border-t border-stone/20 space-y-8">
+              <div className="max-w-xl">
+                <span className="type-label text-gold text-xs block mb-1 uppercase tracking-widest font-semibold">
+                  Core Capabilities
+                </span>
+                <Heading variant="product" as="h3" className="text-obsidian text-xl sm:text-2xl">
+                  {story.keyStrengthsHeading}
+                </Heading>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {story.keyStrengths.map((strength, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-xs border border-stone/25 bg-ivory-surface shadow-xs space-y-2 hover:border-gold/50 transition-colors"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-gold shrink-0" aria-hidden="true" />
+                      <h4 className="font-sans font-semibold text-obsidian text-sm sm:text-base">
+                        {strength.title}
+                      </h4>
+                    </div>
+                    <p className="type-body text-stone-grey-text text-xs sm:text-sm leading-relaxed pl-4">
+                      {strength.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Our Commitment Callout */}
+          {story.commitmentStatement && (
+            <div className="mt-10 rounded-xs border border-gold/30 bg-obsidian text-ivory p-6 sm:p-8 shadow-sm">
+              <div className="max-w-3xl mx-auto text-center space-y-3">
+                <span className="type-label text-gold text-xs uppercase tracking-widest font-semibold block">
+                  {story.commitmentHeading}
+                </span>
+                <p className="font-serif text-lg sm:text-2xl text-ivory font-normal leading-snug">
+                  &ldquo;{story.commitmentStatement}&rdquo;
+                </p>
+                {story.motto && (
+                  <p className="pt-2 text-xs sm:text-sm font-sans tracking-wide text-ivory/70 border-t border-gold/20 inline-block">
+                    <span className="font-semibold text-gold">The Lumbini Exports</span> &bull; {story.motto}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
         </Container>
       </Section>
 
