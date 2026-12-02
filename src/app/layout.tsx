@@ -97,6 +97,22 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${dmSans.variable} h-full antialiased`}
     >
+      <head>
+        {/* Google Tag (GTM-5PNHP4CZ) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5PNHP4CZ"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-ivory text-obsidian font-sans selection:bg-gold/25 selection:text-obsidian relative">
         {/* Accessible Skip to Content Link */}
         <a
