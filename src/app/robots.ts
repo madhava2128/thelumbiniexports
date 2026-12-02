@@ -1,19 +1,18 @@
 import type { MetadataRoute } from "next";
+import { getCanonicalBaseUrl, PRODUCTION_HOSTS } from "@/lib/routes";
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thelumbiniexports.in";
-  const isProduction =
-    siteUrl === "https://www.thelumbiniexports.in" ||
-    siteUrl === "https://thelumbiniexports.in";
+  const baseUrl = getCanonicalBaseUrl();
+  const isProductionDomain =
+    PRODUCTION_HOSTS.includes(baseUrl) && process.env.VERCEL_ENV !== "preview";
 
-  // Prevent staging/preview environments from being indexed
-  if (!isProduction && process.env.NODE_ENV === "production") {
+  // Disallow all crawling on staging, preview, or non-production hosts
+  if (!isProductionDomain) {
     return {
       rules: {
         userAgent: "*",
         disallow: "/",
       },
-      sitemap: `${siteUrl}/sitemap.xml`,
     };
   }
 
@@ -23,6 +22,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://www.thelumbiniexports.in/sitemap.xml",
+    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

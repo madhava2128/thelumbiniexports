@@ -15,6 +15,7 @@ export interface StoneItem {
   slug: string;
   name: string;
   category: StoneCategory;
+  lastUpdated?: string;
   metaTitle: string;
   metaDescription: string;
   shortDescription: string;
@@ -33,6 +34,7 @@ export const stones: StoneItem[] = [
     slug: "tan-brown",
     name: "Tan Brown",
     category: "Colour",
+    lastUpdated: "2026-12-02",
     metaTitle: "Tan Brown Granite | The Lumbini Exports",
     metaDescription:
       "Natural Tan Brown granite cut and polished in Hanamkonda, Telangana. Dark brown and black crystalline granite for countertops, flooring, and cladding.",
@@ -64,6 +66,7 @@ export const stones: StoneItem[] = [
     slug: "peacock-brown",
     name: "Peacock Brown",
     category: "Colour",
+    lastUpdated: "2026-12-02",
     metaTitle: "Peacock Brown Granite | The Lumbini Exports",
     metaDescription:
       "Peacock Brown natural granite cut and polished in Telangana. Dark brown and black crystalline granite for interior and exterior applications.",
@@ -95,6 +98,7 @@ export const stones: StoneItem[] = [
     slug: "royal-blue",
     name: "Royal Blue",
     category: "Colour",
+    lastUpdated: "2026-12-02",
     metaTitle: "Royal Blue Granite | The Lumbini Exports",
     metaDescription:
       "Deep blue and charcoal crystalline Royal Blue granite processed in Hanamkonda, Telangana. Slabs and cut-to-size formats for countertops and facades.",
@@ -126,6 +130,7 @@ export const stones: StoneItem[] = [
     slug: "safari-blue",
     name: "Safari Blue",
     category: "Colour",
+    lastUpdated: "2026-12-02",
     metaTitle: "Safari Blue Granite | The Lumbini Exports",
     metaDescription:
       "Cool blue-grey crystalline Safari Blue granite processed in Telangana. Uniform natural veining for contemporary flooring, vanity tops, and paving.",
@@ -157,6 +162,7 @@ export const stones: StoneItem[] = [
     slug: "honey-blue",
     name: "Honey Blue",
     category: "Colour",
+    lastUpdated: "2026-12-02",
     metaTitle: "Honey Blue Granite | The Lumbini Exports",
     metaDescription:
       "Balanced honey and blue-grey crystalline Honey Blue granite cut in Hanamkonda, Telangana. Calibrated slabs for feature walls and statement surfaces.",
@@ -188,6 +194,7 @@ export const stones: StoneItem[] = [
     slug: "lapotra",
     name: "Lapotra",
     category: "Finish",
+    lastUpdated: "2026-12-02",
     metaTitle: "Lapotra Anti-Skid Granite | The Lumbini Exports",
     metaDescription:
       "Textured Lapotra anti-skid granite finish produced in Hanamkonda, Telangana. Slip-resistant architectural surface for walkways, steps, and pool decks.",
@@ -219,6 +226,7 @@ export const stones: StoneItem[] = [
     slug: "flaming",
     name: "Flaming",
     category: "Finish",
+    lastUpdated: "2026-12-02",
     metaTitle: "Flamed Granite Finish | The Lumbini Exports",
     metaDescription:
       "Flame-torched Flaming granite finish processed in Hanamkonda, Telangana. Rugged non-slip textured granite slabs and paving for exterior architecture.",
