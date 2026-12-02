@@ -126,7 +126,11 @@ export default function GetQuotePage({ searchParams }: GetQuotePageProps) {
       </Section>
 
       {/* 2. Main Body: Form (Left) & Contact Card (Right) */}
-      <Section background="ivory" spacing="spacious">
+      <Section
+        background="ivory"
+        spacing="spacious"
+        className="overflow-x-clip overflow-y-visible"
+      >
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Column: Quote Form */}
