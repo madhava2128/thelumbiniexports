@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Container, Logo, Divider } from "@/components/ui";
 import { siteConfig } from "@/content/site";
 import { footerNav } from "@/content/nav";
-import { CopyrightYear } from "./CopyrightYear";
 
 /**
  * Global Footer Component for The Lumbini Exports.
@@ -222,9 +221,7 @@ export function Footer() {
         {/* Bottom bar with legal & copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/65">
           <p>
-            &copy; {siteConfig.establishedYear}&ndash;
-            <CopyrightYear initialYear={new Date().getFullYear()} /> {siteConfig.name}. All rights
-            reserved.
+            &copy; 2026 {siteConfig.name}. All rights reserved.
           </p>
 
           <nav aria-label="Legal and site map links" className="flex flex-wrap items-center gap-6">

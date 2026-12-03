@@ -1,0 +1,55 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "The Lumbini Exports",
+    "legalName": "The Lumbini Exports",
+    "url": "https://www.thelumbiniexports.in",
+    "logo": "https://www.thelumbiniexports.in/brand/logo.png",
+    "foundingDate": "2023",
+    "email": "thelumbiniexports@gmail.com",
+    "telephone": "+91 99082 97199",
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "SyNo 882 B2/2/1/2 882/B1/1",
+        "addressLocality": "Elkathurthy Mandal",
+        "addressRegion": "Telangana",
+        "postalCode": "505476",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "H.No. 2-8-14/301, Waddepally",
+        "addressLocality": "Waddepally, Hanamkonda",
+        "addressRegion": "Telangana",
+        "addressCountry": "IN"
+      }
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+91 99082 97199",
+        "contactType": "sales",
+        "areaServed": [
+          "IN",
+          "AE",
+          "US",
+          "GB",
+          "AU"
+        ],
+        "availableLanguage": [
+          "English",
+          "Telugu",
+          "Hindi"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "The Lumbini Exports",
+    "url": "https://www.thelumbiniexports.in"
+  }
+]

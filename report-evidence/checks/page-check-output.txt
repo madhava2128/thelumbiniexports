@@ -1,0 +1,144 @@
+
+======================================================
+SEO & Crawler Verification Suite
+Target: http://localhost:3000
+======================================================
+
+✅ [PASS] /
+   - H1: "Granite cutting and polishing in Hanamkonda."
+   - Title (51 chars): "Granite Exporter in Telangana | The Lumbini Exports"
+   - Meta Description (147 chars): "Granite cutting, polishing and export in Hanamkonda, Telangana. Tan Brown, Peacock Brown, Royal Blue, Safari Blue, Honey Blue, Lapotra and Flaming."
+   - Canonical: "https://www.thelumbiniexports.in"
+   - Images: 14 verified | Word count: 574 words | JSON-LD blocks: 1
+✅ [PASS] /company
+   - H1: "About The Lumbini Exports"
+   - Title (54 chars): "About The Lumbini Exports | Granite Unit in Hanamkonda"
+   - Meta Description (150 chars): "Learn about The Lumbini Exports, established in 2023 in Elkathurthy, Hanamkonda, Telangana. Architectural granite cutting, polishing, and export unit."
+   - Canonical: "https://www.thelumbiniexports.in/company"
+   - Images: 4 verified | Word count: 633 words | JSON-LD blocks: 1
+✅ [PASS] /collection
+   - H1: "Granite Collection"
+   - Title (40 chars): "Granite Collection | The Lumbini Exports"
+   - Meta Description (149 chars): "Indian granite collection: Tan Brown, Peacock Brown, Royal Blue, Safari Blue, Honey Blue, plus Lapotra anti-skid and flamed Flaming granite finishes."
+   - Canonical: "https://www.thelumbiniexports.in/collection"
+   - Images: 9 verified | Word count: 371 words | JSON-LD blocks: 2
+✅ [PASS] /collection?category=colour
+   - H1: "Granite Collection"
+   - Title (40 chars): "Granite Collection | The Lumbini Exports"
+   - Meta Description (149 chars): "Indian granite collection: Tan Brown, Peacock Brown, Royal Blue, Safari Blue, Honey Blue, plus Lapotra anti-skid and flamed Flaming granite finishes."
+   - Canonical: "https://www.thelumbiniexports.in/collection"
+   - Images: 7 verified | Word count: 344 words | JSON-LD blocks: 2
+✅ [PASS] /collection?category=finish
+   - H1: "Granite Collection"
+   - Title (40 chars): "Granite Collection | The Lumbini Exports"
+   - Meta Description (149 chars): "Indian granite collection: Tan Brown, Peacock Brown, Royal Blue, Safari Blue, Honey Blue, plus Lapotra anti-skid and flamed Flaming granite finishes."
+   - Canonical: "https://www.thelumbiniexports.in/collection"
+   - Images: 4 verified | Word count: 265 words | JSON-LD blocks: 2
+✅ [PASS] /collection/tan-brown
+   - H1: "Tan Brown"
+   - Title (39 chars): "Tan Brown Granite | The Lumbini Exports"
+   - Meta Description (150 chars): "Natural Tan Brown granite cut and polished in Hanamkonda, Telangana. Dark brown and black crystalline granite for countertops, flooring, and cladding."
+   - Canonical: "https://www.thelumbiniexports.in/collection/tan-brown"
+   - Images: 13 verified | Word count: 601 words | JSON-LD blocks: 2
+✅ [PASS] /collection/peacock-brown
+   - H1: "Peacock Brown"
+   - Title (43 chars): "Peacock Brown Granite | The Lumbini Exports"
+   - Meta Description (141 chars): "Peacock Brown natural granite cut and polished in Telangana. Dark brown and black crystalline granite for interior and exterior applications."
+   - Canonical: "https://www.thelumbiniexports.in/collection/peacock-brown"
+   - Images: 13 verified | Word count: 609 words | JSON-LD blocks: 2
+✅ [PASS] /collection/royal-blue
+   - H1: "Royal Blue"
+   - Title (40 chars): "Royal Blue Granite | The Lumbini Exports"
+   - Meta Description (148 chars): "Deep blue and charcoal crystalline Royal Blue granite processed in Hanamkonda, Telangana. Slabs and cut-to-size formats for countertops and facades."
+   - Canonical: "https://www.thelumbiniexports.in/collection/royal-blue"
+   - Images: 13 verified | Word count: 594 words | JSON-LD blocks: 2
+✅ [PASS] /collection/safari-blue
+   - H1: "Safari Blue"
+   - Title (41 chars): "Safari Blue Granite | The Lumbini Exports"
+   - Meta Description (146 chars): "Cool blue-grey crystalline Safari Blue granite processed in Telangana. Uniform natural veining for contemporary flooring, vanity tops, and paving."
+   - Canonical: "https://www.thelumbiniexports.in/collection/safari-blue"
+   - Images: 13 verified | Word count: 592 words | JSON-LD blocks: 2
+✅ [PASS] /collection/honey-blue
+   - H1: "Honey Blue"
+   - Title (40 chars): "Honey Blue Granite | The Lumbini Exports"
+   - Meta Description (148 chars): "Balanced honey and blue-grey crystalline Honey Blue granite cut in Hanamkonda, Telangana. Calibrated slabs for feature walls and statement surfaces."
+   - Canonical: "https://www.thelumbiniexports.in/collection/honey-blue"
+   - Images: 13 verified | Word count: 593 words | JSON-LD blocks: 2
+✅ [PASS] /collection/lapotra
+   - H1: "Lapotra"
+   - Title (47 chars): "Lapotra Anti-Skid Granite | The Lumbini Exports"
+   - Meta Description (150 chars): "Textured Lapotra anti-skid granite finish produced in Hanamkonda, Telangana. Slip-resistant architectural surface for walkways, steps, and pool decks."
+   - Canonical: "https://www.thelumbiniexports.in/collection/lapotra"
+   - Images: 13 verified | Word count: 568 words | JSON-LD blocks: 2
+✅ [PASS] /collection/flaming
+   - H1: "Flaming"
+   - Title (43 chars): "Flamed Granite Finish | The Lumbini Exports"
+   - Meta Description (149 chars): "Flame-torched Flaming granite finish processed in Hanamkonda, Telangana. Rugged non-slip textured granite slabs and paving for exterior architecture."
+   - Canonical: "https://www.thelumbiniexports.in/collection/flaming"
+   - Images: 13 verified | Word count: 553 words | JSON-LD blocks: 2
+✅ [PASS] /infrastructure
+   - H1: "Granite Processing Unit &amp; Facilities"
+   - Title (62 chars): "Granite Processing Unit &amp; Facilities | The Lumbini Exports"
+   - Meta Description (147 chars): "Granite cutting unit in Elkathurthy, Hanamkonda, Telangana: 14-blade multi-cutters, 20-head line polishers, stockyards, and rooftop solar facility."
+   - Canonical: "https://www.thelumbiniexports.in/infrastructure"
+   - Images: 12 verified | Word count: 461 words | JSON-LD blocks: 1
+✅ [PASS] /get-quote
+   - H1: "Request a Quote"
+   - Title (45 chars): "Request a Granite Quote | The Lumbini Exports"
+   - Meta Description (145 chars): "Request direct factory quotations on natural Indian granite slabs, tiles, and cut-to-size project orders from our Hanamkonda processing facility."
+   - Canonical: "https://www.thelumbiniexports.in/get-quote"
+   - Images: 2 verified | Word count: 513 words | JSON-LD blocks: 1
+✅ [PASS] /get-quote?stone=tan-brown&finish=Polished
+   - H1: "Request a Quote"
+   - Title (45 chars): "Request a Granite Quote | The Lumbini Exports"
+   - Meta Description (145 chars): "Request direct factory quotations on natural Indian granite slabs, tiles, and cut-to-size project orders from our Hanamkonda processing facility."
+   - Canonical: "https://www.thelumbiniexports.in/get-quote"
+   - Images: 2 verified | Word count: 513 words | JSON-LD blocks: 1
+✅ [PASS] /terms
+   - H1: "Terms &amp; Conditions"
+   - Title (44 chars): "Terms &amp; Conditions | The Lumbini Exports"
+   - Meta Description (143 chars): "Terms and conditions governing quotation requests, natural stone variations, and supply contracts with The Lumbini Exports in Telangana, India."
+   - Canonical: "https://www.thelumbiniexports.in/terms"
+   - Images: 2 verified | Word count: 890 words | JSON-LD blocks: 1
+✅ [PASS] /privacy
+   - H1: "Privacy Policy"
+   - Title (36 chars): "Privacy Policy | The Lumbini Exports"
+   - Meta Description (135 chars): "Privacy policy detailing how The Lumbini Exports handles commercial inquiry information and communications for granite supply requests."
+   - Canonical: "https://www.thelumbiniexports.in/privacy"
+   - Images: 2 verified | Word count: 712 words | JSON-LD blocks: 1
+
+--- Verifying All Internal Links (23 unique targets) ---
+
+--- Verifying Removed Routes Return HTTP 404 ---
+✅ [PASS] Removed route /collection/imperial-pink correctly returns HTTP 404
+✅ [PASS] Removed route /collection/imperial-pink-granite correctly returns HTTP 404
+✅ [PASS] Removed route /collection/marble correctly returns HTTP 404
+✅ [PASS] Removed route /collection/basalt-stone correctly returns HTTP 404
+✅ [PASS] Removed route /non-existent-random-route correctly returns HTTP 404
+
+======================================================
+Summary of Checked Pages:
+┌─────────┬──────────────────────────────────────────────┬────────┬────────────────────────────────────────────────┬─────────────┬────────────┬───────┬────────┬─────────────────────────────────────────────────────────────┐
+│ (index) │ Route                                        │ Status │ H1                                             │ TitleLength │ DescLength │ Words │ Images │ Canonical                                                   │
+├─────────┼──────────────────────────────────────────────┼────────┼────────────────────────────────────────────────┼─────────────┼────────────┼───────┼────────┼─────────────────────────────────────────────────────────────┤
+│ 0       │ '/'                                          │ 'PASS' │ 'Granite cutting and polishing in Hanamkonda.' │ 51          │ 147        │ 574   │ 14     │ 'https://www.thelumbiniexports.in'                          │
+│ 1       │ '/company'                                   │ 'PASS' │ 'About The Lumbini Exports'                    │ 54          │ 150        │ 633   │ 4      │ 'https://www.thelumbiniexports.in/company'                  │
+│ 2       │ '/collection'                                │ 'PASS' │ 'Granite Collection'                           │ 40          │ 149        │ 371   │ 9      │ 'https://www.thelumbiniexports.in/collection'               │
+│ 3       │ '/collection?category=colour'                │ 'PASS' │ 'Granite Collection'                           │ 40          │ 149        │ 344   │ 7      │ 'https://www.thelumbiniexports.in/collection'               │
+│ 4       │ '/collection?category=finish'                │ 'PASS' │ 'Granite Collection'                           │ 40          │ 149        │ 265   │ 4      │ 'https://www.thelumbiniexports.in/collection'               │
+│ 5       │ '/collection/tan-brown'                      │ 'PASS' │ 'Tan Brown'                                    │ 39          │ 150        │ 601   │ 13     │ 'https://www.thelumbiniexports.in/collection/tan-brown'     │
+│ 6       │ '/collection/peacock-brown'                  │ 'PASS' │ 'Peacock Brown'                                │ 43          │ 141        │ 609   │ 13     │ 'https://www.thelumbiniexports.in/collection/peacock-brown' │
+│ 7       │ '/collection/royal-blue'                     │ 'PASS' │ 'Royal Blue'                                   │ 40          │ 148        │ 594   │ 13     │ 'https://www.thelumbiniexports.in/collection/royal-blue'    │
+│ 8       │ '/collection/safari-blue'                    │ 'PASS' │ 'Safari Blue'                                  │ 41          │ 146        │ 592   │ 13     │ 'https://www.thelumbiniexports.in/collection/safari-blue'   │
+│ 9       │ '/collection/honey-blue'                     │ 'PASS' │ 'Honey Blue'                                   │ 40          │ 148        │ 593   │ 13     │ 'https://www.thelumbiniexports.in/collection/honey-blue'    │
+│ 10      │ '/collection/lapotra'                        │ 'PASS' │ 'Lapotra'                                      │ 47          │ 150        │ 568   │ 13     │ 'https://www.thelumbiniexports.in/collection/lapotra'       │
+│ 11      │ '/collection/flaming'                        │ 'PASS' │ 'Flaming'                                      │ 43          │ 149        │ 553   │ 13     │ 'https://www.thelumbiniexports.in/collection/flaming'       │
+│ 12      │ '/infrastructure'                            │ 'PASS' │ 'Granite Processing Unit &amp; Facilities'     │ 62          │ 147        │ 461   │ 12     │ 'https://www.thelumbiniexports.in/infrastructure'           │
+│ 13      │ '/get-quote'                                 │ 'PASS' │ 'Request a Quote'                              │ 45          │ 145        │ 513   │ 2      │ 'https://www.thelumbiniexports.in/get-quote'                │
+│ 14      │ '/get-quote?stone=tan-brown&finish=Polished' │ 'PASS' │ 'Request a Quote'                              │ 45          │ 145        │ 513   │ 2      │ 'https://www.thelumbiniexports.in/get-quote'                │
+│ 15      │ '/terms'                                     │ 'PASS' │ 'Terms &amp; Conditions'                       │ 44          │ 143        │ 890   │ 2      │ 'https://www.thelumbiniexports.in/terms'                    │
+│ 16      │ '/privacy'                                   │ 'PASS' │ 'Privacy Policy'                               │ 36          │ 135        │ 712   │ 2      │ 'https://www.thelumbiniexports.in/privacy'                  │
+└─────────┴──────────────────────────────────────────────┴────────┴────────────────────────────────────────────────┴─────────────┴────────────┴───────┴────────┴─────────────────────────────────────────────────────────────┘
+Total Failures: 0
+======================================================
+

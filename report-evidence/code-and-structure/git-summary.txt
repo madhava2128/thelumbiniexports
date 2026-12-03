@@ -1,0 +1,20 @@
+GIT REPOSITORY SUMMARY
+============================================================
+Active Branch: main
+Total Commits: 10
+Tracked Files: 223
+============================================================
+
+COMMIT HISTORY (git log --oneline):
+------------------------------------------------------------
+872275c feat(verify): attach completion certificate for DOLI ABHINAVA SAI (TLE-INT-2026-005)
+7e4cecd feat(verify): add intern credential for DOLI ABHINAVA SAI (TLE-INT-2026-005)
+3048313 fix(verify): resolve PDF preview and serving in production deployment
+a609374 fix(verify): replace corrected offer letter PDFs and fix PDF iframe viewer
+028eaf2 feat(verify): add completion certificate PDFs for all credentials
+38d4bb2 feat(verify): add internship verification records and offer letter documents
+e1c461c feat: scaffold initial Next.js project structure with design system, static content, and stone collection catalog
+2aaf73a feat: add peacock-brown granite, SEO meta, schema, and UI enhancements
+877fb42 Update product collection to real granite range, integrate real photos, and remove pending text
+3cd9277 Initial commit: The Lumbini Exports website
+============================================================

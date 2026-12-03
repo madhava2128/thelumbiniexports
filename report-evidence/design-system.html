@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Lumbini Exports - Design System & Brand Guidelines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #252827;
+      --gold: #B89555;
+      --ivory: #F3F0E8;
+      --sage: #53645A;
+      --stone: #777C7D;
+      --stone-text: #4F5455;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--ivory);
+      color: var(--obsidian);
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      padding: 48px;
+      line-height: 1.5;
+    }
+    .header {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      padding: 36px 40px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 38px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(119, 124, 125, 0.25);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(37, 40, 39, 0.04);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      color: var(--obsidian);
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(119, 124, 125, 0.2);
+      padding-bottom: 8px;
+    }
+    .color-swatches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .swatch {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(37, 40, 39, 0.1);
+    }
+    .swatch-color {
+      height: 72px;
+      width: 100%;
+    }
+    .swatch-info {
+      padding: 10px 12px;
+      background: #ffffff;
+      font-size: 12px;
+    }
+    .swatch-name {
+      font-weight: 700;
+      color: var(--obsidian);
+      margin-bottom: 2px;
+    }
+    .swatch-hex {
+      font-family: monospace;
+      color: var(--stone-text);
+      font-size: 11px;
+    }
+    .type-sample {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed rgba(119, 124, 125, 0.2);
+    }
+    .type-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .type-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--obsidian);
+    }
+    .type-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--stone-text);
+      line-height: 1.6;
+    }
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--obsidian);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 4px;
+      border: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-charcoal {
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 4px;
+      border: 1px solid var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand-eyebrow">Brand Design System &amp; Visual Tokens</div>
+      <div class="brand-title">The Lumbini Exports</div>
+    </div>
+    <div style="text-align: right; font-size: 13px; color: #b89555;">
+      <div>Hanamkonda, Telangana &bull; Natural Granite</div>
+      <div>Established 2023</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2 class="section-title">Colour Tokens &amp; Distribution</h2>
+      <div class="color-swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #252827;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Obsidian Charcoal</div>
+            <div class="swatch-hex">#252827 &bull; 25%</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #B89555;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Antique Gold</div>
+            <div class="swatch-hex">#B89555 &bull; 5%</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #F3F0E8;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Ivory Stone</div>
+            <div class="swatch-hex">#F3F0E8 &bull; 60%</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #53645A;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Granite Sage</div>
+            <div class="swatch-hex">#53645A &bull; 5%</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #777C7D;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Stone Grey</div>
+            <div class="swatch-hex">#777C7D &bull; 5%</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #4F5455;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Accessible Grey Text</div>
+            <div class="swatch-hex">#4F5455 &bull; AA &gt; 4.5:1</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 24px; font-size: 13px; color: #4F5455; line-height: 1.6;">
+        <strong>Hierarchy Rule:</strong> 60% Ivory Stone light surfaces, 25% Charcoal contrast anchors, 10% Stone neutrals, and 5% Antique Gold premium accents.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Typography &amp; Core Components</h2>
+      <div class="type-sample">
+        <div class="type-label">Display Font &bull; Cormorant Garamond</div>
+        <div class="type-display">Architectural Natural Granite Sourced from Telangana</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-label">Body &amp; UI Font &bull; DM Sans</div>
+        <div class="type-body">Direct quarry sourcing, gangsaw cutting precision, multi-head polishing, and rigorous export container calibration.</div>
+      </div>
+      <div class="type-label">Interactive Components</div>
+      <div class="btn-row">
+        <button class="btn-gold">Request Quotation</button>
+        <button class="btn-charcoal">View Collection</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

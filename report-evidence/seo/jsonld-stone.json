@@ -1,0 +1,43 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Tan Brown Granite",
+    "description": "Tan Brown is a natural granite characterised by its dark brown and black background accented with rich mineral crystals. Processed at our Elkathurthy facility into polished slabs and calibrated tiles, it is commonly specified for kitchen countertops, interior flooring, wall cladding, and exterior steps.",
+    "image": "https://www.thelumbiniexports.in/images/stones/tan-brown/main.webp",
+    "category": "Natural Granite - Colour",
+    "brand": {
+      "@type": "Brand",
+      "name": "The Lumbini Exports"
+    },
+    "manufacturer": {
+      "@type": "Organization",
+      "name": "The Lumbini Exports",
+      "url": "https://www.thelumbiniexports.in"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.thelumbiniexports.in/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Collection",
+        "item": "https://www.thelumbiniexports.in/collection"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Tan Brown",
+        "item": "https://www.thelumbiniexports.in/collection/tan-brown"
+      }
+    ]
+  }
+]

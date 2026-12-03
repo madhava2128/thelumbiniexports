@@ -1,0 +1,94 @@
+src/
+├── app/
+│   ├── api
+│   ├── apple-icon.png
+│   ├── collection
+│   ├── company
+│   ├── error.tsx
+│   ├── favicon.ico
+│   ├── get-quote
+│   ├── globals.css
+│   ├── icon.png
+│   ├── infrastructure
+│   ├── layout.tsx
+│   ├── manifest.ts
+│   ├── not-found.tsx
+│   ├── opengraph-image.png
+│   ├── page.tsx
+│   ├── privacy
+│   ├── robots.ts
+│   ├── sitemap.ts
+│   ├── terms
+│   ├── twitter-image.png
+│   ├── verify
+├── components/
+│   ├── collection/
+│   │   ├── StoneCard.tsx
+│   │   ├── StoneGallery.tsx
+│   │   ├── StoneQuotePanel.tsx
+│   │   ├── StoneSpecTable.tsx
+│   │   ├── index.ts
+│   ├── infrastructure/
+│   │   ├── InfrastructureCard.tsx
+│   │   ├── InfrastructureSubNav.tsx
+│   │   ├── index.ts
+│   ├── layout/
+│   │   ├── CopyrightYear.tsx
+│   │   ├── FloatingWhatsApp.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Header.tsx
+│   │   ├── MobileNav.tsx
+│   │   ├── index.ts
+│   ├── legal/
+│   │   ├── LegalPageLayout.tsx
+│   │   ├── index.ts
+│   ├── quote/
+│   │   ├── QuoteContactCard.tsx
+│   │   ├── QuoteForm.tsx
+│   │   ├── index.ts
+│   ├── sections/
+│   │   ├── HomeAboutTeaser.tsx
+│   │   ├── HomeClosingCta.tsx
+│   │   ├── HomeFeaturedStones.tsx
+│   │   ├── HomeHero.tsx
+│   │   ├── HomeHowWeWork.tsx
+│   │   ├── HomePillars.tsx
+│   │   ├── index.ts
+│   ├── seo/
+│   │   ├── JsonLd.tsx
+│   ├── ui/
+│   │   ├── Button.tsx
+│   │   ├── Container.tsx
+│   │   ├── Divider.tsx
+│   │   ├── Eyebrow.tsx
+│   │   ├── Heading.tsx
+│   │   ├── Logo.tsx
+│   │   ├── MetallicPaint.tsx
+│   │   ├── Section.tsx
+│   │   ├── SiteImage.tsx
+│   │   ├── index.ts
+│   │   ├── logo.svg
+│   ├── verify/
+│   │   ├── CertificatePreview.tsx
+│   │   ├── CompletedWork.tsx
+│   │   ├── CredentialActions.tsx
+│   │   ├── InternshipDetails.tsx
+│   │   ├── OfferLetterPreview.tsx
+│   │   ├── VerificationExplanation.tsx
+│   │   ├── VerificationHeader.tsx
+│   │   ├── index.ts
+├── content/
+│   ├── company.ts
+│   ├── home.ts
+│   ├── images.ts
+│   ├── infrastructure.ts
+│   ├── legal.ts
+│   ├── nav.ts
+│   ├── quote-options.ts
+│   ├── site.ts
+│   ├── stones.ts
+├── lib/
+│   ├── credential-service.ts
+│   ├── credential-types.ts
+│   ├── quote-schema.ts
+│   ├── utils.ts

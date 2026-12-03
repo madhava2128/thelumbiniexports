@@ -1,0 +1,31 @@
+============================================================
+NEW GRANITE QUOTE REQUEST - THE LUMBINI EXPORTS
+============================================================
+
+CLIENT & CONTACT DETAILS:
+------------------------------------------------------------
+Name:             Sample Buyer
+Company:          Sample Trading Co.
+Email:            sample@example.com
+Phone / WhatsApp: +1 555 019 2834
+Country:          Sample Country
+
+GRANITE SPECIFICATIONS:
+------------------------------------------------------------
+Granite Variety:  Tan Brown
+Surface Finish:   Polished
+Quantity:         500 Square Metres (sq m)
+Thickness:        20 mm - Standard international export thickness for countertops and wall cladding
+Cut / Format:     Gangsaw Slabs (approx. 280-320 cm x 160-200 cm)
+Delivery Terms:   FOB - Free on Board (Indian port)
+Destination:       Port of Sample City
+
+PROJECT NOTES & MESSAGE:
+------------------------------------------------------------
+Please provide a CIF and FOB quotation for 500 sqm of 20mm polished Tan Brown gangsaw slabs. Include container loading details, packing specifications, and lead time to dispatch.
+
+METADATA:
+------------------------------------------------------------
+Submission Time:  2026-11-01T13:00:00.000Z
+Sender IP:        127.0.0.1
+============================================================
