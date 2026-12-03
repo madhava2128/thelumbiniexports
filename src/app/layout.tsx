@@ -56,17 +56,25 @@ export const metadata: Metadata = {
       "Granite cutting, polishing and export in Hanamkonda, Telangana. Tan Brown, Peacock Brown, Royal Blue, Safari Blue, Honey Blue, Lapotra and Flaming.",
     images: ["/images/og-default.jpg"],
   },
-  robots: {
-    index: isProduction,
-    follow: isProduction,
-    googleBot: {
-      index: isProduction,
-      follow: isProduction,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: isProduction
+    ? {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      }
+    : {
+        index: false,
+        follow: false,
+      },
   icons: {
     icon: [
       { url: "/brand/favicon.png", type: "image/png" },

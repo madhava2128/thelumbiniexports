@@ -59,7 +59,7 @@ export function StoneGallery({ imageKeys, stoneName }: StoneGalleryProps) {
   return (
     <div className="space-y-4">
       {/* Main Image Frame with Enlarge Action */}
-      <div className="relative group overflow-hidden rounded-xs border border-stone/25 bg-obsidian shadow-sm">
+      <figure className="relative group overflow-hidden rounded-xs border border-stone/25 bg-obsidian shadow-sm">
         <div
           onClick={() => setIsLightboxOpen(true)}
           className="cursor-zoom-in relative block"
@@ -96,7 +96,11 @@ export function StoneGallery({ imageKeys, stoneName }: StoneGalleryProps) {
             <span>Enlarge</span>
           </button>
         </div>
-      </div>
+        <figcaption className="px-4 py-2 bg-ivory-surface border-t border-stone/20 text-xs font-sans text-stone-grey-text">
+          {stoneName} Granite &mdash;{" "}
+          {galleryItems.find((item) => item.key === selectedKey)?.label || "Photograph"}
+        </figcaption>
+      </figure>
 
       {/* Accessible Thumbnail Row */}
       <div

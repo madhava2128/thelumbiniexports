@@ -55,7 +55,7 @@ export const infrastructureSections: InfrastructureSection[] = [
     eyebrow: "Processing Machinery",
     heading: "Machines",
     intro:
-      "Our processing unit in Elkathurthy operates block sawing, multi-blade cutting, and continuous line polishing equipment for natural granite.",
+      "The Lumbini Exports processing unit in Elkathurthy, Hanamkonda, Telangana operates block sawing, multi-blade cutting, and continuous line polishing machinery for natural granite.",
     cards: [
       {
         id: "multi-cutter",
@@ -87,7 +87,7 @@ export const infrastructureSections: InfrastructureSection[] = [
     eyebrow: "Unit Grounds & Operations",
     heading: "Operations & Facilities",
     intro:
-      "Located at Elkathurthy Mandal, Hanamkonda District, our unit coordinates raw granite block staging, covered processing, and dimensional sorting.",
+      "Located at Elkathurthy Mandal in Hanamkonda, Telangana, The Lumbini Exports coordinates raw granite block staging, covered processing, and dimensional sorting.",
     cards: [
       {
         id: "raw-material-yard",
@@ -114,7 +114,7 @@ export const infrastructureSections: InfrastructureSection[] = [
         id: "rooftop-solar",
         sideHeading: "Rooftop solar",
         description:
-          "Solar panels installed on the roof of our factory.",
+          "Solar panels installed on The Lumbini Exports factory roof in Elkathurthy, Hanamkonda, Telangana.",
         imageKey: "infra_rooftop_solar",
       },
     ],
@@ -158,14 +158,14 @@ export const infrastructureContent: InfrastructurePageContent = {
     eyebrow: "Processing Unit & Operations",
     title: "Granite Processing Unit & Facilities",
     intro:
-      "A dedicated granite cutting and polishing facility in Elkathurthy Mandal, Hanamkonda District, equipped for architectural supply and global container export.",
+      "Infrastructure overview of The Lumbini Exports granite cutting and polishing unit in Elkathurthy, Hanamkonda, Telangana.",
   },
   sections: infrastructureSections,
   closingCta: {
     eyebrow: "Direct Factory Supply",
     headline: "Need Custom Dimensions or Bulk Stone Supply?",
     description:
-      "Our processing unit fabricates slabs, tiles, and raw blocks to project cutting lists. Submit your specifications for a prompt quotation.",
+      "The Lumbini Exports processing unit in Hanamkonda, Telangana fabricates slabs, tiles, and raw blocks to project cutting lists.",
     primaryCta: {
       label: "Request a Quote",
       href: "/get-quote",

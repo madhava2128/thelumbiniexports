@@ -20,7 +20,7 @@ export function QuoteContactCard() {
             Factory &amp; Sales Contact
           </h2>
           <p className="type-body text-stone-grey-text text-xs sm:text-sm mt-1 leading-relaxed">
-            Our estimation team at Elkathurthy reviews cutting schedules and issues itemized FOB/CIF quotations within 24&ndash;48 business hours.
+            The Lumbini Exports estimation team in Elkathurthy, Hanamkonda, Telangana reviews cutting schedules and issues itemized FOB/CIF quotations within 24&ndash;48 business hours.
           </p>
         </div>
 

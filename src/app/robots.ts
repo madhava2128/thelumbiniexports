@@ -57,18 +57,19 @@ export default function robots(): MetadataRoute.Robots {
 
   const uniqueCrawlers = Array.from(new Set(ALLOWED_CRAWLERS));
   const sitemapHost = getProductionWwwHost();
+  const disallowPaths = ["/api/", "/collection?category=", "/get-quote?"];
 
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: disallowPaths,
       },
       ...uniqueCrawlers.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: ["/api/"],
+        disallow: disallowPaths,
       })),
     ],
     sitemap: `${sitemapHost}/sitemap.xml`,

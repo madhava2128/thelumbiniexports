@@ -7,7 +7,7 @@ import { getPublicRoutes, type PublicRoute } from "@/lib/routes";
 export const metadata: Metadata = {
   title: "Site Map | The Lumbini Exports",
   description:
-    "Browse all pages on The Lumbini Exports website, including company background, natural granite colours and finishes, processing facilities, and quotation requests.",
+    "Browse all pages on The Lumbini Exports website, including granite colours, finishes, processing unit details, and quote requests.",
   alternates: {
     canonical: "/site-map",
   },
@@ -88,7 +88,7 @@ export default function SiteMapPage() {
               Site Map
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
-              Explore every public page across The Lumbini Exports website, organized by section and granite variety.
+              Site Map for The Lumbini Exports in Hanamkonda, Telangana, listing every public page across company background, granite varieties, processing facilities, and legal notices.
             </p>
           </div>
         </Container>

@@ -14,7 +14,9 @@ import {
   StoneGallery,
   StoneSpecTable,
   StoneQuotePanel,
+  StoneQuoteNavButton,
 } from "@/components/collection";
+import { imageSlots } from "@/content/images";
 import { stones, getStoneBySlug } from "@/content/stones";
 import {
   JsonLd,
@@ -44,6 +46,8 @@ export async function generateMetadata({
 
   const title = stone.metaTitle;
   const description = stone.metaDescription;
+  const mainSlot = imageSlots[stone.imageKeys.main];
+  const ogImageUrl = mainSlot?.src || "/images/og-default.jpg";
 
   return {
     title,
@@ -57,10 +61,10 @@ export async function generateMetadata({
       url: `/collection/${stone.slug}`,
       images: [
         {
-          url: `/images/stones/${stone.slug}/main.webp`,
+          url: ogImageUrl,
           width: 1200,
           height: 800,
-          alt: `${stone.name} granite slab`,
+          alt: mainSlot?.alt || `${stone.name} granite slab`,
         },
       ],
     },
@@ -68,7 +72,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`/images/stones/${stone.slug}/main.webp`],
+      images: [ogImageUrl],
     },
   };
 }
@@ -129,7 +133,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
           {/* Core Content Grid: Gallery & Specs (Left) + Quote Panel (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Column: Title, Gallery, Full Description, Specs */}
-            <div className="lg:col-span-7 space-y-8">
+            <article className="lg:col-span-7 space-y-8">
               {/* Stone Header */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5">
@@ -177,7 +181,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                 </Heading>
                 <StoneSpecTable stone={stone} />
               </div>
-            </div>
+            </article>
 
             {/* Right Column: Sticky Quote Configuration Panel */}
             <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
@@ -279,17 +283,14 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
               Ready to Discuss Specifications for {stone.name}?
             </Heading>
             <p className="type-body text-ivory/80 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-              Our team reviews project cutting schedules, quantities, and delivery terms to issue formal itemized quotations.
+              The Lumbini Exports in Hanamkonda, Telangana reviews project cutting schedules, quantities, and delivery terms to issue formal itemized quotations.
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button
-                href={`/get-quote?stone=${stone.slug}&stoneName=${encodeURIComponent(stone.name)}`}
-                variant="primary"
-                size="lg"
+              <StoneQuoteNavButton
+                stoneSlug={stone.slug}
+                stoneName={stone.name}
                 className="w-full sm:w-auto px-8 py-4 text-sm font-semibold tracking-wider shadow-lg"
-              >
-                Request a Quote
-              </Button>
+              />
               <Button href="/collection" variant="goldOutline" size="lg" className="w-full sm:w-auto px-8 py-4">
                 View Granite Collection
               </Button>

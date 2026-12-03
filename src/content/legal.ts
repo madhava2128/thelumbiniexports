@@ -29,7 +29,7 @@ export const termsContent: LegalDocument = {
   title: "Terms & Conditions",
   eyebrow: "Legal Agreement",
   intro:
-    "These Terms & Conditions govern your access to and use of this website. Please read them carefully before submitting commercial inquiries or requesting quotations.",
+    "These Terms & Conditions govern access to and use of the website operated by The Lumbini Exports in Hanamkonda, Telangana, India.",
   sections: [
     {
       id: "acceptance",
@@ -110,7 +110,7 @@ export const privacyContent: LegalDocument = {
   title: "Privacy Policy",
   eyebrow: "Data Protection",
   intro:
-    "This Privacy Policy explains how The Lumbini Exports collects, processes, and protects your information when you browse our website or submit an inquiry for stone quotations.",
+    "This Privacy Policy explains how The Lumbini Exports in Hanamkonda, Telangana collects, uses, and protects inquiry details submitted for granite quotations.",
   sections: [
     {
       id: "information-collected",

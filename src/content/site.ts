@@ -93,7 +93,7 @@ export const siteConfig: SiteConfig = {
 /**
  * Fallback last-updated date (YYYY-MM-DD) for routes that do not declare a specific date.
  */
-export const DEFAULT_LAST_UPDATED = "2026-12-02";
+export const DEFAULT_LAST_UPDATED = "2026-12-03";
 
 /**
  * Authoritative last-updated dates (YYYY-MM-DD) for core website pages.
@@ -101,12 +101,12 @@ export const DEFAULT_LAST_UPDATED = "2026-12-02";
  * (Individual stone pages read their optional `lastUpdated` field in `src/content/stones.ts`.)
  */
 export const pageLastUpdated: Record<string, string> = {
-  "/": "2026-12-02",
-  "/company": "2026-12-02",
-  "/collection": "2026-12-02",
-  "/infrastructure": "2026-12-02",
-  "/get-quote": "2026-12-02",
-  "/terms": "2026-12-02",
-  "/privacy": "2026-12-02",
-  "/site-map": "2026-12-02",
+  "/": "2026-12-03",
+  "/company": "2026-12-03",
+  "/collection": "2026-12-03",
+  "/infrastructure": "2026-12-03",
+  "/get-quote": "2026-12-03",
+  "/terms": "2026-12-03",
+  "/privacy": "2026-12-03",
+  "/site-map": "2026-12-03",
 };

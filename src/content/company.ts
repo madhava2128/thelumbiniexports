@@ -94,7 +94,7 @@ export const companyContent: CompanyPageContent = {
     badge: "Company Profile",
     title: "About The Lumbini Exports",
     intro:
-      "A dedicated granite cutting and polishing unit based in Elkathurthy, Hanamkonda District, Telangana. Established in 2023.",
+      "Company profile of The Lumbini Exports, a natural granite cutting and polishing unit in Elkathurthy, Hanamkonda, Telangana, established in 2023.",
   },
 
   // 2. Our Story / Background
@@ -159,7 +159,7 @@ export const companyContent: CompanyPageContent = {
         id: "polishing-finishing",
         title: "Polishing & Surface Finishing",
         description:
-          "Applying specialized surface treatments—from mirror-gloss polishing to flamed and textured Lapotra anti-skid finishes across our granite range.",
+          "Applying specialized surface treatments—from mirror-gloss polishing to flamed and textured Lapotra anti-skid finishes across The Lumbini Exports granite products.",
         stepNumber: "02",
       },
       {
@@ -175,7 +175,7 @@ export const companyContent: CompanyPageContent = {
   // Small tidy rooftop solar visual on Company page
   solarFeature: {
     imageKey: "company_solar",
-    caption: "Rooftop solar at our unit in Elkathurthy.",
+    caption: "Rooftop solar panels at The Lumbini Exports cutting unit in Elkathurthy, Hanamkonda, Telangana.",
   },
 
   // 4. Our Stones
@@ -183,7 +183,7 @@ export const companyContent: CompanyPageContent = {
     eyebrow: "Core Range",
     heading: "Our Granite Range",
     description:
-      "Our focused selection of natural granite colours and specialised anti-skid finishes processed at our Elkathurthy facility:",
+      "Natural granite colours and specialised anti-skid finishes processed at The Lumbini Exports in Elkathurthy, Hanamkonda, Telangana:",
   },
 
   // 5. Our Approach
@@ -238,7 +238,7 @@ export const companyContent: CompanyPageContent = {
     eyebrow: "Direct Inquiries",
     heading: "Request a Granite Quotation",
     description:
-      "Contact our team for bulk dimensional slabs, project cut-to-size orders, or rough granite blocks.",
+      "Contact The Lumbini Exports in Hanamkonda, Telangana for bulk dimensional slabs, project cut-to-size orders, or rough granite blocks.",
     ctaLabel: "Request a Quote",
     ctaHref: "/get-quote",
   },

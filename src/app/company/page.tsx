@@ -118,16 +118,19 @@ export default function CompanyPage() {
 
             {/* Image Slot */}
             <div className="lg:col-span-5 lg:sticky lg:top-28">
-              <div className="relative p-2 border border-stone/30 rounded-xs bg-ivory-surface shadow-sm">
+              <figure className="relative p-2 border border-stone/30 rounded-xs bg-ivory-surface shadow-sm">
                 <SiteImage
                   imageKey={story.imageKey}
                   className="w-full aspect-[4/3] rounded-xs object-cover"
                 />
+                <figcaption className="mt-2 px-1 text-xs font-sans text-stone-grey-text">
+                  The Lumbini Exports cutting unit in Elkathurthy, Hanamkonda, Telangana.
+                </figcaption>
                 <div
                   className="absolute -bottom-2.5 -right-2.5 h-12 w-12 border-r-2 border-b-2 border-gold/60 pointer-events-none hidden sm:block"
                   aria-hidden="true"
                 />
-              </div>
+              </figure>
             </div>
           </div>
 

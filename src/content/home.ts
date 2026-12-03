@@ -85,7 +85,7 @@ export const homeContent: HomePageContent = {
   hero: {
     headline: "Granite cutting and polishing in Hanamkonda.",
     supportingLine:
-      "We cut, polish and supply granite to builders, distributors and importers.",
+      "The Lumbini Exports cuts, polishes and supplies natural granite in Hanamkonda, Telangana for builders, distributors and importers.",
     primaryCta: {
       label: "Request a Quote",
       href: "/get-quote",
@@ -111,7 +111,7 @@ export const homeContent: HomePageContent = {
         id: "cutting-polishing",
         title: "In-house cutting and polishing",
         description:
-          "Multi-blade block sawing and continuous surface polishing performed on-site at our Elkathurthy facility.",
+          "Multi-blade block sawing and continuous surface polishing performed at The Lumbini Exports in Elkathurthy, Hanamkonda, Telangana.",
         iconName: "scissors",
       },
       {
@@ -159,7 +159,7 @@ export const homeContent: HomePageContent = {
     eyebrow: "Facility & Process",
     heading: "How We Work",
     description:
-      "A look into our stone cutting equipment, facility layout, and logistical handling.",
+      "A look into the stone cutting equipment, facility layout, and logistics at The Lumbini Exports in Hanamkonda, Telangana.",
     blocks: [
       {
         id: "machines",
@@ -196,7 +196,7 @@ export const homeContent: HomePageContent = {
     eyebrow: "Direct Quotations",
     headline: "Tell us what your project needs",
     description:
-      "Whether you require full container loads of gangsaw slabs, custom cut-to-size paving, or rough quarried blocks, our team will provide a transparent direct quotation.",
+      "Whether your project requires full container loads of gangsaw slabs, cut-to-size paving, or rough blocks, The Lumbini Exports provides direct quotations from Hanamkonda, Telangana.",
     primaryCta: {
       label: "Request a Quote",
       href: "/get-quote",

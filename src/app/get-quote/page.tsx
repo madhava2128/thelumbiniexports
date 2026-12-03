@@ -119,7 +119,7 @@ export default function GetQuotePage({ searchParams }: GetQuotePageProps) {
               Request a Quote
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
-              Direct factory pricing on natural Indian granite. We calculate itemized FOB or CIF quotations and reply promptly within 24&ndash;48 business hours.
+              Request direct factory granite pricing from The Lumbini Exports in Hanamkonda, Telangana, with itemized FOB or CIF quotations issued within 24&ndash;48 business hours.
             </p>
           </div>
         </Container>

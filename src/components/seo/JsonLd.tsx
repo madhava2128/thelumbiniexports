@@ -1,10 +1,14 @@
 import React from "react";
 import { siteConfig } from "@/content/site";
+import { imageSlots } from "@/content/images";
 import { type StoneItem } from "@/content/stones";
+import { getCanonicalBaseUrl, toAbsoluteUrl } from "@/lib/routes";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thelumbiniexports.in";
-
-export function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
+export function JsonLd({
+  data,
+}: {
+  data: Record<string, unknown> | Record<string, unknown>[];
+}) {
   return (
     <script
       type="application/ld+json"
@@ -17,23 +21,26 @@ export function JsonLd({ data }: { data: Record<string, unknown> | Record<string
 
 /**
  * Generates Organization and WebSite structured data for Home page.
+ * Includes only facts visibly rendered on the page (name, addresses, phone, email, foundingDate).
  */
 export function getHomeJsonLd() {
+  const baseUrl = getCanonicalBaseUrl();
+
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: baseUrl,
-    logo: `${baseUrl}/brand/logo.png`,
-    foundingDate: "2023",
+    logo: toAbsoluteUrl("/brand/logo-light.png", baseUrl),
+    foundingDate: String(siteConfig.establishedYear),
     email: siteConfig.email,
     telephone: siteConfig.phone,
     address: [
       {
         "@type": "PostalAddress",
         streetAddress: siteConfig.addresses.physicalUnit.line1,
-        addressLocality: "Elkathurthy Mandal",
+        addressLocality: siteConfig.addresses.physicalUnit.villageMandal || "Elkathurthy Mandal",
         addressRegion: "Telangana",
         postalCode: siteConfig.addresses.physicalUnit.postalCode || "505476",
         addressCountry: "IN",
@@ -50,9 +57,8 @@ export function getHomeJsonLd() {
       {
         "@type": "ContactPoint",
         telephone: siteConfig.phone,
+        email: siteConfig.email,
         contactType: "sales",
-        areaServed: ["IN", "AE", "US", "GB", "AU"],
-        availableLanguage: ["English", "Telugu", "Hindi"],
       },
     ],
   };
@@ -71,6 +77,7 @@ export function getHomeJsonLd() {
  * Generates BreadcrumbList structured data.
  */
 export function getBreadcrumbJsonLd(items: { name: string; path: string }[]) {
+  const baseUrl = getCanonicalBaseUrl();
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -78,7 +85,9 @@ export function getBreadcrumbJsonLd(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.path.startsWith("http") ? item.path : `${baseUrl}${item.path}`,
+      item: item.path.startsWith("http")
+        ? item.path
+        : toAbsoluteUrl(item.path, baseUrl),
     })),
   };
 }
@@ -87,30 +96,37 @@ export function getBreadcrumbJsonLd(items: { name: string; path: string }[]) {
  * Generates ItemList structured data for Collection page.
  */
 export function getCollectionJsonLd(stones: StoneItem[]) {
+  const baseUrl = getCanonicalBaseUrl();
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Natural Granite Collection - The Lumbini Exports",
+    name: `Granite Collection - ${siteConfig.name}`,
     itemListElement: stones.map((stone, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: stone.name,
-      url: `${baseUrl}/collection/${stone.slug}`,
+      url: toAbsoluteUrl(`/collection/${stone.slug}`, baseUrl),
     })),
   };
 }
 
 /**
  * Generates Product structured data for a Stone page.
- * Strictly adheres to rule: NO offers, prices, ratings or reviews.
+ * Every field matches visible page content. Strictly NO offers, prices, ratings or reviews.
  */
 export function getStoneProductJsonLd(stone: StoneItem) {
+  const baseUrl = getCanonicalBaseUrl();
+  const mainSlot = imageSlots[stone.imageKeys.main];
+  const imageUrl = mainSlot?.src
+    ? toAbsoluteUrl(mainSlot.src, baseUrl)
+    : undefined;
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${stone.name} Granite`,
-    description: stone.longDescription,
-    image: `${baseUrl}/images/stones/${stone.slug}/main.webp`,
+    name: stone.name,
+    description: `${stone.shortDescription} ${stone.longDescription}`,
+    ...(imageUrl ? { image: imageUrl } : {}),
     category: `Natural Granite - ${stone.category}`,
     brand: {
       "@type": "Brand",

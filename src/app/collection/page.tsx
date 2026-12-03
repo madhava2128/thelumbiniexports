@@ -91,7 +91,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
               Granite Collection
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
-              Natural South Indian granite varieties, precision cut and polished to project specifications.
+              Browse natural South Indian granite varieties supplied by The Lumbini Exports in Hanamkonda, Telangana, precision cut and polished to project specifications.
             </p>
           </div>
         </Container>
@@ -102,8 +102,11 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
         <Container>
           {/* Introductory paragraph explaining Colour vs Finish stones */}
           <div className="max-w-3xl mx-auto mb-10 text-center space-y-3">
+            <h2 className="font-serif text-2xl sm:text-3xl text-obsidian font-normal">
+              Granite Colours &amp; Finishes
+            </h2>
             <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed">
-              Our granite catalog is organized into natural <strong className="text-obsidian font-semibold">Colour</strong> selections and specialized architectural <strong className="text-obsidian font-semibold">Finishes</strong>. Colour stones highlight the distinctive mineral crystals and natural pigmentation quarried from South Indian geological formations, available in standard polished or custom textures. Finish varieties undergo specialized mechanical abrasive brushing (Lapotra) or high-temperature flame torching (Flaming) to achieve high-traction, slip-resistant surfaces where grip matters.
+              The Lumbini Exports organizes its granite range into natural <strong className="text-obsidian font-semibold">Colour</strong> selections and specialized architectural <strong className="text-obsidian font-semibold">Finishes</strong> processed in Hanamkonda, Telangana. Colour stones highlight natural mineral crystals from South Indian geological formations, while Lapotra (mechanical brushing) and Flaming (high-temperature flame torching) provide high-traction, slip-resistant surfaces where grip matters.
             </p>
           </div>
 
@@ -176,7 +179,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
               Looking for Custom Dimensions or Bulk Slabs?
             </Heading>
             <p className="type-body text-ivory/80 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-              We cut, calibrate, and polish natural granite to architectural drawings. Submit your cutting list or project schedule for direct pricing.
+              The Lumbini Exports cuts, calibrates, and polishes natural granite to architectural drawings in Hanamkonda, Telangana. Submit your cutting list for direct pricing.
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button href="/get-quote" variant="primary" size="lg" className="w-full sm:w-auto px-8 py-4">

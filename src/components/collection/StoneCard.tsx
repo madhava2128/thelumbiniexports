@@ -10,10 +10,11 @@ export interface StoneCardProps {
 
 export function StoneCard({ stone, priority = false }: StoneCardProps) {
   return (
-    <Link
-      href={`/collection/${stone.slug}`}
-      className="group flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/50 hover:-translate-y-1 transition-all duration-300"
-    >
+    <article className="h-full">
+      <Link
+        href={`/collection/${stone.slug}`}
+        className="group h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/50 hover:-translate-y-1 transition-all duration-300"
+      >
       <div>
         {/* Real Stone Photo Container (3:2) */}
         <div className="overflow-hidden bg-obsidian aspect-[3/2]">
@@ -64,6 +65,7 @@ export function StoneCard({ stone, priority = false }: StoneCardProps) {
           &rarr;
         </span>
       </div>
-    </Link>
+      </Link>
+    </article>
   );
 }

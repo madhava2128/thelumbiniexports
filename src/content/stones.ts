@@ -34,24 +34,25 @@ export const stones: StoneItem[] = [
     slug: "tan-brown",
     name: "Tan Brown",
     category: "Colour",
-    lastUpdated: "2026-12-02",
+    lastUpdated: "2026-12-03",
     metaTitle: "Tan Brown Granite | The Lumbini Exports",
     metaDescription:
-      "Natural Tan Brown granite cut and polished in Hanamkonda, Telangana. Dark brown and black crystalline granite for countertops, flooring, and cladding.",
+      "Tan Brown natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Reddish-brown crystal slabs and tiles for countertops and stairs.",
     shortDescription:
-      "A dark natural granite featuring rich brown and black tones with distinctive crystalline patterns.",
+      "Tan Brown is a dark natural granite supplied by The Lumbini Exports in Hanamkonda, Telangana, known for reddish-brown crystal flecks on a deep brown base.",
+    // TODO(client): confirm quarry origin and batch-specific variation notes
     longDescription:
-      "Tan Brown is a natural granite characterised by its dark brown and black background accented with rich mineral crystals. Processed at our Elkathurthy facility into polished slabs and calibrated tiles, it is commonly specified for kitchen countertops, interior flooring, wall cladding, and exterior steps.",
+      "Tan Brown stands out for the contrast between its reddish-brown mineral clusters and its deep brown matrix. Cut on multi-blade gang saws at the Elkathurthy unit into 18 mm, 20 mm, and 30 mm thicknesses, Tan Brown is supplied in mirror-polished slabs for kitchen worktops as well as textured stairways and exterior stone facades.",
     specifications: {
-      primaryColor: "Dark brown and black with reddish-brown mineral crystals",
+      primaryColor: "Dark brown matrix with reddish-brown mineral crystals",
       surfaceFinish: "Polished, Flamed, or Lapotra",
       availableForms: "Gangsaw slabs, cutter slabs, and cut-to-size project formats",
       finishOptions: ["Polished", "Flamed", "Lapotra", "Honed"],
       recommendedUses: [
         "Kitchen Countertops & Worktops",
-        "Commercial & Residential Flooring",
-        "Exterior Wall Cladding",
-        "Steps & Staircases",
+        "Exterior Staircases & Risers",
+        "Monumental & Facade Cladding",
+        "Residential Lobby Flooring",
       ],
       standardThickness: ["18 mm", "20 mm", "30 mm", "Custom thickness on request"],
     },
@@ -66,24 +67,25 @@ export const stones: StoneItem[] = [
     slug: "peacock-brown",
     name: "Peacock Brown",
     category: "Colour",
-    lastUpdated: "2026-12-02",
+    lastUpdated: "2026-12-03",
     metaTitle: "Peacock Brown Granite | The Lumbini Exports",
     metaDescription:
-      "Peacock Brown natural granite cut and polished in Telangana. Dark brown and black crystalline granite for interior and exterior applications.",
+      "Peacock Brown natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Even dark brown grain slabs for commercial flooring.",
     shortDescription:
-      "A brown natural granite featuring dark brown and black tones with rich crystalline mineral patterns.",
+      "Peacock Brown is a warm natural brown granite offered by The Lumbini Exports in Hanamkonda, Telangana, valued for balanced dark-brown crystal grain.",
+    // TODO(client): confirm distinct colour/grain classification vs Tan Brown
     longDescription:
-      "Peacock Brown is a brown natural granite offered by The Lumbini Exports, characterized by a dark brown and black background accented with rich crystalline mineral patterns. Processed at our Elkathurthy facility into polished slabs and calibrated tiles, it is commonly specified for interior flooring, countertops, wall cladding, and exterior architectural applications.",
+      "Peacock Brown brings an even crystalline grain structure across wide architectural surfaces, making adjacent slabs straightforward to lay on large commercial floors. The Lumbini Exports saws blocks from regional quarries at the Elkathurthy processing plant into calibrated cutter slabs, wide interior floor bays, and heavy-duty counter surfaces.",
     specifications: {
-      primaryColor: "Dark brown and black with rich crystalline mineral patterns",
+      primaryColor: "Warm dark brown base with uniform interlocking dark grains",
       surfaceFinish: "Polished, Flamed, or Lapotra",
-      availableForms: "Gangsaw slabs, cutter slabs, and cut-to-size project formats",
+      availableForms: "Gangsaw slabs, cutter slabs, and calibrated interior floor tiles",
       finishOptions: ["Polished", "Flamed", "Lapotra", "Honed"],
       recommendedUses: [
-        "Kitchen Countertops & Worktops",
-        "Commercial & Residential Flooring",
-        "Exterior Wall Cladding",
-        "Steps & Staircases",
+        "Commercial Corridor & Hall Flooring",
+        "Bar Counters & Vanity Tops",
+        "Interior Wall Panelling",
+        "Architectural Skirtings & Borders",
       ],
       standardThickness: ["18 mm", "20 mm", "30 mm", "Custom thickness on request"],
     },
@@ -98,14 +100,14 @@ export const stones: StoneItem[] = [
     slug: "royal-blue",
     name: "Royal Blue",
     category: "Colour",
-    lastUpdated: "2026-12-02",
+    lastUpdated: "2026-12-03",
     metaTitle: "Royal Blue Granite | The Lumbini Exports",
     metaDescription:
-      "Deep blue and charcoal crystalline Royal Blue granite processed in Hanamkonda, Telangana. Slabs and cut-to-size formats for countertops and facades.",
+      "Royal Blue natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Deep blue and charcoal slabs for reception counters and facades.",
     shortDescription:
-      "A natural granite defined by deep blue and charcoal crystalline formations with subtle grey accents.",
+      "Royal Blue is a deep-toned natural granite supplied by The Lumbini Exports in Hanamkonda, Telangana, combining dark blue crystals with subtle grey charcoal.",
     longDescription:
-      "Royal Blue is a natural granite displaying deep blue and charcoal tones interspersed with grey mineral crystals. Its distinctive palette provides a solid visual presence suitable for polished countertops, reception desks, interior feature flooring, and exterior facade elements.",
+      "Royal Blue offers a dark, solid visual presence suited to architectural focal points. Finished on a 20-head continuous line polisher in Hanamkonda district, Royal Blue takes a crisp reflective polish for reception counters, high-traffic commercial floors, and feature wall cladding.",
     specifications: {
       primaryColor: "Deep blue and charcoal with grey crystalline accents",
       surfaceFinish: "Polished, Flamed, or Lapotra",
@@ -130,14 +132,14 @@ export const stones: StoneItem[] = [
     slug: "safari-blue",
     name: "Safari Blue",
     category: "Colour",
-    lastUpdated: "2026-12-02",
+    lastUpdated: "2026-12-03",
     metaTitle: "Safari Blue Granite | The Lumbini Exports",
     metaDescription:
-      "Cool blue-grey crystalline Safari Blue granite processed in Telangana. Uniform natural veining for contemporary flooring, vanity tops, and paving.",
+      "Safari Blue natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Cool blue-grey veined slabs for vanity tops and landscape paving.",
     shortDescription:
-      "A distinctive natural granite presenting balanced blue-grey hues with natural mineral movements.",
+      "Safari Blue is a cool blue-grey granite supplied by The Lumbini Exports in Hanamkonda, Telangana, showing uniform mineral movement suited to wide paving.",
     longDescription:
-      "Safari Blue is a natural granite characterized by cool blue-grey hues interwoven with crystalline mineral veining. It offers an elegant, neutral appearance well suited for contemporary interior spaces, large-format paving, vanity tops, and durable commercial installations.",
+      "Safari Blue presents a balanced, neutral blue-grey palette interwoven with natural mineral veining. Processed at The Lumbini Exports in Telangana for domestic construction and ocean freight, Safari Blue transitions smoothly across large-format floor tiling, vanity tops, building facades, and pathway paving.",
     specifications: {
       primaryColor: "Blue-grey background with natural crystalline veining",
       surfaceFinish: "Polished, Flamed, or Lapotra",
@@ -162,14 +164,14 @@ export const stones: StoneItem[] = [
     slug: "honey-blue",
     name: "Honey Blue",
     category: "Colour",
-    lastUpdated: "2026-12-02",
+    lastUpdated: "2026-12-03",
     metaTitle: "Honey Blue Granite | The Lumbini Exports",
     metaDescription:
-      "Balanced honey and blue-grey crystalline Honey Blue granite cut in Hanamkonda, Telangana. Calibrated slabs for feature walls and statement surfaces.",
+      "Honey Blue natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Warm golden honey tones blended with blue-grey mineral grain.",
     shortDescription:
-      "A natural granite blending warm honey tones with soft blue and grey crystalline mineral structures.",
+      "Honey Blue is a multi-tone granite supplied by The Lumbini Exports in Hanamkonda, Telangana, blending warm golden mineral notes into cool blue-grey stone.",
     longDescription:
-      "Honey Blue combines warm golden and honey-coloured mineral highlights with cool blue-grey crystalline matrices. This balanced contrast makes it an attractive choice for statement countertops, bespoke furniture tops, decorative wall panels, and interior floor layouts.",
+      "Honey Blue bridges warm interior wood tones and cool neutral architecture by uniting golden honey crystals with a soft blue-grey matrix. Every batch cut at The Lumbini Exports in Elkathurthy undergoes slab gloss inspection before crating for kitchen islands, hotel lobbies, and decorative stone panels.",
     specifications: {
       primaryColor: "Honey and golden tones blended with blue-grey crystalline structures",
       surfaceFinish: "Polished, Flamed, or Lapotra",
@@ -194,14 +196,14 @@ export const stones: StoneItem[] = [
     slug: "lapotra",
     name: "Lapotra",
     category: "Finish",
-    lastUpdated: "2026-12-02",
+    lastUpdated: "2026-12-03",
     metaTitle: "Lapotra Anti-Skid Granite | The Lumbini Exports",
     metaDescription:
-      "Textured Lapotra anti-skid granite finish produced in Hanamkonda, Telangana. Slip-resistant architectural surface for walkways, steps, and pool decks.",
+      "Lapotra anti-skid granite finish processed by The Lumbini Exports in Hanamkonda, Telangana. Brushed slip-resistant granite slabs for pools and walkways.",
     shortDescription:
-      "An anti-skid granite finish for surfaces where grip matters.",
+      "Lapotra is an anti-skid granite surface finish processed by The Lumbini Exports in Hanamkonda, Telangana, made specifically for outdoor zones where grip matters.",
     longDescription:
-      "An anti-skid granite finish for surfaces where grip matters. Produced through specialised mechanical abrasive brushing, the Lapotra finish provides a textured, slip-resistant surface that retains the natural colour and crystalline character of the underlying granite while offering dependable footing in wet and high-traffic conditions.",
+      "Produced through mechanical abrasive brushing rather than high-gloss buffing, Lapotra retains the natural colour of the base granite while creating a smooth, leathered anti-skid texture. Specify Lapotra where barefoot or wet-weather traction is essential, including pool decks, open walkways, and entrance ramps.",
     specifications: {
       primaryColor: "Textured granite surface preserving base mineral colour",
       surfaceFinish: "Lapotra (anti-skid textured finish)",
@@ -226,14 +228,14 @@ export const stones: StoneItem[] = [
     slug: "flaming",
     name: "Flaming",
     category: "Finish",
-    lastUpdated: "2026-12-02",
-    metaTitle: "Flamed Granite Finish | The Lumbini Exports",
+    lastUpdated: "2026-12-03",
+    metaTitle: "Flaming Granite Finish | The Lumbini Exports",
     metaDescription:
-      "Flame-torched Flaming granite finish processed in Hanamkonda, Telangana. Rugged non-slip textured granite slabs and paving for exterior architecture.",
+      "Flaming flame-torched granite finish processed by The Lumbini Exports in Hanamkonda, Telangana. Heavy-duty non-slip paving slabs and outdoor driveways.",
     shortDescription:
-      "Granite with a flame-torched upper surface.",
+      "Flaming is a thermal flame-torched granite finish processed by The Lumbini Exports in Hanamkonda, Telangana, creating a rough, high-grip upper surface.",
     longDescription:
-      "Granite with a flame-torched upper surface. High-temperature flame torching exfoliates the topmost mineral crystals to create a rugged, non-slip flamed finish ideal for exterior walkways, vehicular driveways, and outdoor architectural paving.",
+      "Applying controlled high-temperature flame torching across a sawn granite slab causes the topmost mineral crystals to micro-exfoliate evenly. This Flaming finish yields a rugged matte profile without chemical coatings, built in 20 mm to 40 mm profiles for vehicular driveways, civic plazas, and steep exterior ramps.",
     specifications: {
       primaryColor: "Flame-textured matte surface with exposed natural crystals",
       surfaceFinish: "Flamed (thermal torch treated)",

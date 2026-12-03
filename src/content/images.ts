@@ -2,7 +2,7 @@
  * Image Registry for The Lumbini Exports.
  *
  * Centralized catalog of every image slot used across the website.
- * All photographic assets are web-ready WebP files organized in /images/.
+ * All photographic assets use descriptive, hyphenated WebP filenames organized in /images/.
  */
 
 export interface ImageSlot {
@@ -22,8 +22,8 @@ export const imageSlots = {
   hero_primary: {
     key: "hero_primary",
     label: "Home Hero - Factory Facade and Yard",
-    src: "/images/hero/hero-bg.webp",
-    alt: "The Lumbini Exports granite processing unit and factory grounds in Elkathurthy",
+    src: "/images/hero/the-lumbini-exports-granite-unit-hero.webp",
+    alt: "The Lumbini Exports granite processing unit and factory grounds in Elkathurthy, Hanamkonda, Telangana",
     aspectRatio: "16:9",
     recommendedWidth: 1920,
     recommendedHeight: 1080,
@@ -35,8 +35,8 @@ export const imageSlots = {
   company_unit_exterior: {
     key: "company_unit_exterior",
     label: "Company - Cutting Unit Facility",
-    src: "/images/company/unit-exterior.webp",
-    alt: "Exterior view of The Lumbini Exports granite cutting unit and gantry crane in Elkathurthy",
+    src: "/images/company/elkathurthy-granite-cutting-unit-exterior.webp",
+    alt: "Exterior view of The Lumbini Exports granite cutting unit and gantry crane in Elkathurthy, Hanamkonda, Telangana",
     aspectRatio: "16:9",
     recommendedWidth: 1600,
     recommendedHeight: 900,
@@ -46,8 +46,8 @@ export const imageSlots = {
   company_solar: {
     key: "company_solar",
     label: "Company - Rooftop Solar",
-    src: "/images/company/solar-small.webp",
-    alt: "Solar panels installed on the factory roof",
+    src: "/images/company/elkathurthy-factory-rooftop-solar-panels.webp",
+    alt: "Solar panels installed on The Lumbini Exports granite factory roof in Elkathurthy, Hanamkonda, Telangana",
     aspectRatio: "4:3",
     recommendedWidth: 800,
     recommendedHeight: 600,
@@ -59,8 +59,8 @@ export const imageSlots = {
   infra_multi_cutter: {
     key: "infra_multi_cutter",
     label: "Infrastructure - 14-Blade Multi-Cutter",
-    src: "/images/infrastructure/machines-14blade.webp",
-    alt: "14-blade multi-cutter machine cutting granite block",
+    src: "/images/infrastructure/14-blade-granite-multi-cutter-machine.webp",
+    alt: "14-blade multi-cutter machine cutting granite block at The Lumbini Exports in Hanamkonda, Telangana",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -70,8 +70,8 @@ export const imageSlots = {
   infra_polishing_line: {
     key: "infra_polishing_line",
     label: "Infrastructure - 20-Head Line Polisher",
-    src: "/images/infrastructure/machines-20head.webp",
-    alt: "20-head continuous line polishing machine finishing granite slabs",
+    src: "/images/infrastructure/20-head-granite-line-polishing-machine.webp",
+    alt: "20-head continuous line polishing machine finishing granite slabs at The Lumbini Exports",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -81,8 +81,8 @@ export const imageSlots = {
   infra_edge_cutter: {
     key: "infra_edge_cutter",
     label: "Infrastructure - Edge Cutter",
-    src: "/images/infrastructure/machines-edgecutter.webp",
-    alt: "Edge cutting machine trimming granite slabs",
+    src: "/images/infrastructure/granite-edge-cutting-bridge-saw.webp",
+    alt: "Edge cutting bridge saw trimming granite slabs at The Lumbini Exports in Elkathurthy",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -94,8 +94,8 @@ export const imageSlots = {
   infra_raw_yard: {
     key: "infra_raw_yard",
     label: "Infrastructure - Raw Material Yard",
-    src: "/images/infrastructure/facility-raw-yard.webp",
-    alt: "Raw granite block storage yard with overhead gantry crane",
+    src: "/images/infrastructure/raw-granite-block-storage-yard.webp",
+    alt: "Raw granite block storage yard with overhead gantry crane at The Lumbini Exports",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -105,8 +105,8 @@ export const imageSlots = {
   infra_processing_bay: {
     key: "infra_processing_bay",
     label: "Infrastructure - Processing Bay",
-    src: "/images/infrastructure/facility-processing-bay.webp",
-    alt: "Covered industrial processing bay for granite slab fabrication",
+    src: "/images/infrastructure/covered-granite-processing-bay.webp",
+    alt: "Covered industrial processing bay for granite slab fabrication in Elkathurthy, Hanamkonda",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -116,8 +116,8 @@ export const imageSlots = {
   infra_inspection_area: {
     key: "infra_inspection_area",
     label: "Infrastructure - Inspection Area",
-    src: "/images/infrastructure/facility-inspection-area.webp",
-    alt: "Granite slab inspection area with finished slabs",
+    src: "/images/infrastructure/finished-granite-slab-inspection-area.webp",
+    alt: "Finished granite slab inspection area at The Lumbini Exports unit in Elkathurthy",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -127,8 +127,8 @@ export const imageSlots = {
   infra_rooftop_solar: {
     key: "infra_rooftop_solar",
     label: "Infrastructure - Rooftop Solar Plant",
-    src: "/images/infrastructure/facility-solar.webp",
-    alt: "Solar panels installed on the roof of our factory",
+    src: "/images/infrastructure/factory-rooftop-solar-plant.webp",
+    alt: "Solar panels installed on The Lumbini Exports processing unit roof in Hanamkonda, Telangana",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -140,8 +140,8 @@ export const imageSlots = {
   infra_delivery_packaging: {
     key: "infra_delivery_packaging",
     label: "Infrastructure - Packaging",
-    src: "/images/infrastructure/delivery-packaging.webp",
-    alt: "Granite slabs packed in wooden crates for shipment",
+    src: "/images/infrastructure/granite-slabs-wooden-crate-packaging.webp",
+    alt: "Granite slabs packed in wooden export crates at The Lumbini Exports",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -151,8 +151,8 @@ export const imageSlots = {
   infra_delivery_loading: {
     key: "infra_delivery_loading",
     label: "Infrastructure - Loading",
-    src: "/images/infrastructure/delivery-loading.webp",
-    alt: "Loading crated granite slabs for freight transit",
+    src: "/images/infrastructure/crated-granite-slabs-loading.webp",
+    alt: "Loading crated granite slabs for freight transit at The Lumbini Exports",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -162,8 +162,8 @@ export const imageSlots = {
   infra_delivery_dispatch: {
     key: "infra_delivery_dispatch",
     label: "Infrastructure - Dispatch",
-    src: "/images/infrastructure/delivery-dispatch.webp",
-    alt: "Granite consignment ready for transport dispatch",
+    src: "/images/infrastructure/granite-export-consignment-dispatch.webp",
+    alt: "Granite export consignment ready for transport dispatch from Hanamkonda, Telangana",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -175,7 +175,7 @@ export const imageSlots = {
   stone_tan_brown_main: {
     key: "stone_tan_brown_main",
     label: "Tan Brown - Primary Slab",
-    src: "/images/stones/tan-brown/main.webp",
+    src: "/images/stones/tan-brown/tan-brown-granite-slab.webp",
     alt: "Tan Brown granite slab showing dark brown and black mineral crystals",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -185,7 +185,7 @@ export const imageSlots = {
   stone_tan_brown_texture: {
     key: "stone_tan_brown_texture",
     label: "Tan Brown - Texture Detail",
-    src: "/images/stones/tan-brown/texture.webp",
+    src: "/images/stones/tan-brown/tan-brown-granite-texture.webp",
     alt: "Close-up texture of Tan Brown granite mineral pattern",
     aspectRatio: "1:1",
     recommendedWidth: 800,
@@ -195,8 +195,8 @@ export const imageSlots = {
   stone_tan_brown_slab: {
     key: "stone_tan_brown_slab",
     label: "Tan Brown - Factory Slabs",
-    src: "/images/stones/tan-brown/slab.webp",
-    alt: "Stack of Tan Brown granite slabs at the factory",
+    src: "/images/stones/tan-brown/tan-brown-granite-factory-slabs.webp",
+    alt: "Stack of Tan Brown granite slabs at The Lumbini Exports factory",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -205,7 +205,7 @@ export const imageSlots = {
   stone_tan_brown_application: {
     key: "stone_tan_brown_application",
     label: "Tan Brown - Application",
-    src: "/images/stones/tan-brown/application.webp",
+    src: "/images/stones/tan-brown/tan-brown-granite-application.webp",
     alt: "Tan Brown granite installed in an interior application",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -217,7 +217,7 @@ export const imageSlots = {
   stone_peacock_brown_main: {
     key: "stone_peacock_brown_main",
     label: "Peacock Brown - Primary Slab",
-    src: "/images/stones/peacock-brown/main.webp",
+    src: "/images/stones/peacock-brown/peacock-brown-granite-slab.webp",
     alt: "Peacock Brown granite slab showing dark brown and black crystalline minerals",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -227,7 +227,7 @@ export const imageSlots = {
   stone_peacock_brown_texture: {
     key: "stone_peacock_brown_texture",
     label: "Peacock Brown - Texture Detail",
-    src: "/images/stones/peacock-brown/texture.webp",
+    src: "/images/stones/peacock-brown/peacock-brown-granite-texture.webp",
     alt: "Close-up texture of Peacock Brown granite mineral pattern",
     aspectRatio: "1:1",
     recommendedWidth: 800,
@@ -237,8 +237,8 @@ export const imageSlots = {
   stone_peacock_brown_slab: {
     key: "stone_peacock_brown_slab",
     label: "Peacock Brown - Factory Slabs",
-    src: "/images/stones/peacock-brown/slab.webp",
-    alt: "Peacock Brown granite slabs arranged in the factory bay",
+    src: "/images/stones/peacock-brown/peacock-brown-granite-factory-slabs.webp",
+    alt: "Peacock Brown granite slabs arranged in The Lumbini Exports factory bay",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -247,7 +247,7 @@ export const imageSlots = {
   stone_peacock_brown_application: {
     key: "stone_peacock_brown_application",
     label: "Peacock Brown - Application",
-    src: "/images/stones/peacock-brown/application.webp",
+    src: "/images/stones/peacock-brown/peacock-brown-granite-application.webp",
     alt: "Peacock Brown granite installed in an interior flooring application",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -259,7 +259,7 @@ export const imageSlots = {
   stone_royal_blue_main: {
     key: "stone_royal_blue_main",
     label: "Royal Blue - Primary Slab",
-    src: "/images/stones/royal-blue/main.webp",
+    src: "/images/stones/royal-blue/royal-blue-granite-slab.webp",
     alt: "Royal Blue granite slab showing deep blue and dark crystalline patterns",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -269,7 +269,7 @@ export const imageSlots = {
   stone_royal_blue_texture: {
     key: "stone_royal_blue_texture",
     label: "Royal Blue - Texture Detail",
-    src: "/images/stones/royal-blue/texture.webp",
+    src: "/images/stones/royal-blue/royal-blue-granite-texture.webp",
     alt: "Close-up surface texture of Royal Blue granite",
     aspectRatio: "1:1",
     recommendedWidth: 800,
@@ -279,8 +279,8 @@ export const imageSlots = {
   stone_royal_blue_slab: {
     key: "stone_royal_blue_slab",
     label: "Royal Blue - Factory Slabs",
-    src: "/images/stones/royal-blue/slab.webp",
-    alt: "Royal Blue granite slabs arranged in the factory bay",
+    src: "/images/stones/royal-blue/royal-blue-granite-factory-slabs.webp",
+    alt: "Royal Blue granite slabs arranged in The Lumbini Exports factory bay",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -289,7 +289,7 @@ export const imageSlots = {
   stone_royal_blue_application: {
     key: "stone_royal_blue_application",
     label: "Royal Blue - Application",
-    src: "/images/stones/royal-blue/application.webp",
+    src: "/images/stones/royal-blue/royal-blue-granite-application.webp",
     alt: "Royal Blue granite in an architectural installation",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -301,7 +301,7 @@ export const imageSlots = {
   stone_safari_blue_main: {
     key: "stone_safari_blue_main",
     label: "Safari Blue - Primary Slab",
-    src: "/images/stones/safari-blue/main.webp",
+    src: "/images/stones/safari-blue/safari-blue-granite-slab.webp",
     alt: "Safari Blue granite slab showing blue-grey crystalline formation",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -311,7 +311,7 @@ export const imageSlots = {
   stone_safari_blue_texture: {
     key: "stone_safari_blue_texture",
     label: "Safari Blue - Texture Detail",
-    src: "/images/stones/safari-blue/texture.webp",
+    src: "/images/stones/safari-blue/safari-blue-granite-texture.webp",
     alt: "Close-up detail of Safari Blue granite texture",
     aspectRatio: "1:1",
     recommendedWidth: 800,
@@ -321,8 +321,8 @@ export const imageSlots = {
   stone_safari_blue_slab: {
     key: "stone_safari_blue_slab",
     label: "Safari Blue - Factory Slabs",
-    src: "/images/stones/safari-blue/slab.webp",
-    alt: "Safari Blue granite slabs stacked at the facility",
+    src: "/images/stones/safari-blue/safari-blue-granite-factory-slabs.webp",
+    alt: "Safari Blue granite slabs stacked at The Lumbini Exports facility",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -331,7 +331,7 @@ export const imageSlots = {
   stone_safari_blue_application: {
     key: "stone_safari_blue_application",
     label: "Safari Blue - Application",
-    src: "/images/stones/safari-blue/application.webp",
+    src: "/images/stones/safari-blue/safari-blue-granite-application.webp",
     alt: "Safari Blue granite applied on an architectural surface",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -343,7 +343,7 @@ export const imageSlots = {
   stone_honey_blue_main: {
     key: "stone_honey_blue_main",
     label: "Honey Blue - Primary Slab",
-    src: "/images/stones/honey-blue/main.webp",
+    src: "/images/stones/honey-blue/honey-blue-granite-slab.webp",
     alt: "Honey Blue granite slab displaying honey-toned and blue-grey mineral blend",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -353,7 +353,7 @@ export const imageSlots = {
   stone_honey_blue_texture: {
     key: "stone_honey_blue_texture",
     label: "Honey Blue - Texture Detail",
-    src: "/images/stones/honey-blue/texture.webp",
+    src: "/images/stones/honey-blue/honey-blue-granite-texture.webp",
     alt: "Close-up texture of Honey Blue granite",
     aspectRatio: "1:1",
     recommendedWidth: 800,
@@ -363,8 +363,8 @@ export const imageSlots = {
   stone_honey_blue_slab: {
     key: "stone_honey_blue_slab",
     label: "Honey Blue - Factory Slabs",
-    src: "/images/stones/honey-blue/slab.webp",
-    alt: "Honey Blue granite slabs in factory storage",
+    src: "/images/stones/honey-blue/honey-blue-granite-factory-slabs.webp",
+    alt: "Honey Blue granite slabs in factory storage at Elkathurthy",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -373,7 +373,7 @@ export const imageSlots = {
   stone_honey_blue_application: {
     key: "stone_honey_blue_application",
     label: "Honey Blue - Application",
-    src: "/images/stones/honey-blue/application.webp",
+    src: "/images/stones/honey-blue/honey-blue-granite-application.webp",
     alt: "Honey Blue granite in an architectural setting",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -385,7 +385,7 @@ export const imageSlots = {
   stone_lapotra_main: {
     key: "stone_lapotra_main",
     label: "Lapotra - Primary Slab",
-    src: "/images/stones/lapotra/main.webp",
+    src: "/images/stones/lapotra/lapotra-anti-skid-granite-slab.webp",
     alt: "Lapotra granite slab showing textured anti-skid surface finish",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -395,7 +395,7 @@ export const imageSlots = {
   stone_lapotra_texture: {
     key: "stone_lapotra_texture",
     label: "Lapotra - Texture Detail",
-    src: "/images/stones/lapotra/texture.webp",
+    src: "/images/stones/lapotra/lapotra-anti-skid-granite-texture.webp",
     alt: "Close-up texture of Lapotra anti-skid granite finish",
     aspectRatio: "1:1",
     recommendedWidth: 800,
@@ -405,8 +405,8 @@ export const imageSlots = {
   stone_lapotra_slab: {
     key: "stone_lapotra_slab",
     label: "Lapotra - Factory Slabs",
-    src: "/images/stones/lapotra/slab.webp",
-    alt: "Lapotra finished granite slabs at the processing facility",
+    src: "/images/stones/lapotra/lapotra-anti-skid-granite-factory-slabs.webp",
+    alt: "Lapotra finished granite slabs at The Lumbini Exports processing facility",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -415,7 +415,7 @@ export const imageSlots = {
   stone_lapotra_application: {
     key: "stone_lapotra_application",
     label: "Lapotra - Application",
-    src: "/images/stones/lapotra/application.webp",
+    src: "/images/stones/lapotra/lapotra-anti-skid-granite-application.webp",
     alt: "Lapotra anti-skid granite installed on a slip-resistant surface",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
@@ -427,8 +427,8 @@ export const imageSlots = {
   stone_flaming_main: {
     key: "stone_flaming_main",
     label: "Flaming - Primary Slab",
-    src: "/images/stones/flaming/main.webp",
-    alt: "Flamed granite slab showing flame-torched upper surface texture",
+    src: "/images/stones/flaming/flaming-granite-slab.webp",
+    alt: "Flaming finish granite slab showing flame-torched upper surface texture",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -437,8 +437,8 @@ export const imageSlots = {
   stone_flaming_texture: {
     key: "stone_flaming_texture",
     label: "Flaming - Texture Detail",
-    src: "/images/stones/flaming/texture.webp",
-    alt: "Close-up detail of flame-torched granite surface",
+    src: "/images/stones/flaming/flaming-granite-texture.webp",
+    alt: "Close-up detail of Flaming granite surface with flame-torched texture",
     aspectRatio: "1:1",
     recommendedWidth: 800,
     recommendedHeight: 800,
@@ -447,8 +447,8 @@ export const imageSlots = {
   stone_flaming_slab: {
     key: "stone_flaming_slab",
     label: "Flaming - Factory Slabs",
-    src: "/images/stones/flaming/slab.webp",
-    alt: "Flamed granite slabs at the cutting and finishing facility",
+    src: "/images/stones/flaming/flaming-granite-factory-slabs.webp",
+    alt: "Flaming finish granite slabs at The Lumbini Exports cutting and finishing facility",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,
@@ -457,8 +457,8 @@ export const imageSlots = {
   stone_flaming_application: {
     key: "stone_flaming_application",
     label: "Flaming - Application",
-    src: "/images/stones/flaming/application.webp",
-    alt: "Flamed granite installed in an exterior paving application",
+    src: "/images/stones/flaming/flaming-granite-application.webp",
+    alt: "Flaming granite installed in an exterior paving application",
     aspectRatio: "3:2",
     recommendedWidth: 1200,
     recommendedHeight: 800,

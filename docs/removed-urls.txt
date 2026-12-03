@@ -1,0 +1,9 @@
+# Removed URLs from Previous Site / Draft Versions
+# Each URL below returns HTTP 404 (not 200 soft 404 or redirect) and should be submitted
+# to Bing Webmaster Tools -> Content Removal (Block URLs) if still cached in Bing search results.
+
+https://www.thelumbiniexports.in/collection/imperial-pink-granite
+https://www.thelumbiniexports.in/collection/tan-brown-granite
+https://www.thelumbiniexports.in/collection/marble
+https://www.thelumbiniexports.in/collection/basalt-stone
+https://www.thelumbiniexports.in/collection/imperial-pink

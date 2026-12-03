@@ -57,6 +57,15 @@ npm run build
 
 # Start production server
 npm run start
+
+# Verify page SEO/HTML health, sitemap, robots, and Bing guidelines (against running server)
+npm run check-pages
+node scripts/check-sitemap.mjs
+node scripts/check-robots.mjs
+npm run check-bing
+
+# IndexNow URL notification (dry run by default; pass --submit in production)
+npm run indexnow
 ```
 
 ---
@@ -81,6 +90,7 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_SITE_URL` | Browser/Client | Optional | Canonical production URL (defaults to `https://www.thelumbiniexports.in`). When set to this URL, search engines are permitted to index the site; on staging/preview domains, `noindex` is applied automatically. |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Browser/Client | Optional | Google Search Console site verification token. When provided, renders `<meta name="google-site-verification" content="..." />`. |
 | `NEXT_PUBLIC_BING_VERIFICATION` | Browser/Client | Optional | Bing Webmaster Tools verification token. When provided, renders `<meta name="msvalidate.01" content="..." />`. |
+| `INDEXNOW_KEY` | Server-only | Recommended | 32-character hex key used to dynamically serve `/<INDEXNOW_KEY>.txt` and authenticate IndexNow submissions (`npm run indexnow -- --submit`). Generate via `openssl rand -hex 16`. |
 | `TURNSTILE_SECRET_KEY` | Server-only | Optional | Cloudflare Turnstile secret key. Bot verification activates automatically if this key is set. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Browser/Client | Optional | Cloudflare Turnstile site key for client challenge widget. |
 | `CREDENTIALS_STORE_PATH` | Server-only | Optional | Absolute or relative path to authoritative server JSON store for credential verification. Defaults to `data/credentials.json`. |
@@ -106,6 +116,7 @@ All textual content is decoupled from layout components and centralized in stron
 | [`src/content/infrastructure.ts`](src/content/infrastructure.ts) | Facility machinery, covered processing bays, raw block stockyard, and delivery photo cards. |
 | [`src/content/quote-options.ts`](src/content/quote-options.ts) | Surface finishes, measurement units (sq ft, sq m, MT, FCL), slab thicknesses, cut formats, and Incoterm shipment choices. |
 | [`src/content/legal.ts`](src/content/legal.ts) | Plain-English legal copy for Terms & Conditions and Privacy Policy, plus the `LEGAL_LAST_UPDATED` constant. |
+| [`src/content/redirects.ts`](src/content/redirects.ts) | Permanent HTTP `301` redirect registry wired directly into [`next.config.ts`](next.config.ts). Add `{ source: "/old-slug", destination: "/new-slug", statusCode: 301 }` entries here whenever an existing page slug changes (leave deleted pages out so they return 404). |
 
 ---
 
@@ -114,14 +125,14 @@ All textual content is decoupled from layout components and centralized in stron
 The website uses a centralized image registry pattern via [`src/content/images.ts`](src/content/images.ts) and the shared [`SiteImage`](src/components/ui/SiteImage.tsx) component.
 
 ### Step-by-Step Image Replacement
-1. Place your photographic files (JPEG, PNG, or WebP) in `public/images/` (e.g. `public/images/stones/tan-brown/main.webp`).
+1. Place your photographic files (WebP, JPEG, or PNG) in `public/images/` using descriptive hyphenated filenames (e.g. `public/images/stones/tan-brown/tan-brown-granite-slab.webp`).
 2. Open [`src/content/images.ts`](src/content/images.ts).
 3. Find the corresponding image slot key and update the `src` property:
    ```typescript
    stone_tan_brown_main: {
      key: "stone_tan_brown_main",
      label: "Tan Brown - Primary Slab",
-     src: "/images/stones/tan-brown/main.webp",
+     src: "/images/stones/tan-brown/tan-brown-granite-slab.webp",
      alt: "Tan Brown granite slab showing dark brown and black mineral crystals",
      aspectRatio: "3:2",
      recommendedWidth: 1200,
@@ -146,7 +157,9 @@ The project is pre-configured for deployment on the [Vercel](https://vercel.com)
    - `QUOTE_FROM_EMAIL`: Verified domain email (e.g., `The Lumbini Exports <quotes@thelumbiniexports.com>`).
    - `NEXT_PUBLIC_PHONE`: Confirmed international telephone number.
    - `NEXT_PUBLIC_WHATSAPP`: Confirmed international WhatsApp number.
-   - `NEXT_PUBLIC_SITE_URL`: Production canonical domain (e.g. `https://thelumbiniexports.com`).
+   - `NEXT_PUBLIC_SITE_URL`: `https://www.thelumbiniexports.in`
+   - `INDEXNOW_KEY`: Your 32-character hex IndexNow key (served automatically at `/<key>.txt`)
+   - `NEXT_PUBLIC_BING_VERIFICATION`: Optional Bing Webmaster verification token (`msvalidate.01`)
 5. Ensure the Build Command is set to `next build` (or `npm run build`).
 6. Click **"Deploy"**.
 7. Once deployed, link your custom domain under **Project Settings > Domains** and configure the corresponding DNS A/CNAME records.

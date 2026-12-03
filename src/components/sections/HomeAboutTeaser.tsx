@@ -33,16 +33,19 @@ export function HomeAboutTeaser() {
 
           {/* Right Column: Physical Facility Image Slot */}
           <div className="lg:col-span-5">
-            <div className="relative p-2 border border-gold/30 rounded-xs bg-obsidian shadow-xl">
+            <figure className="relative p-2 border border-gold/30 rounded-xs bg-obsidian shadow-xl">
               <SiteImage
                 imageKey={aboutTeaser.imageKey}
                 className="w-full aspect-[4/3] rounded-xs object-cover"
               />
+              <figcaption className="sr-only">
+                The Lumbini Exports granite cutting unit exterior in Elkathurthy, Hanamkonda, Telangana
+              </figcaption>
               <div
                 className="absolute -bottom-3 -right-3 h-16 w-16 border-r-2 border-b-2 border-gold/50 pointer-events-none hidden sm:block"
                 aria-hidden="true"
               />
-            </div>
+            </figure>
           </div>
         </div>
       </Container>

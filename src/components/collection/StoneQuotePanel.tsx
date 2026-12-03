@@ -304,7 +304,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
           </Button>
 
           <p className="mt-2.5 text-center text-[11px] text-stone-grey-text leading-tight">
-            Direct pricing from our Elkathurthy unit &bull; Fast turn-around
+            Direct pricing from The Lumbini Exports in Elkathurthy, Hanamkonda
           </p>
         </div>
       </form>
