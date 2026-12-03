@@ -1,13 +1,52 @@
 import type { MetadataRoute } from "next";
-import { getCanonicalBaseUrl, PRODUCTION_HOSTS } from "@/lib/routes";
+import { getProductionWwwHost, isProductionEnvironment } from "@/lib/routes";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * Authoritative list of allowed search engines, AI crawlers, AI assistants,
+ * and AI training/control tokens. Edit this single array to add or remove crawlers.
+ */
+export const ALLOWED_CRAWLERS = [
+  // Search engines
+  "Googlebot",
+  "Bingbot",
+  "DuckDuckBot",
+  "Applebot",
+  // OpenAI
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  // Anthropic
+  "ClaudeBot",
+  "Claude-User",
+  "Claude-SearchBot",
+  "anthropic-ai",
+  // Perplexity
+  "PerplexityBot",
+  "Perplexity-User",
+  // Google AI control token
+  "Google-Extended",
+  // Apple AI control token
+  "Applebot-Extended",
+  // Meta
+  "Meta-ExternalAgent",
+  "Meta-ExternalFetcher",
+  "FacebookBot",
+  // Amazon
+  "Amazonbot",
+  // Others
+  "CCBot",
+  "DuckAssistBot",
+  "MistralAI-User",
+  "cohere-ai",
+  "Diffbot",
+  "YouBot",
+] as const;
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = getCanonicalBaseUrl();
-  const isProductionDomain =
-    PRODUCTION_HOSTS.includes(baseUrl) && process.env.VERCEL_ENV !== "preview";
-
-  // Disallow all crawling on staging, preview, or non-production hosts
-  if (!isProductionDomain) {
+  // Disallow all crawling and omit sitemap on non-production hosts (preview, staging, local)
+  if (!isProductionEnvironment()) {
     return {
       rules: {
         userAgent: "*",
@@ -16,12 +55,22 @@ export default function robots(): MetadataRoute.Robots {
     };
   }
 
+  const uniqueCrawlers = Array.from(new Set(ALLOWED_CRAWLERS));
+  const sitemapHost = getProductionWwwHost();
+
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/"],
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      ...uniqueCrawlers.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow: ["/api/"],
+      })),
+    ],
+    sitemap: `${sitemapHost}/sitemap.xml`,
   };
 }

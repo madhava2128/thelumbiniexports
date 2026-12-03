@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { Header, Footer, FloatingWhatsApp } from "@/components/layout";
+import { getCanonicalBaseUrl, isProductionEnvironment } from "@/lib/routes";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -17,11 +18,8 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thelumbiniexports.in";
-const isProduction =
-  siteUrl === "https://www.thelumbiniexports.in" ||
-  siteUrl === "https://thelumbiniexports.in" ||
-  process.env.NODE_ENV !== "production";
+const siteUrl = getCanonicalBaseUrl();
+const isProduction = isProductionEnvironment();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

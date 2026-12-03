@@ -67,3 +67,7 @@ function loadTsModule(filePath, cache = new Map()) {
 export function loadRoutesModule() {
   return loadTsModule(path.join(projectRoot, "src", "lib", "routes.ts"));
 }
+
+export function loadRobotsModule() {
+  return loadTsModule(path.join(projectRoot, "src", "app", "robots.ts"));
+}

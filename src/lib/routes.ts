@@ -17,10 +17,22 @@ export interface PublicRoute {
   imagePath?: string;
 }
 
+export const PRODUCTION_WWW_HOST = "https://www.thelumbiniexports.in";
+
 export const PRODUCTION_HOSTS = [
-  "https://www.thelumbiniexports.in",
+  PRODUCTION_WWW_HOST,
   "https://thelumbiniexports.in",
 ];
+
+/**
+ * Returns true only when running for the live production domain (not preview/staging/local URL).
+ */
+export function isProductionEnvironment(): boolean {
+  const baseUrl = getCanonicalBaseUrl();
+  return (
+    PRODUCTION_HOSTS.includes(baseUrl) && process.env.VERCEL_ENV !== "preview"
+  );
+}
 
 /**
  * Resolves the canonical base URL without a trailing slash.
@@ -28,6 +40,14 @@ export const PRODUCTION_HOSTS = [
 export function getCanonicalBaseUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || PRODUCTION_HOSTS[0];
   return raw.replace(/\/+$/, "");
+}
+
+/**
+ * Resolves the canonical www production host for sitemap URLs.
+ */
+export function getProductionWwwHost(): string {
+  const baseUrl = getCanonicalBaseUrl();
+  return baseUrl === "https://thelumbiniexports.in" ? PRODUCTION_WWW_HOST : baseUrl;
 }
 
 /**

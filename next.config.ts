@@ -21,6 +21,19 @@ const nextConfig: NextConfig = {
     "/verify/**": ["./data/**/*"],
     "/api/verify/**": ["./data/**/*"],
   },
+  async headers() {
+    return [
+      {
+        source: "/robots.txt",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "text/plain; charset=utf-8",
+          },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
