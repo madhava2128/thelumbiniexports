@@ -7,21 +7,15 @@ import {
   Eyebrow,
   Button,
   SiteImage,
+  Breadcrumbs,
 } from "@/components/ui";
 import { companyContent } from "@/content/company";
 import { siteConfig } from "@/content/site";
 import { stones } from "@/content/stones";
 
-import { JsonLd, getBreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "About The Lumbini Exports | Granite Unit in Hanamkonda",
-  description:
-    "Learn about The Lumbini Exports, established in 2023 in Elkathurthy, Hanamkonda, Telangana. Architectural granite cutting, polishing, and export unit.",
-  alternates: {
-    canonical: "/company",
-  },
-};
+export const metadata: Metadata = buildMetadata("company");
 
 export default function CompanyPage() {
   const {
@@ -44,14 +38,6 @@ export default function CompanyPage() {
 
   return (
     <div className="flex-1">
-      {/* Structured Data: BreadcrumbList */}
-      <JsonLd
-        data={getBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Company", path: "/company" },
-        ])}
-      />
-
       {/* 1. Page Header Band (Charcoal) */}
       <Section
         background="charcoal"
@@ -60,20 +46,7 @@ export default function CompanyPage() {
       >
         <Container>
           <div className="max-w-3xl space-y-4">
-            {/* Breadcrumb Navigation */}
-            <nav aria-label="Breadcrumb" className="mb-2">
-              <ol className="flex items-center gap-2 text-xs font-sans text-ivory/60">
-                <li>
-                  <Link href="/" className="hover:text-gold transition-colors">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="text-ivory/30">/</li>
-                <li className="font-semibold text-ivory" aria-current="page">
-                  Company
-                </li>
-              </ol>
-            </nav>
+            <Breadcrumbs path="/company" variant="onDark" className="mb-2" />
 
             <Eyebrow accent="gold" withLine>
               {header.badge}
@@ -113,6 +86,30 @@ export default function CompanyPage() {
                 {story.paragraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
+                <p>
+                  Learn more about our cutting and polishing{" "}
+                  <Link
+                    href="/infrastructure"
+                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                  >
+                    Infrastructure
+                  </Link>
+                  , browse our{" "}
+                  <Link
+                    href="/collection"
+                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                  >
+                    Collection
+                  </Link>
+                  , or{" "}
+                  <Link
+                    href="/get-quote"
+                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                  >
+                    Request a Quote
+                  </Link>{" "}
+                  for project pricing.
+                </p>
               </div>
             </div>
 
@@ -257,39 +254,50 @@ export default function CompanyPage() {
               href="/collection"
               className="text-xs font-sans font-semibold uppercase tracking-wider text-obsidian hover:text-gold transition-colors inline-flex items-center gap-1.5"
             >
-              <span>Explore Full Collection</span>
+              <span>View Granite Collection</span>
               <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
 
           {/* Responsive granite cards grid: 4 cols wide desktop, 3 cols laptop, 2 cols tablet, 1 col mobile */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
-            {stones.map((stone) => (
-              <Link
-                key={stone.slug}
-                href={`/collection/${stone.slug}`}
-                className="group flex flex-col justify-between p-6 bg-ivory-surface border border-stone/20 rounded-xs hover:border-gold/50 hover:bg-white/60 transition-all duration-200"
-              >
-                <div>
-                  <span className="type-label text-[10px] text-sage tracking-wider uppercase block">
-                    {stone.category}
-                  </span>
-                  <p className="font-sans font-semibold text-obsidian group-hover:text-gold-hover transition-colors text-base mt-1 line-clamp-1">
-                    {stone.name}
-                  </p>
-                  <p className="text-xs text-stone-grey-text line-clamp-2 mt-1.5 leading-relaxed">
-                    {stone.shortDescription}
-                  </p>
-                </div>
+            {stones.map((stone) => {
+              const cardLinkLabel =
+                stone.category === "Finish"
+                  ? `View ${stone.name} finish details`
+                  : `View ${stone.name} granite details`;
 
-                <div className="mt-4 pt-3 border-t border-stone/10 flex items-center justify-between text-xs text-stone-grey-text group-hover:text-gold transition-colors">
-                  <span className="uppercase tracking-wider text-[11px]">View Specs</span>
-                  <span className="transform group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">
-                    &rarr;
-                  </span>
-                </div>
-              </Link>
-            ))}
+              return (
+                <article
+                  key={stone.slug}
+                  className="group relative h-full flex flex-col justify-between p-6 bg-ivory-surface border border-stone/20 rounded-xs hover:border-gold/50 hover:bg-white/60 transition-all duration-200"
+                >
+                  <div>
+                    <span className="type-label text-[10px] text-sage tracking-wider uppercase block">
+                      {stone.category}
+                    </span>
+                    <h3 className="font-sans font-semibold text-obsidian group-hover:text-gold-hover transition-colors text-base mt-1 line-clamp-1">
+                      {stone.name}
+                    </h3>
+                    <p className="text-xs text-stone-grey-text line-clamp-2 mt-1.5 leading-relaxed">
+                      {stone.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-stone/10 flex items-center justify-between gap-2 text-xs text-stone-grey-text group-hover:text-gold transition-colors">
+                    <Link
+                      href={`/collection/${stone.slug}`}
+                      className="uppercase tracking-wider text-[11px] font-medium leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs"
+                    >
+                      {cardLinkLabel}
+                    </Link>
+                    <span className="transform group-hover:translate-x-1 transition-transform duration-200 shrink-0" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </Section>

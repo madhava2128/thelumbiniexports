@@ -8,15 +8,9 @@ import {
   HomeClosingCta,
 } from "@/components/sections";
 import { JsonLd, getHomeJsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Granite Exporter in Telangana | The Lumbini Exports",
-  description:
-    "Granite cutting, polishing and export in Hanamkonda, Telangana. Tan Brown, Peacock Brown, Royal Blue, Safari Blue, Honey Blue, Lapotra and Flaming.",
-  alternates: {
-    canonical: "/",
-  },
-};
+export const metadata: Metadata = buildMetadata("home");
 
 export default function HomePage() {
   return (

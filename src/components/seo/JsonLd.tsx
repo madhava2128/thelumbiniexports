@@ -2,7 +2,7 @@ import React from "react";
 import { siteConfig } from "@/content/site";
 import { imageSlots } from "@/content/images";
 import { type StoneItem } from "@/content/stones";
-import { getCanonicalBaseUrl, toAbsoluteUrl } from "@/lib/routes";
+import { getProductionWwwHost, toAbsoluteUrl, type BreadcrumbItem } from "@/lib/routes";
 
 export function JsonLd({
   data,
@@ -24,7 +24,7 @@ export function JsonLd({
  * Includes only facts visibly rendered on the page (name, addresses, phone, email, foundingDate).
  */
 export function getHomeJsonLd() {
-  const baseUrl = getCanonicalBaseUrl();
+  const baseUrl = getProductionWwwHost();
 
   const organization = {
     "@context": "https://schema.org",
@@ -74,10 +74,12 @@ export function getHomeJsonLd() {
 }
 
 /**
- * Generates BreadcrumbList structured data.
+ * Generates BreadcrumbList structured data from canonical breadcrumb items.
  */
-export function getBreadcrumbJsonLd(items: { name: string; path: string }[]) {
-  const baseUrl = getCanonicalBaseUrl();
+export function getBreadcrumbJsonLd(
+  items: { name: string; path: string; url?: string }[] | BreadcrumbItem[]
+) {
+  const baseUrl = getProductionWwwHost();
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -85,7 +87,9 @@ export function getBreadcrumbJsonLd(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.path.startsWith("http")
+      item: item.url
+        ? item.url
+        : item.path.startsWith("http")
         ? item.path
         : toAbsoluteUrl(item.path, baseUrl),
     })),
@@ -96,7 +100,7 @@ export function getBreadcrumbJsonLd(items: { name: string; path: string }[]) {
  * Generates ItemList structured data for Collection page.
  */
 export function getCollectionJsonLd(stones: StoneItem[]) {
-  const baseUrl = getCanonicalBaseUrl();
+  const baseUrl = getProductionWwwHost();
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -115,7 +119,7 @@ export function getCollectionJsonLd(stones: StoneItem[]) {
  * Every field matches visible page content. Strictly NO offers, prices, ratings or reviews.
  */
 export function getStoneProductJsonLd(stone: StoneItem) {
-  const baseUrl = getCanonicalBaseUrl();
+  const baseUrl = getProductionWwwHost();
   const mainSlot = imageSlots[stone.imageKeys.main];
   const imageUrl = mainSlot?.src
     ? toAbsoluteUrl(mainSlot.src, baseUrl)

@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, Section, Heading, Eyebrow } from "@/components/ui";
-import { JsonLd, getBreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { Container, Section, Heading, Eyebrow, Breadcrumbs } from "@/components/ui";
 import { getPublicRoutes, type PublicRoute } from "@/lib/routes";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Site Map | The Lumbini Exports",
-  description:
-    "Browse all pages on The Lumbini Exports website, including granite colours, finishes, processing unit details, and quote requests.",
-  alternates: {
-    canonical: "/site-map",
-  },
-};
+export const metadata: Metadata = buildMetadata("site-map");
 
 function RouteList({ items }: { items: PublicRoute[] }) {
   return (
@@ -19,19 +12,17 @@ function RouteList({ items }: { items: PublicRoute[] }) {
       {items.map((route) => (
         <li
           key={route.path}
-          className="border-b border-stone/15 pb-2.5 last:border-b-0 last:pb-0"
+          className="border-b border-stone/15 pb-2.5 last:border-b-0 last:pb-0 flex items-baseline justify-between gap-4"
         >
           <Link
             href={route.path}
-            className="group flex items-baseline justify-between gap-4 font-sans text-base text-obsidian hover:text-gold-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-xs py-0.5"
+            className="font-sans text-base text-obsidian hover:text-gold-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-xs py-0.5 font-medium underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
           >
-            <span className="font-medium underline decoration-gold/40 underline-offset-4 group-hover:decoration-gold">
-              {route.title}
-            </span>
-            <span className="font-mono text-xs text-stone-grey-text shrink-0">
-              {route.path}
-            </span>
+            {route.title}
           </Link>
+          <span className="font-mono text-xs text-stone-grey-text shrink-0">
+            {route.path}
+          </span>
         </li>
       ))}
     </ul>
@@ -50,13 +41,6 @@ export default function SiteMapPage() {
 
   return (
     <div className="flex-1">
-      <JsonLd
-        data={getBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Site Map", path: "/site-map" },
-        ])}
-      />
-
       {/* 1. Page Header Band (Charcoal) */}
       <Section
         background="charcoal"
@@ -65,21 +49,7 @@ export default function SiteMapPage() {
       >
         <Container>
           <div className="max-w-3xl space-y-4">
-            <nav aria-label="Breadcrumb" className="mb-2">
-              <ol className="flex items-center gap-2 text-xs font-sans text-ivory/60">
-                <li>
-                  <Link href="/" className="hover:text-gold transition-colors">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="text-ivory/30">
-                  /
-                </li>
-                <li className="font-semibold text-ivory" aria-current="page">
-                  Site Map
-                </li>
-              </ol>
-            </nav>
+            <Breadcrumbs path="/site-map" variant="onDark" className="mb-2" />
 
             <Eyebrow accent="gold" withLine>
               Website Directory
@@ -150,7 +120,7 @@ export default function SiteMapPage() {
                     href={collectionRoute.path}
                     className="text-xs font-sans font-semibold uppercase tracking-wider text-obsidian underline decoration-gold hover:text-gold-hover transition-colors"
                   >
-                    View Catalog &rarr;
+                    View Granite Collection
                   </Link>
                 )}
               </div>

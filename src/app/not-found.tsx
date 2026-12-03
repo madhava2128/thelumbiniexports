@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import { Container, Section, Heading, Eyebrow, Button } from "@/components/ui";
+import { buildMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = buildMetadata("not-found");
 
 export default function NotFound() {
   return (

@@ -1,13 +1,14 @@
 import React from "react";
 import Link from "next/link";
-import { Container, Section, Heading, Eyebrow } from "@/components/ui";
+import { Container, Section, Heading, Eyebrow, Breadcrumbs } from "@/components/ui";
 import { type LegalDocument, LEGAL_LAST_UPDATED } from "@/content/legal";
 
 export interface LegalPageLayoutProps {
   document: LegalDocument;
+  routePath: string;
 }
 
-export function LegalPageLayout({ document }: LegalPageLayoutProps) {
+export function LegalPageLayout({ document, routePath }: LegalPageLayoutProps) {
   return (
     <div className="flex-1">
       {/* 1. Page Header (Charcoal) */}
@@ -18,20 +19,7 @@ export function LegalPageLayout({ document }: LegalPageLayoutProps) {
       >
         <Container>
           <div className="max-w-3xl space-y-4">
-            {/* Breadcrumb Navigation */}
-            <nav aria-label="Breadcrumb" className="mb-2">
-              <ol className="flex items-center gap-2 text-xs font-sans text-ivory/60">
-                <li>
-                  <Link href="/" className="hover:text-gold transition-colors">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="text-ivory/30">/</li>
-                <li className="font-semibold text-ivory" aria-current="page">
-                  {document.title}
-                </li>
-              </ol>
-            </nav>
+            <Breadcrumbs path={routePath} variant="onDark" className="mb-2" />
 
             <Eyebrow accent="gold" withLine>
               {document.eyebrow}
@@ -75,14 +63,24 @@ export function LegalPageLayout({ document }: LegalPageLayoutProps) {
                   </ul>
                 </nav>
 
-                <div className="pt-4 border-t border-stone/15 text-[11px] font-sans text-stone-grey-text">
-                  Questions? Email us at{" "}
-                  <a
-                    href="mailto:thelumbiniexports@gmail.com"
-                    className="text-obsidian underline hover:text-gold"
-                  >
-                    thelumbiniexports@gmail.com
-                  </a>
+                <div className="pt-4 border-t border-stone/15 text-[11px] font-sans text-stone-grey-text space-y-1.5">
+                  <p>
+                    Questions? Email{" "}
+                    <a
+                      href="mailto:thelumbiniexports@gmail.com"
+                      className="text-obsidian underline hover:text-gold"
+                    >
+                      thelumbiniexports@gmail.com
+                    </a>{" "}
+                    or use{" "}
+                    <Link
+                      href="/get-quote"
+                      className="text-obsidian font-semibold underline hover:text-gold"
+                    >
+                      Request a Quote
+                    </Link>
+                    .
+                  </p>
                 </div>
               </div>
             </aside>
@@ -138,21 +136,31 @@ export function LegalPageLayout({ document }: LegalPageLayoutProps) {
                   href="/"
                   className="font-sans font-semibold uppercase tracking-wider text-obsidian hover:text-gold transition-colors"
                 >
-                  &larr; Return to Home
+                  Return to Home
                 </Link>
-                <div className="flex items-center gap-4">
-                  <Link
-                    href="/terms"
-                    className="text-stone-grey-text hover:text-obsidian transition-colors"
-                  >
-                    Terms &amp; Conditions
-                  </Link>
+                <div className="flex flex-wrap items-center gap-4">
+                  {routePath !== "/terms" && (
+                    <Link
+                      href="/terms"
+                      className="text-stone-grey-text hover:text-obsidian transition-colors"
+                    >
+                      Terms &amp; Conditions
+                    </Link>
+                  )}
+                  {routePath !== "/privacy" && (
+                    <Link
+                      href="/privacy"
+                      className="text-stone-grey-text hover:text-obsidian transition-colors"
+                    >
+                      Privacy Policy
+                    </Link>
+                  )}
                   <span className="text-stone/40" aria-hidden="true">&bull;</span>
                   <Link
-                    href="/privacy"
+                    href="/site-map"
                     className="text-stone-grey-text hover:text-obsidian transition-colors"
                   >
-                    Privacy Policy
+                    Site Map
                   </Link>
                   <span className="text-stone/40" aria-hidden="true">&bull;</span>
                   <Link

@@ -35,9 +35,9 @@ export const stones: StoneItem[] = [
     name: "Tan Brown",
     category: "Colour",
     lastUpdated: "2026-12-03",
-    metaTitle: "Tan Brown Granite | The Lumbini Exports",
+    metaTitle: "Tan Brown Granite",
     metaDescription:
-      "Tan Brown natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Reddish-brown crystal slabs and tiles for countertops and stairs.",
+      "Tan Brown granite features reddish-brown crystal flecks on a deep brown base. View slab photos and request a quote from The Lumbini Exports.",
     shortDescription:
       "Tan Brown is a dark natural granite supplied by The Lumbini Exports in Hanamkonda, Telangana, known for reddish-brown crystal flecks on a deep brown base.",
     // TODO(client): confirm quarry origin and batch-specific variation notes
@@ -68,9 +68,9 @@ export const stones: StoneItem[] = [
     name: "Peacock Brown",
     category: "Colour",
     lastUpdated: "2026-12-03",
-    metaTitle: "Peacock Brown Granite | The Lumbini Exports",
+    metaTitle: "Peacock Brown Granite",
     metaDescription:
-      "Peacock Brown natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Even dark brown grain slabs for commercial flooring.",
+      "Peacock Brown granite offers warm dark-brown tones with even mineral grain. Explore calibrated slab options and request a factory quote.",
     shortDescription:
       "Peacock Brown is a warm natural brown granite offered by The Lumbini Exports in Hanamkonda, Telangana, valued for balanced dark-brown crystal grain.",
     // TODO(client): confirm distinct colour/grain classification vs Tan Brown
@@ -101,9 +101,9 @@ export const stones: StoneItem[] = [
     name: "Royal Blue",
     category: "Colour",
     lastUpdated: "2026-12-03",
-    metaTitle: "Royal Blue Granite | The Lumbini Exports",
+    metaTitle: "Royal Blue Granite",
     metaDescription:
-      "Royal Blue natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Deep blue and charcoal slabs for reception counters and facades.",
+      "Royal Blue is a deep-toned granite pairing dark blue crystals with subtle charcoal grey. View specifications and request a quote today.",
     shortDescription:
       "Royal Blue is a deep-toned natural granite supplied by The Lumbini Exports in Hanamkonda, Telangana, combining dark blue crystals with subtle grey charcoal.",
     longDescription:
@@ -133,9 +133,9 @@ export const stones: StoneItem[] = [
     name: "Safari Blue",
     category: "Colour",
     lastUpdated: "2026-12-03",
-    metaTitle: "Safari Blue Granite | The Lumbini Exports",
+    metaTitle: "Safari Blue Granite",
     metaDescription:
-      "Safari Blue natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Cool blue-grey veined slabs for vanity tops and landscape paving.",
+      "Safari Blue granite blends cool blue-grey hues with steady mineral movement for wide paving. See slab finishes and ask for a quote.",
     shortDescription:
       "Safari Blue is a cool blue-grey granite supplied by The Lumbini Exports in Hanamkonda, Telangana, showing uniform mineral movement suited to wide paving.",
     longDescription:
@@ -165,9 +165,9 @@ export const stones: StoneItem[] = [
     name: "Honey Blue",
     category: "Colour",
     lastUpdated: "2026-12-03",
-    metaTitle: "Honey Blue Granite | The Lumbini Exports",
+    metaTitle: "Honey Blue Granite",
     metaDescription:
-      "Honey Blue natural granite processed by The Lumbini Exports in Hanamkonda, Telangana. Warm golden honey tones blended with blue-grey mineral grain.",
+      "Honey Blue pairs warm golden mineral tones with a cool blue-grey crystalline base. Inspect textures and request a direct quarry-unit quote.",
     shortDescription:
       "Honey Blue is a multi-tone granite supplied by The Lumbini Exports in Hanamkonda, Telangana, blending warm golden mineral notes into cool blue-grey stone.",
     longDescription:
@@ -197,9 +197,9 @@ export const stones: StoneItem[] = [
     name: "Lapotra",
     category: "Finish",
     lastUpdated: "2026-12-03",
-    metaTitle: "Lapotra Anti-Skid Granite | The Lumbini Exports",
+    metaTitle: "Lapotra Anti-Skid Granite Finish",
     metaDescription:
-      "Lapotra anti-skid granite finish processed by The Lumbini Exports in Hanamkonda, Telangana. Brushed slip-resistant granite slabs for pools and walkways.",
+      "Lapotra is an anti-skid granite finish for surfaces where grip matters. See it at The Lumbini Exports in Hanamkonda and request a quote.",
     shortDescription:
       "Lapotra is an anti-skid granite surface finish processed by The Lumbini Exports in Hanamkonda, Telangana, made specifically for outdoor zones where grip matters.",
     longDescription:
@@ -229,9 +229,9 @@ export const stones: StoneItem[] = [
     name: "Flaming",
     category: "Finish",
     lastUpdated: "2026-12-03",
-    metaTitle: "Flaming Granite Finish | The Lumbini Exports",
+    metaTitle: "Flamed Granite Finish",
     metaDescription:
-      "Flaming flame-torched granite finish processed by The Lumbini Exports in Hanamkonda, Telangana. Heavy-duty non-slip paving slabs and outdoor driveways.",
+      "Flaming granite has a flame-torched upper surface for outdoor grip. See our flamed finish at The Lumbini Exports and request a quote.",
     shortDescription:
       "Flaming is a thermal flame-torched granite finish processed by The Lumbini Exports in Hanamkonda, Telangana, creating a rough, high-grip upper surface.",
     longDescription:

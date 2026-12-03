@@ -10,15 +10,9 @@ export interface InfrastructureSubNavProps {
 }
 
 export function InfrastructureSubNav({ sections }: InfrastructureSubNavProps) {
-  const [activeId, setActiveId] = useState<string>(() => {
-    if (typeof window !== "undefined") {
-      const currentHash = window.location.hash.replace("#", "");
-      if (currentHash && sections.some((s) => s.id === currentHash)) {
-        return currentHash;
-      }
-    }
-    return sections[0]?.id || "machines";
-  });
+  const [activeId, setActiveId] = useState<string>(
+    sections[0]?.id || "machines"
+  );
 
   // Handle smooth scroll on anchor click and update URL hash
   const handleAnchorClick = useCallback(
@@ -35,14 +29,16 @@ export function InfrastructureSubNav({ sections }: InfrastructureSubNavProps) {
   );
 
   useEffect(() => {
-    // Listen for manual hash changes
-    const handleHashChange = () => {
+    // Sync initial hash after hydration without causing SSR/client mismatch
+    const syncHash = () => {
       const hash = window.location.hash.replace("#", "");
       if (hash && sections.some((s) => s.id === hash)) {
         setActiveId(hash);
       }
     };
-    window.addEventListener("hashchange", handleHashChange);
+    syncHash();
+
+    window.addEventListener("hashchange", syncHash);
 
     // Set up IntersectionObserver for robust section tracking
     const observerCallback: IntersectionObserverCallback = (entries) => {
@@ -74,7 +70,7 @@ export function InfrastructureSubNav({ sections }: InfrastructureSubNavProps) {
     });
 
     return () => {
-      window.removeEventListener("hashchange", handleHashChange);
+      window.removeEventListener("hashchange", syncHash);
       observer.disconnect();
     };
   }, [sections]);

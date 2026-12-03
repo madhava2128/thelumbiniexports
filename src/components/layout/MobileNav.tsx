@@ -88,13 +88,16 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className={cn(
+        "fixed inset-0 z-50 justify-end",
+        isOpen ? "flex" : "hidden"
+      )}
       role="dialog"
       aria-modal="true"
+      aria-hidden={!isOpen}
+      inert={!isOpen}
       aria-label="Mobile Navigation Menu"
     >
       {/* Dimmed backdrop */}

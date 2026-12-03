@@ -9,6 +9,7 @@ import {
   Button,
   Divider,
   SiteImage,
+  Breadcrumbs,
 } from "@/components/ui";
 import {
   StoneGallery,
@@ -16,13 +17,12 @@ import {
   StoneQuotePanel,
   StoneQuoteNavButton,
 } from "@/components/collection";
-import { imageSlots } from "@/content/images";
 import { stones, getStoneBySlug } from "@/content/stones";
 import {
   JsonLd,
   getStoneProductJsonLd,
-  getBreadcrumbJsonLd,
 } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/metadata";
 
 interface StoneDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -44,37 +44,7 @@ export async function generateMetadata({
     notFound();
   }
 
-  const title = stone.metaTitle;
-  const description = stone.metaDescription;
-  const mainSlot = imageSlots[stone.imageKeys.main];
-  const ogImageUrl = mainSlot?.src || "/images/og-default.jpg";
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/collection/${stone.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `/collection/${stone.slug}`,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 800,
-          alt: mainSlot?.alt || `${stone.name} granite slab`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImageUrl],
-    },
-  };
+  return buildMetadata(`collection/${stone.slug}`);
 }
 
 export default async function StoneDetailPage({ params }: StoneDetailPageProps) {
@@ -87,48 +57,24 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
 
   // Filter out current stone for "Other Stones" row
   const otherStones = stones.filter((s) => s.slug !== stone.slug);
+  const stoneHeading =
+    stone.category === "Finish"
+      ? `${stone.name} Granite Finish`
+      : `${stone.name} Granite`;
 
   return (
     <div className="flex-1">
-      {/* Structured data: Product & BreadcrumbList */}
+      {/* Structured data: Product */}
       <JsonLd data={getStoneProductJsonLd(stone)} />
-      <JsonLd
-        data={getBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Collection", path: "/collection" },
-          { name: stone.name, path: `/collection/${stone.slug}` },
-        ])}
-      />
 
       {/* 1. Main Detail Section on Ivory Stone */}
       <Section background="ivory" spacing="default" className="pt-6 sm:pt-8 pb-16">
         <Container>
-          {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="mb-6 sm:mb-8">
-            <ol className="flex items-center gap-2 text-xs font-sans text-stone-grey-text">
-              <li>
-                <Link
-                  href="/"
-                  className="hover:text-gold transition-colors"
-                >
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true" className="text-stone/60">/</li>
-              <li>
-                <Link
-                  href="/collection"
-                  className="hover:text-gold transition-colors"
-                >
-                  Collection
-                </Link>
-              </li>
-              <li aria-hidden="true" className="text-stone/60">/</li>
-              <li className="font-semibold text-obsidian truncate" aria-current="page">
-                {stone.name}
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs
+            path={`/collection/${stone.slug}`}
+            variant="onLight"
+            className="mb-6 sm:mb-8"
+          />
 
           {/* Core Content Grid: Gallery & Specs (Left) + Quote Panel (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -148,7 +94,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
 
                 {/* Single H1 for the page */}
                 <Heading variant="display" as="h1" className="text-obsidian leading-tight">
-                  {stone.name}
+                  {stoneHeading}
                 </Heading>
 
                 <p className="type-body text-stone-grey-text text-base sm:text-lg">
@@ -169,6 +115,35 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                 </Heading>
                 <div className="type-body text-stone-grey-text space-y-4 text-base sm:text-lg leading-relaxed">
                   <p>{stone.longDescription}</p>
+                  {stone.category === "Colour" ? (
+                    <p className="text-sm sm:text-base text-stone-grey-text">
+                      See our finishes:{" "}
+                      <Link
+                        href="/collection/lapotra"
+                        className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                      >
+                        Lapotra
+                      </Link>{" "}
+                      and{" "}
+                      <Link
+                        href="/collection/flaming"
+                        className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                      >
+                        Flaming
+                      </Link>
+                      .
+                    </p>
+                  ) : (
+                    <p className="text-sm sm:text-base text-stone-grey-text">
+                      <Link
+                        href="/collection"
+                        className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                      >
+                        See our granite colours
+                      </Link>
+                      .
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -197,6 +172,23 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                   <li>Custom dimensional cutting to architectural project schedules</li>
                   <li>Export packaging with protective wooden crating</li>
                 </ul>
+                <p className="pt-2 border-t border-stone/15 leading-relaxed">
+                  Explore our cutting and polishing{" "}
+                  <Link
+                    href="/infrastructure"
+                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                  >
+                    Infrastructure
+                  </Link>{" "}
+                  or{" "}
+                  <Link
+                    href="/get-quote"
+                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                  >
+                    Request a Quote
+                  </Link>
+                  .
+                </p>
               </div>
             </div>
           </div>
@@ -219,47 +211,58 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
               href="/collection"
               className="text-xs font-sans font-semibold uppercase tracking-wider text-obsidian hover:text-gold transition-colors inline-flex items-center gap-1.5"
             >
-              <span>View All Collection</span>
+              <span>View Granite Collection</span>
               <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl">
-            {otherStones.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/collection/${item.slug}`}
-                className="group flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/40 hover:-translate-y-1 transition-all duration-300"
-              >
-                <div>
-                  <div className="overflow-hidden bg-obsidian aspect-[3/2]">
-                    <SiteImage
-                      imageKey={item.imageKeys.main}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-5 space-y-2">
-                    <span className="type-label text-[10px] text-sage font-semibold uppercase">
-                      {item.category}
-                    </span>
-                    <p className="font-sans font-semibold text-obsidian group-hover:text-gold-hover transition-colors text-base line-clamp-1">
-                      {item.name}
-                    </p>
-                    <p className="type-body text-stone-grey-text text-xs line-clamp-2">
-                      {item.shortDescription}
-                    </p>
-                  </div>
-                </div>
+            {otherStones.map((item) => {
+              const itemLinkLabel =
+                item.category === "Finish"
+                  ? `View ${item.name} finish details`
+                  : `View ${item.name} granite details`;
 
-                <div className="px-5 pb-5 pt-2 flex items-center justify-between border-t border-stone/10 text-xs text-obsidian group-hover:text-gold transition-colors font-medium">
-                  <span className="uppercase tracking-wider text-[11px]">View Details</span>
-                  <span className="transform group-hover:translate-x-1 transition-transform duration-200 text-gold" aria-hidden="true">
-                    &rarr;
-                  </span>
-                </div>
-              </Link>
-            ))}
+              return (
+                <article
+                  key={item.slug}
+                  className="group relative h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/40 hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div>
+                    <div className="overflow-hidden bg-obsidian aspect-[3/2]">
+                      <SiteImage
+                        imageKey={item.imageKeys.main}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-5 space-y-2">
+                      <span className="type-label text-[10px] text-sage font-semibold uppercase">
+                        {item.category}
+                      </span>
+                      <h3 className="font-sans font-semibold text-obsidian group-hover:text-gold-hover transition-colors text-base line-clamp-1">
+                        {item.name}
+                      </h3>
+                      <p className="type-body text-stone-grey-text text-xs line-clamp-2">
+                        {item.shortDescription}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-stone/10 text-xs text-obsidian group-hover:text-gold transition-colors font-medium">
+                    <Link
+                      href={`/collection/${item.slug}`}
+                      className="uppercase tracking-wider text-[11px] leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs"
+                    >
+                      {itemLinkLabel}
+                    </Link>
+                    <span className="transform group-hover:translate-x-1 transition-transform duration-200 text-gold shrink-0" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </Section>

@@ -12,9 +12,16 @@ export type RouteGroup =
 export interface PublicRoute {
   path: string;
   title: string;
+  parent?: string;
   group: RouteGroup;
   lastModified: string;
   imagePath?: string;
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+  url: string;
 }
 
 export const PRODUCTION_WWW_HOST = "https://www.thelumbiniexports.in";
@@ -47,7 +54,14 @@ export function getCanonicalBaseUrl(): string {
  */
 export function getProductionWwwHost(): string {
   const baseUrl = getCanonicalBaseUrl();
-  return baseUrl === "https://thelumbiniexports.in" ? PRODUCTION_WWW_HOST : baseUrl;
+  if (
+    baseUrl === "https://thelumbiniexports.in" ||
+    baseUrl === "http://thelumbiniexports.in" ||
+    baseUrl === "http://www.thelumbiniexports.in"
+  ) {
+    return PRODUCTION_WWW_HOST;
+  }
+  return baseUrl;
 }
 
 /**
@@ -74,6 +88,7 @@ function stoneToRoute(stone: StoneItem, collectionBasePath: string): PublicRoute
   return {
     path: `${collectionBasePath}/${stone.slug}`,
     title: stone.name,
+    parent: collectionBasePath,
     group,
     lastModified: stone.lastUpdated || DEFAULT_LAST_UPDATED,
     imagePath: mainSlot?.src || undefined,
@@ -91,6 +106,7 @@ export function getPublicRoutes(): PublicRoute[] {
   const mainRoutes: PublicRoute[] = headerNav.map((item) => ({
     path: item.href,
     title: item.label,
+    parent: item.href === "/" ? undefined : "/",
     group: "Main",
     lastModified: pageLastUpdated[item.href] || DEFAULT_LAST_UPDATED,
   }));
@@ -106,6 +122,7 @@ export function getPublicRoutes(): PublicRoute[] {
   const legalRoutes: PublicRoute[] = footerNav.legal.map((item) => ({
     path: item.href,
     title: item.label,
+    parent: "/",
     group: "Legal",
     lastModified: pageLastUpdated[item.href] || DEFAULT_LAST_UPDATED,
   }));
@@ -131,3 +148,43 @@ export function getPublicRoutes(): PublicRoute[] {
 }
 
 export const publicRoutes: PublicRoute[] = getPublicRoutes();
+
+/**
+ * Resolves the authoritative breadcrumb trail for a public route path by walking
+ * `parent` links in `src/lib/routes.ts`. Returns `[]` for `/` and unknown/404 paths.
+ */
+export function getBreadcrumbs(routePath: string): BreadcrumbItem[] {
+  const cleanPath = (routePath.split("?")[0].split("#")[0] || "/").replace(
+    /\/+$/,
+    ""
+  ) || "/";
+
+  if (cleanPath === "/") {
+    return [];
+  }
+
+  const routeByPath = new Map<string, PublicRoute>(
+    publicRoutes.map((route) => [route.path, route])
+  );
+  const current = routeByPath.get(cleanPath);
+  if (!current) {
+    return [];
+  }
+
+  const baseUrl = getProductionWwwHost();
+  const chain: BreadcrumbItem[] = [];
+  const visited = new Set<string>();
+  let node: PublicRoute | undefined = current;
+
+  while (node && !visited.has(node.path)) {
+    visited.add(node.path);
+    chain.unshift({
+      name: node.title,
+      path: node.path,
+      url: toAbsoluteUrl(node.path, baseUrl),
+    });
+    node = node.parent ? routeByPath.get(node.parent) : undefined;
+  }
+
+  return chain;
+}

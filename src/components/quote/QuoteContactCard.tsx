@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { siteConfig } from "@/content/site";
 
 export function QuoteContactCard() {
@@ -161,6 +162,44 @@ export function QuoteContactCard() {
           <li>Destination seaport or delivery city for freight calculation</li>
           <li>Target installation date or required shipment schedule</li>
         </ul>
+        <p className="pt-3 border-t border-gold/20 text-xs text-ivory/80 leading-relaxed">
+          Explore our{" "}
+          <Link
+            href="/collection"
+            className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
+          >
+            Collection
+          </Link>
+          , read about our{" "}
+          <Link
+            href="/company"
+            className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
+          >
+            Company
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/infrastructure"
+            className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
+          >
+            Infrastructure
+          </Link>
+          , or review our{" "}
+          <Link
+            href="/privacy"
+            className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
+          >
+            Privacy Policy
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/terms"
+            className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
+          >
+            Terms &amp; Conditions
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

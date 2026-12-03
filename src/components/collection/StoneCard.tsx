@@ -9,12 +9,13 @@ export interface StoneCardProps {
 }
 
 export function StoneCard({ stone, priority = false }: StoneCardProps) {
+  const linkLabel =
+    stone.category === "Finish"
+      ? `View ${stone.name} finish details`
+      : `View ${stone.name} granite details`;
+
   return (
-    <article className="h-full">
-      <Link
-        href={`/collection/${stone.slug}`}
-        className="group h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/50 hover:-translate-y-1 transition-all duration-300"
-      >
+    <article className="group relative h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/50 hover:-translate-y-1 transition-all duration-300">
       <div>
         {/* Real Stone Photo Container (3:2) */}
         <div className="overflow-hidden bg-obsidian aspect-[3/2]">
@@ -53,19 +54,21 @@ export function StoneCard({ stone, priority = false }: StoneCardProps) {
         </div>
       </div>
 
-      {/* Card Action Link: View details */}
-      <div className="px-6 sm:px-7 pb-6 pt-3 flex items-center justify-between border-t border-stone/15 text-xs font-sans font-medium text-obsidian group-hover:text-gold transition-colors">
-        <span className="uppercase tracking-wider font-semibold">
-          View details
-        </span>
+      {/* Card Action Link: whole card clickable via stretched pseudo-element */}
+      <div className="px-6 sm:px-7 pb-6 pt-3 flex items-center justify-between gap-2 border-t border-stone/15 text-xs font-sans font-medium text-obsidian group-hover:text-gold transition-colors">
+        <Link
+          href={`/collection/${stone.slug}`}
+          className="uppercase tracking-wider font-semibold leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs"
+        >
+          {linkLabel}
+        </Link>
         <span
-          className="transform group-hover:translate-x-1.5 transition-transform duration-200 text-gold"
+          className="transform group-hover:translate-x-1.5 transition-transform duration-200 text-gold shrink-0"
           aria-hidden="true"
         >
           &rarr;
         </span>
       </div>
-      </Link>
     </article>
   );
 }

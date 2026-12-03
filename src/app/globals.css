@@ -178,6 +178,25 @@ body {
   animation: fadeInPage 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* CSS-only breadcrumb separators: subtle Antique Gold chevron, zero DOM text characters */
+.breadcrumb-item + .breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  content: "";
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-left: 0.5rem;
+  margin-right: 0.625rem;
+  border-top: 1.5px solid var(--gold);
+  border-right: 1.5px solid var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
 /* Respect user's motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {

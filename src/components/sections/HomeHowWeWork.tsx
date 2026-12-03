@@ -24,10 +24,9 @@ export function HomeHowWeWork() {
         {/* 3 Linked Process Blocks */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {howWeWork.blocks.map((block) => (
-            <Link
+            <article
               key={block.id}
-              href={block.href}
-              className="group flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/40 hover:-translate-y-1 transition-all duration-300"
+              className="group relative h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/40 hover:-translate-y-1 transition-all duration-300"
             >
               <div>
                 {/* Image Slot */}
@@ -58,9 +57,14 @@ export function HomeHowWeWork() {
                 </div>
               </div>
 
-              {/* Bottom Navigation Arrow */}
+              {/* Bottom Navigation Arrow: whole card clickable via stretched link */}
               <div className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-stone/10 text-xs font-sans font-medium text-obsidian group-hover:text-gold transition-colors">
-                <span className="uppercase tracking-wider">Facility Details</span>
+                <Link
+                  href={block.href}
+                  className="uppercase tracking-wider after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs"
+                >
+                  View {block.title} infrastructure
+                </Link>
                 <span
                   className="transform group-hover:translate-x-1.5 transition-transform duration-200 text-gold"
                   aria-hidden="true"
@@ -68,7 +72,7 @@ export function HomeHowWeWork() {
                   &rarr;
                 </span>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </Container>

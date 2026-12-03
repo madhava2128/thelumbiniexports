@@ -3,6 +3,7 @@ import { permanentRedirects } from "./src/content/redirects";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  trailingSlash: false,
   skipTrailingSlashRedirect: true,
   experimental: {
     agentUpgrade: "security",

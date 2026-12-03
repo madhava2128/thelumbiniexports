@@ -93,10 +93,10 @@ export function Footer() {
           </div>
 
           {/* Column 2: Quick Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
-            <span className="type-label text-gold tracking-widest text-xs uppercase block border-b border-gold/20 pb-2">
+          <nav aria-label="Footer navigation" className="lg:col-span-2 space-y-4">
+            <p className="type-label text-gold tracking-widest text-xs uppercase border-b border-gold/20 pb-2">
               Navigation
-            </span>
+            </p>
             <ul className="space-y-2.5">
               {footerNav.quickLinks.map((link) => (
                 <li key={link.href}>
@@ -109,13 +109,13 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Column 3: Natural Granite Collection (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
-            <span className="type-label text-gold tracking-widest text-xs uppercase block border-b border-gold/20 pb-2">
-              Granite Collection
-            </span>
+          {/* Column 3: Granite (2 cols) */}
+          <nav aria-label="Granite collection links" className="lg:col-span-2 space-y-4">
+            <p className="type-label text-gold tracking-widest text-xs uppercase border-b border-gold/20 pb-2">
+              Granite
+            </p>
             <ul className="space-y-2.5">
               {footerNav.collectionLinks.map((link) => (
                 <li key={link.href}>
@@ -128,13 +128,13 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Column 4: Direct Export Desk & Inquiries (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <span className="type-label text-gold tracking-widest text-xs uppercase block border-b border-gold/20 pb-2">
+            <p className="type-label text-gold tracking-widest text-xs uppercase border-b border-gold/20 pb-2">
               Export Desk
-            </span>
+            </p>
             <div className="space-y-3.5 text-sm text-ivory/85">
               {/* Contact Person */}
               {siteConfig.contactPerson && (
@@ -223,11 +223,11 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/65">
           <p>
             &copy; {siteConfig.establishedYear}&ndash;
-            <CopyrightYear initialYear={2025} /> {siteConfig.name}. All rights
+            <CopyrightYear initialYear={new Date().getFullYear()} /> {siteConfig.name}. All rights
             reserved.
           </p>
 
-          <div className="flex flex-wrap items-center gap-6">
+          <nav aria-label="Legal and site map links" className="flex flex-wrap items-center gap-6">
             {footerNav.legal.map((item) => (
               <Link
                 key={item.href}
@@ -237,7 +237,7 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
-          </div>
+          </nav>
         </div>
       </Container>
     </footer>

@@ -51,8 +51,16 @@ export function proxy(request: NextRequest) {
 
   if (!isInternalOrAsset) {
     const requestHost = (request.headers.get("host") || "").split(":")[0].toLowerCase();
-    const needsWwwRedirect =
-      requestHost === "thelumbiniexports.in" && process.env.VERCEL_ENV !== "preview";
+    const forwardedProto = (request.headers.get("x-forwarded-proto") || "")
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+    const isProdDomain =
+      (requestHost === "thelumbiniexports.in" || requestHost === "www.thelumbiniexports.in") &&
+      process.env.VERCEL_ENV !== "preview";
+    const needsWwwOrHttpsRedirect =
+      isProdDomain &&
+      (requestHost === "thelumbiniexports.in" || forwardedProto === "http");
 
     let targetPath = pathname;
 
@@ -74,8 +82,8 @@ export function proxy(request: NextRequest) {
 
     const needsPathRedirect = targetPath !== pathname;
 
-    if (needsWwwRedirect || needsPathRedirect) {
-      const destinationUrl = needsWwwRedirect
+    if (needsWwwOrHttpsRedirect || needsPathRedirect) {
+      const destinationUrl = needsWwwOrHttpsRedirect
         ? new URL(`${targetPath}${search}`, PRODUCTION_WWW_HOST)
         : new URL(`${targetPath}${search}`, request.url);
 

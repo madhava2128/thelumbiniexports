@@ -26,7 +26,7 @@ export interface LegalDocument {
 }
 
 export const termsContent: LegalDocument = {
-  title: "Terms & Conditions",
+  title: "Terms and Conditions",
   eyebrow: "Legal Agreement",
   intro:
     "These Terms & Conditions govern access to and use of the website operated by The Lumbini Exports in Hanamkonda, Telangana, India.",

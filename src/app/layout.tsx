@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { Header, Footer, FloatingWhatsApp } from "@/components/layout";
-import { getCanonicalBaseUrl, isProductionEnvironment } from "@/lib/routes";
+import { getProductionWwwHost, isProductionEnvironment } from "@/lib/routes";
+import { SITE_BRAND_NAME, TITLE_TEMPLATE } from "@/lib/metadata";
+import { seoPages } from "@/content/seo";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -18,42 +20,35 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-const siteUrl = getCanonicalBaseUrl();
+const siteUrl = getProductionWwwHost();
 const isProduction = isProductionEnvironment();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Granite Exporter in Telangana | The Lumbini Exports",
-    template: "%s",
+    default: seoPages.home.title,
+    template: TITLE_TEMPLATE,
   },
-  description:
-    "Granite cutting, polishing and export in Hanamkonda, Telangana. Tan Brown, Peacock Brown, Royal Blue, Safari Blue, Honey Blue, Lapotra and Flaming.",
-  alternates: {
-    canonical: "/",
-  },
+  description: seoPages.home.description,
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteUrl,
-    siteName: "The Lumbini Exports",
-    title: "Granite Exporter in Telangana | The Lumbini Exports",
-    description:
-      "Granite cutting, polishing and export in Hanamkonda, Telangana. Tan Brown, Peacock Brown, Royal Blue, Safari Blue, Honey Blue, Lapotra and Flaming.",
+    siteName: SITE_BRAND_NAME,
+    title: seoPages.home.title,
+    description: seoPages.home.description,
     images: [
       {
         url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
-        alt: "The Lumbini Exports - Natural Granite Exporter & Processing Unit in Hanamkonda, Telangana",
+        alt: `${SITE_BRAND_NAME} - Natural Granite Exporter & Processing Unit in Hanamkonda, Telangana`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Granite Exporter in Telangana | The Lumbini Exports",
-    description:
-      "Granite cutting, polishing and export in Hanamkonda, Telangana. Tan Brown, Peacock Brown, Royal Blue, Safari Blue, Honey Blue, Lapotra and Flaming.",
+    title: seoPages.home.title,
+    description: seoPages.home.description,
     images: ["/images/og-default.jpg"],
   },
   robots: isProduction

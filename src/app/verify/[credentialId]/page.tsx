@@ -29,8 +29,8 @@ export async function generateMetadata({
 
   const title =
     result.state === "verified" && result.credential?.recipientName
-      ? `Internship Credential Verification: ${result.credential.recipientName} | The Lumbini Exports`
-      : "Credential Verification | The Lumbini Exports";
+      ? `Internship Credential Verification: ${result.credential.recipientName}`
+      : "Credential Verification";
 
   const description =
     "Official credential verification page for internship completion issued by The Lumbini Exports.";

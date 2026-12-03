@@ -82,7 +82,7 @@ export function HomePillars() {
         {/* 3 Value Pillar Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {pillars.items.map((item) => (
-            <div
+            <article
               key={item.id}
               className="relative flex flex-col justify-between p-8 rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/40 hover:-translate-y-1 transition-all duration-300 group"
             >
@@ -108,7 +108,7 @@ export function HomePillars() {
                   {item.description}
                 </p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </Container>

@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getPublicRoutes, getCanonicalBaseUrl, toAbsoluteUrl } from "@/lib/routes";
+import { getPublicRoutes, getProductionWwwHost, toAbsoluteUrl } from "@/lib/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = getCanonicalBaseUrl();
+  const baseUrl = getProductionWwwHost();
   const routes = getPublicRoutes();
 
   return routes.map((route) => {

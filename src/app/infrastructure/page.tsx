@@ -6,36 +6,22 @@ import {
   Heading,
   Eyebrow,
   Button,
+  Breadcrumbs,
 } from "@/components/ui";
 import {
   InfrastructureSubNav,
   InfrastructureCard,
 } from "@/components/infrastructure";
 import { infrastructureContent } from "@/content/infrastructure";
-import { JsonLd, getBreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Granite Processing Unit & Facilities | The Lumbini Exports",
-  description:
-    "Granite cutting unit in Elkathurthy, Hanamkonda, Telangana: 14-blade multi-cutters, 20-head line polishers, stockyards, and rooftop solar facility.",
-  alternates: {
-    canonical: "/infrastructure",
-  },
-};
+export const metadata: Metadata = buildMetadata("infrastructure");
 
 export default function InfrastructurePage() {
   const { header, sections, closingCta } = infrastructureContent;
 
   return (
     <div className="flex-1">
-      {/* Structured Data: BreadcrumbList */}
-      <JsonLd
-        data={getBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Infrastructure", path: "/infrastructure" },
-        ])}
-      />
-
       {/* 1. Page Header Band (Charcoal) */}
       <Section
         background="charcoal"
@@ -44,20 +30,7 @@ export default function InfrastructurePage() {
       >
         <Container>
           <div className="max-w-3xl space-y-4">
-            {/* Breadcrumb Navigation */}
-            <nav aria-label="Breadcrumb" className="mb-2">
-              <ol className="flex items-center gap-2 text-xs font-sans text-ivory/60">
-                <li>
-                  <Link href="/" className="hover:text-gold transition-colors">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="text-ivory/30">/</li>
-                <li className="font-semibold text-ivory" aria-current="page">
-                  Infrastructure
-                </li>
-              </ol>
-            </nav>
+            <Breadcrumbs path="/infrastructure" variant="onDark" className="mb-2" />
 
             <Eyebrow accent="gold" withLine>
               {header.eyebrow}
@@ -67,6 +40,30 @@ export default function InfrastructurePage() {
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
               {header.intro}
+            </p>
+            <p className="text-sm text-ivory/80 leading-relaxed">
+              Learn about our{" "}
+              <Link
+                href="/company"
+                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
+              >
+                Company
+              </Link>
+              , browse our{" "}
+              <Link
+                href="/collection"
+                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
+              >
+                Collection
+              </Link>
+              , or{" "}
+              <Link
+                href="/get-quote"
+                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
+              >
+                Request a Quote
+              </Link>
+              .
             </p>
           </div>
         </Container>

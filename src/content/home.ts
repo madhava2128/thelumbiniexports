@@ -91,7 +91,7 @@ export const homeContent: HomePageContent = {
       href: "/get-quote",
     },
     secondaryCta: {
-      label: "View collection",
+      label: "View Granite Collection",
       href: "/collection",
     },
     facts: [
@@ -137,7 +137,7 @@ export const homeContent: HomePageContent = {
     heading: "Core Stone Selection",
     description:
       "Architectural granite cut to commercial slab, tile, and raw block specifications.",
-    ctaLabel: "View Full Collection",
+    ctaLabel: "View Granite Collection",
     ctaHref: "/collection",
   },
 

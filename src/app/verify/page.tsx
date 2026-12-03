@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Container, Section, Heading, Eyebrow, Button } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Credential Verification | The Lumbini Exports",
+  title: "Credential Verification",
   description: "Verify official internship credentials and certificates issued by The Lumbini Exports.",
   robots: {
     index: false,
