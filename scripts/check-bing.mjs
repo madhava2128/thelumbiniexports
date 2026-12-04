@@ -584,10 +584,11 @@ async function main() {
   try {
     const robotsTxt = await (await fetch(`${TEST_HOST}/robots.txt`)).text();
     assert.ok(!/Disallow:\s*\/_next/i.test(robotsTxt), "robots.txt must not block /_next/");
+    assert.ok(!/Disallow:\s*\/images/i.test(robotsTxt), "robots.txt must not block /images/");
     assert.ok(/User-Agent:\s*Bingbot/i.test(robotsTxt), "robots.txt must include Bingbot");
     assert.ok(robotsTxt.includes("Disallow: /api/"), "robots.txt must disallow /api/");
-    assert.ok(robotsTxt.includes("Disallow: /collection?category="), "robots.txt must disallow /collection?category=");
-    assert.ok(robotsTxt.includes("Disallow: /get-quote?"), "robots.txt must disallow /get-quote?");
+    assert.ok(!robotsTxt.includes("Disallow: /collection?category="), "robots.txt must not disallow /collection?category=");
+    assert.ok(!robotsTxt.includes("Disallow: /get-quote?"), "robots.txt must not disallow /get-quote?");
 
     for (const [routePath, data] of pageData.entries()) {
       if (routePath.startsWith("/collection/")) {
@@ -600,7 +601,7 @@ async function main() {
     const allowedExtra = new Set(["/collection?category=colour", "/collection?category=finish"]);
     const unexpectedExtra = discoveredNonSitemap.filter((u) => !allowedExtra.has(u));
     assert.equal(unexpectedExtra.length, 0, `Unexpected non-sitemap URLs discovered: ${unexpectedExtra.join(", ")}`);
-    record(21, "Crawl Waste & Parameter Controls", true, `0 parameterized /get-quote links in HTML; ${ALLOWED_CRAWLERS.length} crawlers allowed /_next/ and disallowed /collection?category= & /get-quote?; non-sitemap crawled URLs=[${discoveredNonSitemap.join(", ")}]`);
+    record(21, "Crawl Waste & Parameter Controls", true, `0 parameterized /get-quote links in HTML; ${ALLOWED_CRAWLERS.length} crawlers allow all pages & assets and disallow only /api/; non-sitemap crawled URLs=[${discoveredNonSitemap.join(", ")}]`);
   } catch (e) {
     record(21, "Crawl Waste & Parameter Controls", false, e.message);
   }

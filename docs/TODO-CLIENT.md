@@ -30,9 +30,11 @@ The collection currently offers the 7 confirmed granite items:
 7. Flaming (Finish)
 
 Future technical specifications to confirm if lab test certificates are available:
-- [ ] Certified compressive strength (MPa)
-- [ ] Certified water absorption percentage (%)
+- [ ] Certified compressive strength (MPa) — wired in `StoneSpecification.compressiveStrength`
+- [ ] Certified water absorption percentage (%) — wired in `StoneSpecification.waterAbsorption`
+- [ ] Certified bulk density (kg/m³) — wired in `StoneSpecification.bulkDensity`
 - [ ] Specific quarry quarrying belts / coordinates
+- [ ] Minimum Order Quantity (MOQ) and batch shade-matching / inspection tolerance records
 
 ---
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, Section, Heading, Eyebrow, Breadcrumbs } from "@/components/ui";
+import { FaqSection } from "@/components/sections";
+import { siteMapFaqs } from "@/content/faqs";
 import { getPublicRoutes, type PublicRoute } from "@/lib/routes";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -144,6 +146,9 @@ export default function SiteMapPage() {
           </div>
         </Container>
       </Section>
+
+      {/* 3. Site Map FAQs */}
+      <FaqSection faq={siteMapFaqs} background="ivory" />
     </div>
   );
 }

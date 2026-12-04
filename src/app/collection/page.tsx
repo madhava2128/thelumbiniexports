@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, Section, Heading, Eyebrow, Button, Breadcrumbs } from "@/components/ui";
+import { FaqSection } from "@/components/sections";
 import { CollectionCatalog, type CollectionCategoryFilter } from "@/components/collection";
+import { collectionFaqs } from "@/content/faqs";
 import { stones } from "@/content/stones";
 import { JsonLd, getCollectionJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
@@ -100,6 +102,76 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
           <CollectionCatalog stones={stones} initialCategory={initialCategory} />
         </Container>
       </Section>
+
+      {/* 2b. Surface Finish Comparison & Buyer Sourcing Notes (Ivory) */}
+      <Section background="ivory" spacing="default" className="border-b border-stone/20">
+        <Container>
+          <div className="max-w-4xl mx-auto space-y-10">
+            <div className="space-y-3 text-center">
+              <Eyebrow accent="gold" withLine>
+                Finish Selection Guide
+              </Eyebrow>
+              <Heading variant="section" as="h2" className="text-obsidian">
+                Polished, Lapotra, and Flaming Finishes Compared
+              </Heading>
+              <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                Each granite colour in our range can be supplied in calibrated interior polish or textured anti-skid finishes processed at our Elkathurthy, Hanamkonda unit. See full side-by-side formats and stone breakdowns on{" "}
+                <Link
+                  href="/granite-comparison"
+                  className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                >
+                  Granite Comparison
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-xs border border-stone/25 bg-ivory-surface">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-stone/25 bg-obsidian text-ivory">
+                    <th scope="col" className="px-4 py-3 font-sans font-semibold">Finish</th>
+                    <th scope="col" className="px-4 py-3 font-sans font-semibold">Processing Method</th>
+                    <th scope="col" className="px-4 py-3 font-sans font-semibold">Surface Feel</th>
+                    <th scope="col" className="px-4 py-3 font-sans font-semibold">Typical Applications</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone/20 text-stone-grey-text">
+                  <tr>
+                    <th scope="row" className="px-4 py-3.5 font-semibold text-obsidian">Polished</th>
+                    <td className="px-4 py-3.5">20-head continuous line polishing with progressive abrasives</td>
+                    <td className="px-4 py-3.5">Smooth, mirror-gloss sheen highlighting crystal depth</td>
+                    <td className="px-4 py-3.5">Kitchen worktops, interior lobby flooring, wall cladding</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-3.5 font-semibold text-obsidian">
+                      <Link href="/collection/lapotra" className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover">
+                        Lapotra
+                      </Link>
+                    </th>
+                    <td className="px-4 py-3.5">Mechanical abrasive brushing for structured texture</td>
+                    <td className="px-4 py-3.5">Satin-matte anti-skid surface with balanced grip</td>
+                    <td className="px-4 py-3.5">Pool surrounds, wet areas, driveways, exterior steps</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-3.5 font-semibold text-obsidian">
+                      <Link href="/collection/flaming" className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover">
+                        Flaming
+                      </Link>
+                    </th>
+                    <td className="px-4 py-3.5">High-temperature flame torching of the upper granite face</td>
+                    <td className="px-4 py-3.5">Rough, high-traction crystalline texture</td>
+                    <td className="px-4 py-3.5">Outdoor plazas, walkways, ramps, exterior staircases</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 2c. Collection FAQs */}
+      <FaqSection faq={collectionFaqs} background="ivory" />
 
       {/* 3. Closing Call to Action Band (Charcoal) */}
       <Section

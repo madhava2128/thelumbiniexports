@@ -57,7 +57,8 @@ export default function robots(): MetadataRoute.Robots {
 
   const uniqueCrawlers = Array.from(new Set(ALLOWED_CRAWLERS));
   const sitemapHost = getProductionWwwHost();
-  const disallowPaths = ["/api/", "/collection?category=", "/get-quote?"];
+  // Only disallow the API / form submission endpoints; all pages, parameters, assets, and images remain crawlable.
+  const disallowPaths = ["/api/"];
 
   return {
     rules: [

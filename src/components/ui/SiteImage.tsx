@@ -63,7 +63,7 @@ export function SiteImage({
             alt={slot.alt}
             fill
             sizes={sizes || "100vw"}
-            priority={priority}
+            preload={priority}
             placeholder="empty"
             style={objectPositionStyle}
             className="object-cover"
@@ -78,7 +78,7 @@ export function SiteImage({
         alt={slot.alt}
         width={slot.recommendedWidth}
         height={slot.recommendedHeight}
-        priority={priority}
+        preload={priority}
         placeholder="empty"
         style={objectPositionStyle}
         sizes={sizes || "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"}

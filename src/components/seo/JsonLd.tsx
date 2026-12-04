@@ -20,22 +20,39 @@ export function JsonLd({
 }
 
 /**
- * Generates Organization and WebSite structured data for Home page.
- * Includes only facts visibly rendered on the page (name, addresses, phone, email, foundingDate).
+ * Generates Organization + LocalBusiness and WebSite structured data for Home page.
+ * Includes only facts visibly rendered on the page (name, addresses, phone, email, foundingDate, Google Maps URL).
  */
 export function getHomeJsonLd() {
   const baseUrl = getProductionWwwHost();
+  const heroImage = imageSlots.hero_primary.src
+    ? toAbsoluteUrl(imageSlots.hero_primary.src, baseUrl)
+    : undefined;
+  const sameAs = [
+    siteConfig.addresses.physicalUnit.googleMapsUrl,
+    siteConfig.socials?.linkedin,
+    siteConfig.socials?.instagram,
+  ].filter((url): url is string => Boolean(url));
 
   const organization = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: baseUrl,
     logo: toAbsoluteUrl("/brand/logo-light.png", baseUrl),
+    ...(heroImage ? { image: heroImage } : {}),
     foundingDate: String(siteConfig.establishedYear),
     email: siteConfig.email,
     telephone: siteConfig.phone,
+    ...(siteConfig.addresses.physicalUnit.googleMapsUrl
+      ? { hasMap: siteConfig.addresses.physicalUnit.googleMapsUrl }
+      : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
     address: [
       {
         "@type": "PostalAddress",
@@ -71,6 +88,47 @@ export function getHomeJsonLd() {
   };
 
   return [organization, webSite];
+}
+
+/**
+ * Generates LocalBusiness structured data for the Company / Unit page.
+ * Strictly mirrors confirmed facility facts from `siteConfig` and `imageSlots`.
+ */
+export function getCompanyLocalBusinessJsonLd() {
+  const baseUrl = getProductionWwwHost();
+  const unitImage = imageSlots.company_unit_exterior.src
+    ? toAbsoluteUrl(imageSlots.company_unit_exterior.src, baseUrl)
+    : undefined;
+  const sameAs = [
+    siteConfig.addresses.physicalUnit.googleMapsUrl,
+    siteConfig.socials?.linkedin,
+    siteConfig.socials?.instagram,
+  ].filter((url): url is string => Boolean(url));
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: siteConfig.name,
+    url: toAbsoluteUrl("/company", baseUrl),
+    logo: toAbsoluteUrl("/brand/logo-light.png", baseUrl),
+    ...(unitImage ? { image: unitImage } : {}),
+    foundingDate: String(siteConfig.establishedYear),
+    email: siteConfig.email,
+    telephone: siteConfig.phone,
+    ...(siteConfig.addresses.physicalUnit.googleMapsUrl
+      ? { hasMap: siteConfig.addresses.physicalUnit.googleMapsUrl }
+      : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.addresses.physicalUnit.line1,
+      addressLocality:
+        siteConfig.addresses.physicalUnit.villageMandal || "Elkathurthy Mandal",
+      addressRegion: "Telangana",
+      postalCode: siteConfig.addresses.physicalUnit.postalCode || "505476",
+      addressCountry: "IN",
+    },
+  };
 }
 
 /**

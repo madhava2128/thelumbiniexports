@@ -10,8 +10,11 @@ import {
   Breadcrumbs,
 } from "@/components/ui";
 import { companyContent } from "@/content/company";
+import { companyFaqs } from "@/content/faqs";
+import { FaqSection } from "@/components/sections";
 import { siteConfig } from "@/content/site";
 import { stones } from "@/content/stones";
+import { JsonLd, getCompanyLocalBusinessJsonLd } from "@/components/seo/JsonLd";
 
 import { buildMetadata } from "@/lib/metadata";
 
@@ -38,6 +41,7 @@ export default function CompanyPage() {
 
   return (
     <div className="flex-1">
+      <JsonLd data={getCompanyLocalBusinessJsonLd()} />
       {/* 1. Page Header Band (Charcoal) */}
       <Section
         background="charcoal"
@@ -93,6 +97,13 @@ export default function CompanyPage() {
                     className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
                   >
                     Infrastructure
+                  </Link>
+                  ,{" "}
+                  <Link
+                    href="/infrastructure/quality-inspection"
+                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                  >
+                    Quality &amp; Inspection
                   </Link>
                   , browse our{" "}
                   <Link
@@ -496,6 +507,9 @@ export default function CompanyPage() {
           </Container>
         </Section>
       )}
+
+      {/* 7b. Unit FAQs */}
+      <FaqSection faq={companyFaqs} background="ivory" />
 
       {/* 8. Closing Call to Action Band */}
       <Section

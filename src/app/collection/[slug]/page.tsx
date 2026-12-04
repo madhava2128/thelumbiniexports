@@ -18,6 +18,8 @@ import {
   StoneQuoteNavButton,
 } from "@/components/collection";
 import { stones, getStoneBySlug } from "@/content/stones";
+import { getStoneFaqs } from "@/content/faqs";
+import { FaqSection } from "@/components/sections";
 import {
   JsonLd,
   getStoneProductJsonLd,
@@ -173,14 +175,28 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                   <li>Export packaging with protective wooden crating</li>
                 </ul>
                 <p className="pt-2 border-t border-stone/15 leading-relaxed">
-                  Explore our cutting and polishing{" "}
+                  Explore our{" "}
                   <Link
                     href="/infrastructure"
                     className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
                   >
                     Infrastructure
-                  </Link>{" "}
-                  or{" "}
+                  </Link>
+                  ,{" "}
+                  <Link
+                    href="/infrastructure/quality-inspection"
+                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                  >
+                    Quality &amp; Inspection
+                  </Link>
+                  ,{" "}
+                  <Link
+                    href="/granite-comparison"
+                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
+                  >
+                    Granite Comparison
+                  </Link>
+                  , or{" "}
                   <Link
                     href="/get-quote"
                     className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
@@ -266,6 +282,9 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
           </div>
         </Container>
       </Section>
+
+      {/* 2b. Stone-Specific FAQs */}
+      <FaqSection faq={getStoneFaqs(stone)} background="ivory" />
 
       {/* 3. Closing CTA Band */}
       <Section

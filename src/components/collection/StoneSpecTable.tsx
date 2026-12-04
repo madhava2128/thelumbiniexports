@@ -55,6 +55,18 @@ export function StoneSpecTable({ stone }: StoneSpecTableProps) {
           ? specs.standardThickness.join(", ")
           : undefined,
     },
+    {
+      label: "Compressive Strength",
+      value: specs.compressiveStrength,
+    },
+    {
+      label: "Water Absorption",
+      value: specs.waterAbsorption,
+    },
+    {
+      label: "Bulk Density",
+      value: specs.bulkDensity,
+    },
   ];
 
   // Strictly omit any row without a confirmed value

@@ -9,6 +9,10 @@ export interface StoneSpecification {
   finishOptions?: string[];
   recommendedUses?: string[];
   standardThickness?: string[];
+  // Optional verified lab test metrics (populate only from confirmed test certificates)
+  compressiveStrength?: string;
+  waterAbsorption?: string;
+  bulkDensity?: string;
 }
 
 export interface StoneItem {

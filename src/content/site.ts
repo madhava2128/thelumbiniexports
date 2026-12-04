@@ -101,12 +101,14 @@ export const DEFAULT_LAST_UPDATED = "2026-12-03";
  * (Individual stone pages read their optional `lastUpdated` field in `src/content/stones.ts`.)
  */
 export const pageLastUpdated: Record<string, string> = {
-  "/": "2026-12-03",
-  "/company": "2026-12-03",
-  "/collection": "2026-12-03",
-  "/infrastructure": "2026-12-03",
-  "/get-quote": "2026-12-03",
-  "/terms": "2026-12-03",
-  "/privacy": "2026-12-03",
-  "/site-map": "2026-12-03",
+  "/": "2026-12-04",
+  "/company": "2026-12-04",
+  "/collection": "2026-12-04",
+  "/granite-comparison": "2026-12-04",
+  "/infrastructure": "2026-12-04",
+  "/infrastructure/quality-inspection": "2026-12-04",
+  "/get-quote": "2026-12-04",
+  "/terms": "2026-12-04",
+  "/privacy": "2026-12-04",
+  "/site-map": "2026-12-04",
 };

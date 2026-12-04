@@ -6,7 +6,9 @@ import {
   HomeAboutTeaser,
   HomeHowWeWork,
   HomeClosingCta,
+  FaqSection,
 } from "@/components/sections";
+import { homeFaqs } from "@/content/faqs";
 import { JsonLd, getHomeJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -33,7 +35,9 @@ export default function HomePage() {
       {/* 5. How We Work (Process strip linking to Machines, Facilities, Delivery) */}
       <HomeHowWeWork />
 
-      {/* 6. Closing Call to Action (Direct quote inquiry and email options) */}
+      {/* 5b. Frequently Asked Questions */}
+      <FaqSection faq={homeFaqs} background="ivory" />
+
       <HomeClosingCta />
     </div>
   );

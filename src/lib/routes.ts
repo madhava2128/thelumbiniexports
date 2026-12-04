@@ -31,22 +31,49 @@ export const PRODUCTION_HOSTS = [
   "https://thelumbiniexports.in",
 ];
 
+let warnedMissingSiteUrl = false;
+
+/**
+ * Resolves the canonical base URL without a trailing slash.
+ * In production builds/runtimes (`NODE_ENV === "production"`, `VERCEL_ENV !== "preview"`),
+ * falls back to `PRODUCTION_WWW_HOST` and logs a warning if `NEXT_PUBLIC_SITE_URL` is missing
+ * instead of risking a full-site `Disallow: /` block on the production domain.
+ */
+export function getCanonicalBaseUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!raw) {
+    if (
+      process.env.NODE_ENV === "production" &&
+      process.env.VERCEL_ENV !== "preview" &&
+      !warnedMissingSiteUrl
+    ) {
+      warnedMissingSiteUrl = true;
+      console.warn(
+        `[SEO Warning] NEXT_PUBLIC_SITE_URL is unset during production build; falling back to ${PRODUCTION_WWW_HOST}. Set NEXT_PUBLIC_SITE_URL=${PRODUCTION_WWW_HOST} in Production hosting settings before building.`
+      );
+    }
+    return PRODUCTION_HOSTS[0];
+  }
+
+  const normalized = raw.replace(/\/+$/, "");
+  try {
+    const parsed = new URL(normalized);
+    const cleanPath = parsed.pathname === "/" ? "" : parsed.pathname.replace(/\/+$/, "");
+    return `${parsed.protocol.toLowerCase()}//${parsed.host.toLowerCase()}${cleanPath}`;
+  } catch {
+    return normalized;
+  }
+}
+
 /**
  * Returns true only when running for the live production domain (not preview/staging/local URL).
  */
 export function isProductionEnvironment(): boolean {
+  if (process.env.VERCEL_ENV === "preview") {
+    return false;
+  }
   const baseUrl = getCanonicalBaseUrl();
-  return (
-    PRODUCTION_HOSTS.includes(baseUrl) && process.env.VERCEL_ENV !== "preview"
-  );
-}
-
-/**
- * Resolves the canonical base URL without a trailing slash.
- */
-export function getCanonicalBaseUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || PRODUCTION_HOSTS[0];
-  return raw.replace(/\/+$/, "");
+  return PRODUCTION_HOSTS.includes(baseUrl);
 }
 
 /**
@@ -127,20 +154,42 @@ export function getPublicRoutes(): PublicRoute[] {
     lastModified: pageLastUpdated[item.href] || DEFAULT_LAST_UPDATED,
   }));
 
-  // Place stone detail pages directly after Collection for natural hierarchy
+  // Place stone detail pages and guide sub-pages directly after their parents for natural hierarchy
   const orderedRoutes: PublicRoute[] = [];
   let insertedStones = false;
+
+  const comparisonRoute: PublicRoute = {
+    path: "/granite-comparison",
+    title: "Granite Comparison",
+    parent: collectionBasePath,
+    group: "Main",
+    lastModified:
+      pageLastUpdated["/granite-comparison"] ||
+      DEFAULT_LAST_UPDATED,
+  };
+
+  const inspectionRoute: PublicRoute = {
+    path: "/infrastructure/quality-inspection",
+    title: "Quality & Inspection",
+    parent: "/infrastructure",
+    group: "Main",
+    lastModified:
+      pageLastUpdated["/infrastructure/quality-inspection"] ||
+      DEFAULT_LAST_UPDATED,
+  };
 
   for (const route of mainRoutes) {
     orderedRoutes.push(route);
     if (route.path === collectionBasePath) {
-      orderedRoutes.push(...colourStoneRoutes, ...finishStoneRoutes);
+      orderedRoutes.push(comparisonRoute, ...colourStoneRoutes, ...finishStoneRoutes);
       insertedStones = true;
+    } else if (route.path === "/infrastructure") {
+      orderedRoutes.push(inspectionRoute);
     }
   }
 
   if (!insertedStones) {
-    orderedRoutes.push(...colourStoneRoutes, ...finishStoneRoutes);
+    orderedRoutes.push(comparisonRoute, ...colourStoneRoutes, ...finishStoneRoutes);
   }
 
   orderedRoutes.push(...legalRoutes);

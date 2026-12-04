@@ -99,45 +99,33 @@ export const companyContent: CompanyPageContent = {
 
   // 2. Our Story / Background
   story: {
-    eyebrow: "Our Background",
-    tagline: "Experience. Innovation. Quality. Trust.",
-    heading: "20+ Years of Manufacturing Excellence",
+    eyebrow: "Our Unit",
+    tagline: "Established 2023 in Hanamkonda, Telangana",
+    heading: "Granite Cutting and Polishing in Hanamkonda",
     paragraphs: [
-      "With over 20 years of industry experience, THE LUMBINI EXPORTS is committed to delivering premium-quality granite products through advanced technology, skilled workmanship and reliable service.",
-      "Our advanced manufacturing facility, established in 2023 and powered by solar energy, reflects our commitment to modern technology and sustainable manufacturing.",
-      "Supported by a dedicated workforce and experienced technical team, we ensure consistent quality and customer satisfaction. With a strong dealer and distributor network, we proudly serve customers across India.",
+      "The Lumbini Exports was established in 2023 in Elkathurthy Mandal, Hanamkonda, built with our own capital to operate an independent natural granite cutting and polishing unit.",
+      "Every slab and cut-to-size order is sawed and finished inside our covered bays using a 14-blade multi-cutter, a 20-head continuous line polisher, and bridge edge cutters, supported by our factory rooftop solar plant.",
+      "Builders, architects, and stone distributors deal directly with our Elkathurthy facility team for stone availability, custom dimensions, and ex-factory quotes.",
     ],
     keyStrengthsHeading: "Our Key Strengths",
     keyStrengths: [
       {
-        title: "20+ Years Experience",
-        description: "Proven industry knowledge and expertise.",
+        title: "Established 2023",
+        description: "Self-funded unit in Elkathurthy Mandal, Hanamkonda, Telangana.",
       },
       {
-        title: "Advanced Factory",
-        description: "Modern manufacturing facility established in 2023.",
+        title: "In-House Machinery",
+        description: "14-blade multi-cutter, 20-head line polisher, and bridge edge saws on site.",
       },
       {
-        title: "Solar Powered",
-        description: "Commitment to sustainable manufacturing.",
-      },
-      {
-        title: "Expert Team",
-        description: "Dedicated workforce and experienced technical professionals.",
-      },
-      {
-        title: "Customer Trust",
-        description: "Positive feedback and satisfied customers.",
-      },
-      {
-        title: "Market Presence",
-        description: "Strong dealer and distributor network serving customers across India.",
+        title: "Rooftop Solar Power",
+        description: "On-site solar installation supporting daily granite cutting and finishing.",
       },
     ],
     commitmentHeading: "Our Commitment",
     commitmentStatement:
-      "Quality in Every Product. Trust in Every Relationship. Excellence in Every Delivery.",
-    motto: "Your Trust Inspires Us. Your Satisfaction Drives Us.",
+      "Verified dimensions, direct communication from the factory floor, and ex-factory quotes within 24 hours.",
+    motto: "GSTIN: 36AASFT5150GIZV",
     imageKey: "company_unit_exterior",
   },
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Container, Section, Heading, Eyebrow, Breadcrumbs } from "@/components/ui";
 import { QuoteForm, QuoteContactCard } from "@/components/quote";
+import { FaqSection } from "@/components/sections";
+import { quoteFaqs } from "@/content/faqs";
 import { type QuoteFormInput } from "@/lib/quote-schema";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -81,6 +83,9 @@ export default async function GetQuotePage({ searchParams }: GetQuotePageProps) 
           </div>
         </Container>
       </Section>
+
+      {/* 3. Quotation FAQs */}
+      <FaqSection faq={quoteFaqs} background="ivory" />
     </div>
   );
 }

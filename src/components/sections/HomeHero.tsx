@@ -27,27 +27,25 @@ export function HomeHero() {
     >
       {/* Calm entrance animation and landscape-phone adaptations */}
       <style>{`
-        @keyframes heroFadeUp {
+        @keyframes heroLiftIn {
           from {
-            opacity: 0;
-            transform: translateY(8px);
+            transform: translateY(6px);
           }
           to {
-            opacity: 1;
             transform: translateY(0);
           }
         }
         .animate-hero-headline {
-          animation: heroFadeUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
+          animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
         }
         .animate-hero-subtext {
-          animation: heroFadeUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+          animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
         }
         .animate-hero-actions {
-          animation: heroFadeUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+          animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
         }
         .animate-hero-facts {
-          animation: heroFadeUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
+          animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
         }
         @media (prefers-reduced-motion: reduce) {
           .animate-hero-headline,
@@ -55,7 +53,6 @@ export function HomeHero() {
           .animate-hero-actions,
           .animate-hero-facts {
             animation: none !important;
-            opacity: 1 !important;
             transform: none !important;
           }
         }

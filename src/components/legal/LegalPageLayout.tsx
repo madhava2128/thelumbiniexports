@@ -1,14 +1,17 @@
 import React from "react";
 import Link from "next/link";
 import { Container, Section, Heading, Eyebrow, Breadcrumbs } from "@/components/ui";
+import { FaqSection } from "@/components/sections";
+import { type PageFaqConfig } from "@/content/faqs";
 import { type LegalDocument, LEGAL_LAST_UPDATED } from "@/content/legal";
 
 export interface LegalPageLayoutProps {
   document: LegalDocument;
   routePath: string;
+  faq?: PageFaqConfig;
 }
 
-export function LegalPageLayout({ document, routePath }: LegalPageLayoutProps) {
+export function LegalPageLayout({ document, routePath, faq }: LegalPageLayoutProps) {
   return (
     <div className="flex-1">
       {/* 1. Page Header (Charcoal) */}
@@ -175,6 +178,8 @@ export function LegalPageLayout({ document, routePath }: LegalPageLayoutProps) {
           </div>
         </Container>
       </Section>
+
+      {faq ? <FaqSection faq={faq} background="ivory" /> : null}
     </div>
   );
 }
