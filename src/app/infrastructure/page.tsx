@@ -7,6 +7,7 @@ import {
   Eyebrow,
   Button,
   Breadcrumbs,
+  StrongText,
 } from "@/components/ui";
 import {
   InfrastructureSubNav,
@@ -41,35 +42,23 @@ export default function InfrastructurePage() {
               {header.title}
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
-              {header.intro}
+              <StrongText text={header.intro} />
             </p>
             <p className="text-sm text-ivory/80 leading-relaxed">
               Learn about{" "}
-              <Link
-                href="/infrastructure/quality-inspection"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
+              <Link href="/infrastructure/quality-inspection" className="link-inline-dark">
                 Quality &amp; Inspection
               </Link>
-              , our{" "}
-              <Link
-                href="/company"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
-                Company
+              , read{" "}
+              <Link href="/company" className="link-inline-dark">
+                About Us
               </Link>
               , browse our{" "}
-              <Link
-                href="/collection"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
-                Collection
+              <Link href="/collection" className="link-inline-dark">
+                Granite Collection
               </Link>
               , or{" "}
-              <Link
-                href="/get-quote"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
+              <Link href="/get-quote" className="link-inline-dark">
                 Request a Quote
               </Link>
               .
@@ -101,7 +90,7 @@ export default function InfrastructurePage() {
                   {section.heading}
                 </Heading>
                 <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed">
-                  {section.intro}
+                  <StrongText text={section.intro} />
                 </p>
               </div>
 
@@ -152,6 +141,9 @@ export default function InfrastructurePage() {
 
             <div className="overflow-x-auto rounded-xs border border-stone/25 bg-ivory-surface">
               <table className="w-full text-left border-collapse text-sm">
+                <caption className="px-4 py-2.5 text-left font-sans text-xs font-semibold uppercase tracking-wider text-stone-grey-text bg-ivory border-b border-stone/20">
+                  Granite processing stages and equipment at the Elkathurthy facility
+                </caption>
                 <thead>
                   <tr className="border-b border-stone/25 bg-obsidian text-ivory">
                     <th scope="col" className="px-4 py-3 font-sans font-semibold">Stage</th>
@@ -223,7 +215,7 @@ export default function InfrastructurePage() {
                 size="lg"
                 className="w-full sm:w-auto px-8 py-4 text-sm font-semibold tracking-wider shadow-lg"
               >
-                Request a Quote
+                {closingCta.primaryCta.label}
               </Button>
               <Button
                 href={closingCta.secondaryCta.href}

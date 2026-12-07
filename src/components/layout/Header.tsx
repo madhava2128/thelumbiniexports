@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  *
  * Rules:
  * - Logo on the left.
- * - Navigation links: Home, Company, Collection, Infrastructure.
+ * - Navigation links: Home, About Us, Granite Collection, Our Infrastructure.
  * - Active page highlighted with a thin gold underline.
  * - Persistent gold "Get Quote" button on the right.
  * - Home route: Starts transparent over hero, becomes solid charcoal after scroll.
@@ -74,13 +74,21 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "relative py-2.5 type-nav tracking-wide transition-colors duration-200 select-none",
+                      "relative py-2.5 type-nav tracking-wide whitespace-nowrap transition-colors duration-200 select-none",
                       isActive
                         ? "text-gold font-medium"
                         : "text-ivory/85 hover:text-gold"
                     )}
                   >
-                    <span>{item.label}</span>
+                    <span>
+                      {item.href === "/" ? (
+                        <>
+                          Home<span className="sr-only"> page of The Lumbini Exports</span>
+                        </>
+                      ) : (
+                        item.label
+                      )}
+                    </span>
                     {isActive && (
                       <span
                         className="absolute bottom-0 left-0 right-0 h-[2px] bg-gold rounded-full transition-all duration-200"
@@ -115,19 +123,8 @@ export function Header() {
                 aria-label="Open mobile navigation menu"
               >
                 {/* 3-bar hamburger icon */}
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"
-                  />
+                <svg className="h-6 w-6" aria-hidden="true">
+                  <use href="/icons/sprite.svg#menu" />
                 </svg>
               </button>
             </div>

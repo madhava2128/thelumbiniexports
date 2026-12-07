@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Container, Section, Heading, Eyebrow, Button } from "@/components/ui";
+import { buildCustomMetadata } from "@/lib/metadata";
+import { getProductionWwwHost, toAbsoluteUrl } from "@/lib/routes";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildCustomMetadata({
   title: "Credential Verification",
-  description: "Verify official internship credentials and certificates issued by The Lumbini Exports.",
+  description:
+    "Verify official internship credentials and certificates issued by The Lumbini Exports.",
+  canonicalUrl: toAbsoluteUrl("/verify", getProductionWwwHost()),
   robots: {
     index: false,
     follow: true,
   },
-};
+});
 
 export default function VerifyIndexPage() {
   async function handleSearch(formData: FormData) {

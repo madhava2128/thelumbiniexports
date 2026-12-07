@@ -8,9 +8,11 @@ import {
   Button,
   SiteImage,
   Breadcrumbs,
+  StrongText,
 } from "@/components/ui";
 import { FaqSection } from "@/components/sections";
 import { qualityInspectionFaqs } from "@/content/faqs";
+import { qualityInspectionContent } from "@/content/infrastructure";
 import { siteConfig } from "@/content/site";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -42,28 +44,19 @@ export default function QualityInspectionPage() {
               Quality &amp; Inspection: Slab Calibration &amp; Dispatch
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
-              How The Lumbini Exports handles raw granite block staging, multi-cutter thickness calibration, surface finishing, and pre-dispatch inspection at our Elkathurthy, Hanamkonda unit.
+              <StrongText text={qualityInspectionContent.headerIntro} />
             </p>
             <p className="text-sm text-ivory/80 leading-relaxed">
               Review equipment on{" "}
-              <Link
-                href="/infrastructure"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
-                Infrastructure
+              <Link href="/infrastructure" className="link-inline-dark">
+                processing &amp; machinery lines
               </Link>
               , explore{" "}
-              <Link
-                href="/granite-comparison"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
+              <Link href="/granite-comparison" className="link-inline-dark">
                 Granite Comparison
               </Link>
               , or{" "}
-              <Link
-                href="/get-quote"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
+              <Link href="/get-quote" className="link-inline-dark">
                 Request a Quote
               </Link>
               .
@@ -84,7 +77,7 @@ export default function QualityInspectionPage() {
                 Four Stages From Raw Block Yard to Crated Dispatch
               </Heading>
               <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed max-w-3xl">
-                Established in 2023 in Elkathurthy Mandal, Hanamkonda, our facility keeps sawing, surface finishing, inspection, and packaging under one roof so every order follows a consistent fabrication sequence.
+                <StrongText text={qualityInspectionContent.workflowIntro} />
               </p>
             </div>
 
@@ -121,20 +114,14 @@ export default function QualityInspectionPage() {
                   </h3>
                   <p className="text-sm text-stone-grey-text leading-relaxed">
                     Blocks are sliced into calibrated 18 mm, 20 mm, 30 mm, or custom thicknesses inside covered bays, followed by 20-head line polishing, brushed{" "}
-                    <Link
-                      href="/collection/lapotra"
-                      className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover"
-                    >
-                      Lapotra
+                    <Link href="/collection/lapotra" className="link-inline">
+                      Lapotra Granite Finish
                     </Link>
                     , or flame-torched{" "}
-                    <Link
-                      href="/collection/flaming"
-                      className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover"
-                    >
-                      Flaming
-                    </Link>{" "}
-                    treatment.
+                    <Link href="/collection/flaming" className="link-inline">
+                      Flaming Granite Finish
+                    </Link>
+                    .
                   </p>
                 </div>
               </article>
@@ -187,14 +174,14 @@ export default function QualityInspectionPage() {
                   href="/company"
                   className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover"
                 >
-                  Company
+                  About Us
                 </Link>{" "}
                 or browse stone options in{" "}
                 <Link
                   href="/collection"
                   className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover"
                 >
-                  Collection
+                  Granite Collection
                 </Link>
                 .
               </p>
@@ -225,10 +212,10 @@ export default function QualityInspectionPage() {
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button href="/get-quote" variant="primary" size="lg">
-                Request a Quote
+                Send your quote enquiry
               </Button>
               <Button href="/infrastructure" variant="goldOutline" size="lg">
-                Infrastructure
+                View plant infrastructure
               </Button>
             </div>
           </div>

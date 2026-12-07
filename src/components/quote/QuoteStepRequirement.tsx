@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { Check, Info, Lock } from "lucide-react";
-import { SiteImage } from "@/components/ui";
+import { Check, Info, Lock } from "@/components/icons";
+import { SiteImage, StrongText } from "@/components/ui";
 import { stones, type StoneItem } from "@/content/stones";
 import {
   finishOptions,
@@ -10,6 +10,7 @@ import {
   thicknessOptions,
   sizeChoices,
   deliveryChoices,
+  quotePageContent,
 } from "@/content/quote-options";
 import { type QuoteFormInput, type QuoteFormErrors } from "@/lib/quote-schema";
 import { cn } from "@/lib/utils";
@@ -55,7 +56,7 @@ export function QuoteStepRequirement({
           Your requirement
         </h2>
         <p className="type-body text-stone-grey-text text-sm">
-          Choose your stone, quantity, dimensions, and preferred shipment terms.
+          <StrongText text={quotePageContent.step1Lead} />
         </p>
       </div>
 
@@ -97,7 +98,7 @@ export function QuoteStepRequirement({
           aria-describedby={errors.stone ? "quote-error-stone" : undefined}
           className="space-y-2.5"
         >
-          <legend className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian">
+          <legend className="quote-label">
             Granite selection <span className="text-red-700">*</span>
           </legend>
 
@@ -109,8 +110,7 @@ export function QuoteStepRequirement({
                   key={stone.slug}
                   htmlFor={`quote-field-stone-${stone.slug}`}
                   className={cn(
-                    "group relative flex flex-col rounded-xs border p-1.5 cursor-pointer transition-all duration-150 select-none",
-                    "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold",
+                    "group quote-stone-card",
                     isSelected
                       ? "border-gold bg-white ring-1 ring-gold shadow-xs"
                       : "border-stone/25 bg-white/80 hover:border-stone/50 hover:bg-white"
@@ -126,7 +126,7 @@ export function QuoteStepRequirement({
                     className="sr-only"
                   />
 
-                  <div className="relative w-full aspect-[3/2] rounded-[2px] overflow-hidden bg-obsidian/10">
+                  <span className="block relative w-full aspect-[3/2] rounded-[2px] overflow-hidden bg-obsidian/10">
                     <SiteImage
                       imageKey={stone.imageKeys.main}
                       sizes="(max-width: 640px) 44vw, 150px"
@@ -140,16 +140,16 @@ export function QuoteStepRequirement({
                         <Check className="h-3 w-3 stroke-[2.5]" />
                       </span>
                     )}
-                  </div>
+                  </span>
 
-                  <div className="px-1 pt-2 pb-1 flex flex-col">
+                  <span className="px-1 pt-2 pb-1 flex flex-col">
                     <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-stone-grey-text">
                       {stone.category}
                     </span>
                     <span className="text-xs sm:text-sm font-sans font-semibold text-obsidian leading-snug mt-0.5">
                       {stone.name}
                     </span>
-                  </div>
+                  </span>
                 </label>
               );
             })}
@@ -160,7 +160,7 @@ export function QuoteStepRequirement({
         {/* 2. Surface Finish: Segmented Control for Colour stones, Read-only for Finish stones */}
         {isFixedFinish ? (
           <div className="space-y-1.5">
-            <span className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian">
+            <span className="quote-label">
               Surface finish
             </span>
             <div className="flex items-center justify-between gap-3 rounded-xs border border-stone/25 bg-obsidian/[0.04] px-3.5 py-2.5 text-sm text-obsidian">
@@ -178,7 +178,7 @@ export function QuoteStepRequirement({
           </div>
         ) : (
           <fieldset className="space-y-2">
-            <legend className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian">
+            <legend className="quote-label">
               Surface finish
             </legend>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xs bg-obsidian/5 border border-stone/20">
@@ -191,8 +191,7 @@ export function QuoteStepRequirement({
                     key={opt.id}
                     htmlFor={`quote-field-finish-${opt.id}`}
                     className={cn(
-                      "flex min-h-[40px] items-center justify-center rounded-[2px] px-2.5 py-1.5 text-xs sm:text-sm font-sans cursor-pointer transition-all text-center select-none",
-                      "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold",
+                      "quote-seg-tab",
                       isSelected
                         ? "bg-obsidian text-ivory font-semibold shadow-xs"
                         : "text-stone-grey-text font-medium hover:text-obsidian hover:bg-white/70"
@@ -219,7 +218,7 @@ export function QuoteStepRequirement({
         <div>
           <label
             htmlFor="quote-field-quantity"
-            className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian mb-1.5"
+            className="quote-label mb-1.5"
           >
             Quantity <span className="text-red-700">*</span>
           </label>
@@ -268,7 +267,7 @@ export function QuoteStepRequirement({
 
         {/* 4. Thickness (Pill-style options) */}
         <fieldset className="space-y-2">
-          <legend className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian">
+          <legend className="quote-label">
             Thickness <span className="text-red-700">*</span>
           </legend>
           <div className="flex flex-wrap gap-2 pt-0.5">
@@ -279,11 +278,8 @@ export function QuoteStepRequirement({
                   key={opt.id}
                   htmlFor={`quote-field-thickness-${opt.id}`}
                   className={cn(
-                    "inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border px-3.5 py-2 text-xs sm:text-sm font-sans cursor-pointer transition-all select-none",
-                    "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold",
-                    isSelected
-                      ? "bg-obsidian text-ivory border-obsidian font-semibold ring-1 ring-gold/60 shadow-xs"
-                      : "bg-white text-obsidian border-stone/30 font-medium hover:border-gold/70"
+                    "quote-pill gap-1.5",
+                    isSelected ? "quote-pill-active" : "quote-pill-idle"
                   )}
                 >
                   <input
@@ -309,7 +305,7 @@ export function QuoteStepRequirement({
 
         {/* 5. Size / Format (Pill-style options + sliding Custom text field) */}
         <fieldset className="space-y-2">
-          <legend className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian">
+          <legend className="quote-label">
             Size / format <span className="text-red-700">*</span>
           </legend>
           <div className="flex flex-wrap gap-2 pt-0.5">
@@ -320,11 +316,8 @@ export function QuoteStepRequirement({
                   key={choice.id}
                   htmlFor={`quote-field-size-${choice.id}`}
                   className={cn(
-                    "inline-flex min-h-[40px] items-center rounded-sm border px-3.5 py-2 text-xs sm:text-sm font-sans cursor-pointer transition-all select-none",
-                    "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold",
-                    isSelected
-                      ? "bg-obsidian text-ivory border-obsidian font-semibold ring-1 ring-gold/60 shadow-xs"
-                      : "bg-white text-obsidian border-stone/30 font-medium hover:border-gold/70"
+                    "quote-pill",
+                    isSelected ? "quote-pill-active" : "quote-pill-idle"
                   )}
                 >
                   <input
@@ -372,7 +365,7 @@ export function QuoteStepRequirement({
                   errors.customSize ? "quote-error-customSize" : undefined
                 }
                 className={cn(
-                  "w-full rounded-xs border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold",
+                  "quote-input-base",
                   errors.customSize ? "border-red-600" : "border-stone/30"
                 )}
               />
@@ -401,7 +394,7 @@ export function QuoteStepRequirement({
 
         {/* 1. Delivery Terms Pills */}
         <fieldset className="space-y-2">
-          <legend className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian">
+          <legend className="quote-label">
             Delivery terms <span className="text-red-700">*</span>
           </legend>
           <div className="flex flex-wrap gap-2 pt-0.5">
@@ -412,11 +405,8 @@ export function QuoteStepRequirement({
                   key={choice.id}
                   htmlFor={`quote-field-delivery-${choice.id}`}
                   className={cn(
-                    "inline-flex min-h-[40px] items-center rounded-sm border px-3.5 py-2 text-xs sm:text-sm font-sans cursor-pointer transition-all select-none",
-                    "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold",
-                    isSelected
-                      ? "bg-obsidian text-ivory border-obsidian font-semibold ring-1 ring-gold/60 shadow-xs"
-                      : "bg-white text-obsidian border-stone/30 font-medium hover:border-gold/70"
+                    "quote-pill",
+                    isSelected ? "quote-pill-active" : "quote-pill-idle"
                   )}
                 >
                   <input
@@ -444,7 +434,7 @@ export function QuoteStepRequirement({
         <div>
           <label
             htmlFor="quote-field-destination"
-            className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian mb-1.5"
+            className="quote-label mb-1.5"
           >
             Destination (country or port){" "}
             <span className="text-stone-grey-text font-normal normal-case">

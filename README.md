@@ -90,6 +90,7 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_SITE_URL` | Browser/Client | Optional | Canonical production URL (defaults to `https://www.thelumbiniexports.in`). When set to this URL, search engines are permitted to index the site; on staging/preview domains, `noindex` is applied automatically. |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Browser/Client | Optional | Google Search Console site verification token. When provided, renders `<meta name="google-site-verification" content="..." />`. |
 | `NEXT_PUBLIC_BING_VERIFICATION` | Browser/Client | Optional | Bing Webmaster Tools verification token. When provided, renders `<meta name="msvalidate.01" content="..." />`. |
+| `NEXT_PUBLIC_GTM_ID` | Browser/Client | Optional | Google Tag Manager container ID (format `GTM-XXXXXXX`). Mounted once via [`src/components/analytics/Tags.tsx`](src/components/analytics/Tags.tsx) (`next/script` `afterInteractive` + `<noscript>` fallback) only when set and valid; renders nothing otherwise. |
 | `INDEXNOW_KEY` | Server-only | Recommended | 32-character hex key used to dynamically serve `/<INDEXNOW_KEY>.txt` and authenticate IndexNow submissions (`npm run indexnow -- --submit`). Generate via `openssl rand -hex 16`. |
 | `TURNSTILE_SECRET_KEY` | Server-only | Optional | Cloudflare Turnstile secret key. Bot verification activates automatically if this key is set. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Browser/Client | Optional | Cloudflare Turnstile site key for client challenge widget. |
@@ -160,6 +161,7 @@ The project is pre-configured for deployment on the [Vercel](https://vercel.com)
    - `NEXT_PUBLIC_SITE_URL`: `https://www.thelumbiniexports.in`
    - `INDEXNOW_KEY`: Your 32-character hex IndexNow key (served automatically at `/<key>.txt`)
    - `NEXT_PUBLIC_BING_VERIFICATION`: Optional Bing Webmaster verification token (`msvalidate.01`)
+   - `NEXT_PUBLIC_GTM_ID`: Optional Google Tag Manager container ID (`GTM-XXXXXXX`)
 5. Ensure the Build Command is set to `next build` (or `npm run build`).
 6. Click **"Deploy"**.
 7. Once deployed, link your custom domain under **Project Settings > Domains** and configure the corresponding DNS A/CNAME records.

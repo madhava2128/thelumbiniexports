@@ -102,6 +102,16 @@ function extractAnchors(html) {
 }
 
 function extractImages(html) {
+  const labelledButtons = [];
+  for (const bm of html.matchAll(/<button\b([^>]*)>[\s\S]*?<\/button>/gi)) {
+    if (/\baria-label=["'][^"']+["']/i.test(bm[1])) {
+      labelledButtons.push({
+        start: bm.index ?? 0,
+        end: (bm.index ?? 0) + bm[0].length,
+      });
+    }
+  }
+
   const regex = /<img\b([^>]*)>/gi;
   const imgs = [];
   let m;
@@ -109,10 +119,14 @@ function extractImages(html) {
     const attrs = m[1];
     const src = decodeHtml(attrs.match(/src=["']([^"']*)["']/i)?.[1] || "");
     const altMatch = attrs.match(/alt=["']([^"']*)["']/i);
+    const idx = m.index ?? 0;
+    const isInLabelledButton = labelledButtons.some((r) => idx >= r.start && idx <= r.end);
+    const isAriaHidden = /\baria-hidden=["']true["']/i.test(attrs);
     imgs.push({
       src,
       hasAlt: altMatch !== null,
       alt: altMatch ? decodeHtml(altMatch[1]).trim() : "",
+      isThumbnailOrDecorative: isInLabelledButton || isAriaHidden,
     });
   }
   return imgs;
@@ -437,7 +451,10 @@ async function main() {
       const imgs = extractImages(data.html);
       for (const img of imgs) {
         totalImgs++;
-        assert.ok(img.hasAlt && img.alt.length >= 8, `Missing or too-short alt on ${routePath}: "${img.alt}"`);
+        assert.ok(img.hasAlt, `Missing alt attribute on ${routePath}: ${img.src}`);
+        if (!img.isThumbnailOrDecorative) {
+          assert.ok(img.alt.length >= 8, `Missing or too-short alt on ${routePath}: "${img.alt}"`);
+        }
       }
     }
     const infraHtml = pageData.get("/infrastructure").html;
@@ -523,11 +540,12 @@ async function main() {
       assert.ok(/Hanamkonda|Telangana|Elkathurthy/i.test(firstPara), `${routePath} first paragraph missing location: "${firstPara}"`);
 
       if (routePath.startsWith("/collection/")) {
-        const stoneName = data.route.title;
-        assert.ok(firstPara.includes(stoneName), `${routePath} first paragraph missing stone name "${stoneName}"`);
+        const stoneTitle = data.route.title;
+        const baseStoneName = stoneTitle.replace(/\s+Granite(?:\s+Finish)?$/, "");
+        assert.ok(firstPara.includes(baseStoneName), `${routePath} first paragraph missing stone name "${baseStoneName}"`);
         const title = extractTagText(data.html, "title")[0] || "";
         const h1 = extractTagText(data.html, "h1")[0] || "";
-        assert.ok(title.includes(stoneName) && h1 === stoneName, `${routePath} entity naming mismatch: title="${title}", h1="${h1}"`);
+        assert.ok(title.includes(stoneTitle) && h1 === stoneTitle, `${routePath} entity naming mismatch: title="${title}", h1="${h1}"`);
         const aboutPara = extractTagText(mainHtml, "p")[1] || "";
         stoneTexts.push({ routePath, text: `${firstPara} ${aboutPara}` });
       }

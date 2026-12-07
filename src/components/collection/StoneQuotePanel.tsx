@@ -13,7 +13,7 @@ import {
 } from "@/content/quote-options";
 
 export interface StoneQuotePanelProps {
-  stone: StoneItem;
+  stone: Pick<StoneItem, "slug" | "name" | "category">;
 }
 
 export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
@@ -107,7 +107,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
           <div>
             <label
               htmlFor="quote-finish"
-              className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian mb-1.5"
+              className="quote-label mb-1.5"
             >
               Surface Finish
             </label>
@@ -115,7 +115,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
               id="quote-finish"
               value={finish}
               onChange={(e) => setFinish(e.target.value)}
-              className="w-full rounded-xs border border-stone/30 bg-white px-3.5 py-2.5 text-sm text-obsidian focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              className="quote-input-base border-stone/30"
             >
               {finishOptions.map((opt) => (
                 <option key={opt.id} value={opt.label}>
@@ -130,7 +130,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
         <div>
           <label
             htmlFor="quote-quantity"
-            className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian mb-1.5"
+            className="quote-label mb-1.5"
           >
             Required Quantity <span className="text-red-700">*</span>
           </label>
@@ -179,7 +179,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
         <div>
           <label
             htmlFor="quote-thickness"
-            className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian mb-1.5"
+            className="quote-label mb-1.5"
           >
             Slab / Stone Thickness
           </label>
@@ -187,7 +187,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
             id="quote-thickness"
             value={thickness}
             onChange={(e) => setThickness(e.target.value)}
-            className="w-full rounded-xs border border-stone/30 bg-white px-3.5 py-2.5 text-sm text-obsidian focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            className="quote-input-base border-stone/30"
           >
             {thicknessOptions.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -201,7 +201,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
         <div>
           <label
             htmlFor="quote-size"
-            className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian mb-1.5"
+            className="quote-label mb-1.5"
           >
             Size / Format Choice
           </label>
@@ -212,7 +212,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
               setSize(e.target.value);
               if (customSizeError) setCustomSizeError(null);
             }}
-            className="w-full rounded-xs border border-stone/30 bg-white px-3.5 py-2.5 text-sm text-obsidian focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            className="quote-input-base border-stone/30"
           >
             {sizeChoices.map((c) => (
               <option key={c.id} value={c.id}>
@@ -256,7 +256,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
         <div>
           <label
             htmlFor="quote-delivery"
-            className="block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian mb-1.5"
+            className="quote-label mb-1.5"
           >
             Shipment Term (Incoterms)
           </label>
@@ -264,7 +264,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
             id="quote-delivery"
             value={delivery}
             onChange={(e) => setDelivery(e.target.value)}
-            className="w-full rounded-xs border border-stone/30 bg-white px-3.5 py-2.5 text-sm text-obsidian focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+            className="quote-input-base border-stone/30"
           >
             {deliveryChoices.map((d) => (
               <option key={d.id} value={d.id}>

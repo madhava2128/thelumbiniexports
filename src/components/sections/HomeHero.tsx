@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Button, SiteImage } from "@/components/ui";
+import { Container, Button, SiteImage, StrongText } from "@/components/ui";
 import { homeContent } from "@/content/home";
 
 /**
@@ -25,59 +25,6 @@ export function HomeHero() {
       className="relative min-h-[560px] sm:min-h-[clamp(560px,82svh,780px)] flex flex-col justify-between overflow-hidden bg-obsidian text-ivory"
       aria-labelledby="hero-heading"
     >
-      {/* Calm entrance animation and landscape-phone adaptations */}
-      <style>{`
-        @keyframes heroLiftIn {
-          from {
-            transform: translateY(6px);
-          }
-          to {
-            transform: translateY(0);
-          }
-        }
-        .animate-hero-headline {
-          animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
-        }
-        .animate-hero-subtext {
-          animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
-        }
-        .animate-hero-actions {
-          animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
-        }
-        .animate-hero-facts {
-          animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-hero-headline,
-          .animate-hero-subtext,
-          .animate-hero-actions,
-          .animate-hero-facts {
-            animation: none !important;
-            transform: none !important;
-          }
-        }
-
-        /* Short-height screen adaptation (e.g. mobile landscape: height <= 550px)
-           Ensures headline never overlaps the header or facts row */
-        @media (max-height: 550px) {
-          .hero-container-pad {
-            padding-top: 5rem !important;
-          }
-          .hero-headline-clamp {
-            font-size: clamp(1.75rem, 1.35rem + 1.25vw, 2.15rem) !important;
-            line-height: 1.1 !important;
-          }
-          .hero-text-spacing {
-            margin-bottom: 0.25rem !important;
-            padding-bottom: 0.5rem !important;
-          }
-          .hero-facts-pad {
-            padding-top: 0.35rem !important;
-            padding-bottom: 0.5rem !important;
-          }
-        }
-      `}</style>
-
       {/* Full-bleed background image slot with directional gradient */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         {/* Full-bleed stone image container with tactile granite placeholder */}
@@ -88,10 +35,8 @@ export function HomeHero() {
           <SiteImage
             imageKey={hero.backgroundImageKey}
             priority
-            fill
-            showDetailsInPlaceholder={false}
-            showPlaceholderBadge={false}
-            className="w-full h-full object-cover object-right md:object-center"
+            sizes="100vw"
+            className="absolute inset-0 w-full h-full aspect-auto object-cover object-right md:object-center"
           />
         </div>
 
@@ -113,25 +58,17 @@ export function HomeHero() {
       >
         {/* Left-aligned text block: sits with hero's own top padding, not pinned to bottom */}
         <div className="hero-text-spacing w-full max-w-xl lg:max-w-[55%] text-left space-y-5 sm:space-y-6 pb-12 sm:pb-16 lg:pb-20">
-          {/* Exactly one H1 for the page: Cormorant Garamond, warm ivory, tight line height, broken by hand */}
+          {/* Exactly one H1 for the page: plain text only; balanced wrapping via CSS max-width in ch and text-wrap: balance */}
           <h1
             id="hero-heading"
-            className="hero-headline-clamp animate-hero-headline type-hero font-normal text-ivory leading-[1.08] sm:leading-[1.1] tracking-tight max-w-[16ch] sm:max-w-[28ch] lg:max-w-[22ch]"
+            className="hero-headline-clamp animate-hero-headline type-hero font-normal text-ivory leading-[1.08] sm:leading-[1.1] tracking-tight max-w-[16ch]"
           >
-            {hero.headline === "Granite cutting and polishing in Hanamkonda." ? (
-              <>
-                Granite cutting and polishing{" "}
-                <br className="hidden sm:inline" />
-                in&nbsp;Hanamkonda.
-              </>
-            ) : (
-              hero.headline
-            )}
+            {hero.headline}
           </h1>
 
           {/* Supporting line: DM Sans, softer ivory, max-w-md, 12 words */}
           <p className="animate-hero-subtext font-sans text-ivory/80 text-base sm:text-lg leading-relaxed max-w-md">
-            {hero.supportingLine}
+            <StrongText text={hero.supportingLine} />
           </p>
 
           {/* Action Row: solid gold button + plain text link with small arrow */}

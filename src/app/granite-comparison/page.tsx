@@ -7,9 +7,11 @@ import {
   Eyebrow,
   Button,
   Breadcrumbs,
+  StrongText,
 } from "@/components/ui";
 import { FaqSection } from "@/components/sections";
 import { graniteComparisonFaqs } from "@/content/faqs";
+import { graniteComparisonContent } from "@/content/stones";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata("granite-comparison");
@@ -38,28 +40,19 @@ export default function GraniteComparisonPage() {
               Granite Comparison: Formats, Colours &amp; Finishes
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
-              Side-by-side comparison of granite slab and tile formats, brown and blue stone varieties, and surface finishes cut in Hanamkonda, Telangana.
+              <StrongText text={graniteComparisonContent.headerIntro} />
             </p>
             <p className="text-sm text-ivory/80 leading-relaxed">
-              Browse the full{" "}
-              <Link
-                href="/collection"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
-                Collection
+              Explore our{" "}
+              <Link href="/collection" className="link-inline-dark">
+                Granite Catalogue
               </Link>
               , inspect{" "}
-              <Link
-                href="/infrastructure/quality-inspection"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
+              <Link href="/infrastructure/quality-inspection" className="link-inline-dark">
                 Quality &amp; Inspection
               </Link>
               , or{" "}
-              <Link
-                href="/get-quote"
-                className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
-              >
+              <Link href="/get-quote" className="link-inline-dark">
                 Request a Quote
               </Link>
               .
@@ -80,12 +73,15 @@ export default function GraniteComparisonPage() {
                 Gangsaw Slabs vs. Cutter Slabs vs. Calibrated Tiles
               </Heading>
               <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed max-w-3xl">
-                Choose the stone format that fits your fabrication workflow, countertop span, or paving layout. Standard calibrated thicknesses include 18 mm, 20 mm, and 30 mm, with 40 mm Flamed paving and custom thicknesses cut on request.
+                <StrongText text={graniteComparisonContent.formatsIntro} />
               </p>
             </div>
 
             <div className="overflow-x-auto rounded-xs border border-stone/25 bg-ivory-surface">
               <table className="w-full text-left border-collapse text-sm">
+                <caption className="px-4 py-2.5 text-left font-sans text-xs font-semibold uppercase tracking-wider text-stone-grey-text bg-ivory border-b border-stone/20">
+                  Granite slab formats, calibrated thicknesses, and project applications
+                </caption>
                 <thead>
                   <tr className="border-b border-stone/25 bg-obsidian text-ivory">
                     <th scope="col" className="px-4 py-3 font-sans font-semibold">Format</th>
@@ -138,7 +134,7 @@ export default function GraniteComparisonPage() {
                 Tan Brown vs. Peacock Brown Granite
               </Heading>
               <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed max-w-3xl">
-                Both varieties are dark brown South Indian granites processed in 18 mm, 20 mm, and 30 mm thicknesses in Polished, Honed, Lapotra, and Flamed finishes. Their mineral distribution suits different visual priorities.
+                <StrongText text={graniteComparisonContent.brownIntro} />
               </p>
             </div>
 
@@ -149,7 +145,7 @@ export default function GraniteComparisonPage() {
                     href="/collection/tan-brown"
                     className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
                   >
-                    Tan Brown
+                    Tan Brown Granite
                   </Link>
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
@@ -163,7 +159,7 @@ export default function GraniteComparisonPage() {
                     href="/collection/peacock-brown"
                     className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
                   >
-                    Peacock Brown
+                    Peacock Brown Granite
                   </Link>
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
@@ -198,7 +194,7 @@ export default function GraniteComparisonPage() {
                     href="/collection/royal-blue"
                     className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
                   >
-                    Royal Blue
+                    Royal Blue Granite
                   </Link>
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
@@ -212,7 +208,7 @@ export default function GraniteComparisonPage() {
                     href="/collection/safari-blue"
                     className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
                   >
-                    Safari Blue
+                    Safari Blue Granite
                   </Link>
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
@@ -226,7 +222,7 @@ export default function GraniteComparisonPage() {
                     href="/collection/honey-blue"
                     className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
                   >
-                    Honey Blue
+                    Honey Blue Granite
                   </Link>
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
@@ -241,21 +237,21 @@ export default function GraniteComparisonPage() {
                 href="/collection/lapotra"
                 className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover"
               >
-                Lapotra
+                Lapotra Granite Finish
               </Link>{" "}
               and flame-torched{" "}
               <Link
                 href="/collection/flaming"
                 className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover"
               >
-                Flaming
-              </Link>{" "}
-              finishes, or review processing machinery on{" "}
+                Flaming Granite Finish
+              </Link>
+              , or review processing machinery on{" "}
               <Link
                 href="/infrastructure"
                 className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover"
               >
-                Infrastructure
+                Our Infrastructure
               </Link>
               .
             </div>
@@ -285,7 +281,7 @@ export default function GraniteComparisonPage() {
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button href="/get-quote" variant="primary" size="lg">
-                Request a Quote
+                Send your quote enquiry
               </Button>
               <Button href="/collection" variant="goldOutline" size="lg">
                 View Granite Collection

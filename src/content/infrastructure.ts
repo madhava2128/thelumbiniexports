@@ -51,11 +51,11 @@ export const infrastructureSections: InfrastructureSection[] = [
   {
     id: "machines",
     anchor: "machines",
-    navLabel: "Machines",
+    navLabel: "Cutting Machinery",
     eyebrow: "Processing Machinery",
     heading: "Machines",
     intro:
-      "The Lumbini Exports processing unit in Elkathurthy, Hanamkonda, Telangana operates block sawing, multi-blade cutting, and continuous line polishing machinery for natural granite.",
+      "The Lumbini Exports processing unit in Elkathurthy, Hanamkonda, Telangana operates **block sawing, multi-blade cutting, and continuous line polishing machinery** for natural granite.",
     cards: [
       {
         id: "multi-cutter",
@@ -122,11 +122,11 @@ export const infrastructureSections: InfrastructureSection[] = [
   {
     id: "delivery",
     anchor: "delivery",
-    navLabel: "Delivery",
+    navLabel: "Packaging & Dispatch",
     eyebrow: "Packaging & Logistics",
     heading: "Delivery",
     intro:
-      "Careful preparation for domestic road haulage and international ocean freight through major Indian container ports.",
+      "Careful preparation for **domestic road haulage and international ocean freight** through major Indian container ports.",
     cards: [
       {
         id: "crate-packing",
@@ -158,7 +158,7 @@ export const infrastructureContent: InfrastructurePageContent = {
     eyebrow: "Processing Unit & Operations",
     title: "Our Infrastructure and Facilities",
     intro:
-      "Infrastructure overview of The Lumbini Exports granite cutting and polishing unit in Elkathurthy, Hanamkonda, Telangana.",
+      "Infrastructure overview of The Lumbini Exports **granite cutting and polishing unit** in **Elkathurthy, Hanamkonda, Telangana**.",
   },
   sections: infrastructureSections,
   closingCta: {
@@ -167,7 +167,7 @@ export const infrastructureContent: InfrastructurePageContent = {
     description:
       "The Lumbini Exports processing unit in Hanamkonda, Telangana fabricates slabs, tiles, and raw blocks to project cutting lists.",
     primaryCta: {
-      label: "Request a Quote",
+      label: "Send your quote enquiry",
       href: "/get-quote",
     },
     secondaryCta: {
@@ -175,4 +175,11 @@ export const infrastructureContent: InfrastructurePageContent = {
       href: "/collection",
     },
   },
+};
+
+export const qualityInspectionContent = {
+  headerIntro:
+    "How The Lumbini Exports handles raw granite block staging, **multi-cutter thickness calibration**, surface finishing, and **pre-dispatch inspection** at our Elkathurthy, Hanamkonda unit.",
+  workflowIntro:
+    "**Established in 2023** in Elkathurthy Mandal, Hanamkonda, our facility keeps sawing, surface finishing, inspection, and packaging under one roof so every order follows a consistent fabrication sequence.",
 };

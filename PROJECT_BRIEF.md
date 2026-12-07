@@ -31,14 +31,17 @@
 
 ## Pages
 - **Home**: `/`
-- **Company**: `/company`
-- **Collection**: `/collection`
-- **Stone Detail**: `/collection/[slug]`
-- **Infrastructure**: `/infrastructure`
-- **Get Quote**: `/get-quote`
-- **Terms**: `/terms`
-- **Privacy**: `/privacy`
-- **Footer**: Quick links, Terms & Conditions, Privacy Policy, contact info.
+- **About Us**: `/company`
+- **Granite Collection**: `/collection`
+- **Granite Comparison**: `/granite-comparison`
+- **Stone Detail**: `/collection/[slug]` (`Tan Brown Granite`, `Peacock Brown Granite`, `Royal Blue Granite`, `Safari Blue Granite`, `Honey Blue Granite`, `Lapotra Granite Finish`, `Flaming Granite Finish`)
+- **Our Infrastructure**: `/infrastructure`
+- **Quality & Inspection**: `/infrastructure/quality-inspection`
+- **Request a Quote**: `/get-quote`
+- **Terms & Conditions**: `/terms`
+- **Privacy Policy**: `/privacy`
+- **Site Map**: `/site-map`
+- **Footer**: Quick links, Terms & Conditions, Privacy Policy, Site Map, contact info.
 
 ---
 

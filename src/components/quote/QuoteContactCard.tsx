@@ -168,28 +168,28 @@ export function QuoteContactCard() {
             href="/collection"
             className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
           >
-            Collection
+            Granite Collection
           </Link>
-          , read about our{" "}
+          , read{" "}
           <Link
             href="/company"
             className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
           >
-            Company
+            About Us
           </Link>{" "}
           and{" "}
           <Link
             href="/infrastructure"
             className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
           >
-            Infrastructure
+            Our Infrastructure
           </Link>
           , or review our{" "}
           <Link
             href="/privacy"
             className="text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors"
           >
-            Privacy Policy
+            data Privacy Policy
           </Link>{" "}
           and{" "}
           <Link

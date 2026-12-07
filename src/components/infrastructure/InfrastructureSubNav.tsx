@@ -78,8 +78,7 @@ export function InfrastructureSubNav({ sections }: InfrastructureSubNavProps) {
   return (
     <nav
       aria-label="Infrastructure sections"
-      className="sticky top-16 sm:top-20 z-30 bg-obsidian/95 backdrop-blur-md border-b border-gold/25 shadow-xs transition-colors"
-      style={{ scrollTargetGroup: "auto" } as React.CSSProperties}
+      className="sticky top-16 sm:top-20 z-30 bg-obsidian/95 backdrop-blur-md border-b border-gold/25 shadow-xs transition-colors scroll-target-auto"
     >
       <Container>
         <div className="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar py-2.5 sm:py-3 gap-2 sm:gap-3">

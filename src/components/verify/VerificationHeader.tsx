@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckCircle2, Clock, AlertTriangle, XCircle, Ban } from "lucide-react";
+import { CheckCircle2, Clock, AlertTriangle, XCircle, Ban } from "@/components/icons";
 import { Eyebrow, Heading } from "@/components/ui";
 import { VerificationState } from "@/lib/credential-types";
 

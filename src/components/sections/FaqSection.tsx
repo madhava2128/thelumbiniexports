@@ -24,9 +24,7 @@ export function FaqSection({
   const cardBg = isCharcoal
     ? "bg-obsidian/60 border-gold/25"
     : "bg-ivory-surface border-stone/20";
-  const linkClass = isCharcoal
-    ? "text-gold font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-light transition-colors"
-    : "text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors";
+  const linkClass = isCharcoal ? "link-inline-dark font-medium" : "link-inline";
 
   return (
     <Section
@@ -53,7 +51,7 @@ export function FaqSection({
             {faq.items.map((item) => (
               <article
                 key={item.id}
-                className={`p-6 rounded-xs border shadow-xs space-y-2.5 ${cardBg}`}
+                className={`faq-card ${cardBg}`}
               >
                 <h3 className={`font-sans text-base font-semibold leading-snug ${headingColor}`}>
                   {item.question}
@@ -64,7 +62,13 @@ export function FaqSection({
                       <React.Fragment key={idx}>{part}</React.Fragment>
                     ) : (
                       <Link key={idx} href={part.href} className={linkClass}>
-                        {part.label}
+                        {part.href === "/" && part.label === "Home" ? (
+                          <>
+                            Home<span className="sr-only"> page of The Lumbini Exports</span>
+                          </>
+                        ) : (
+                          part.label
+                        )}
                       </Link>
                     )
                   )}

@@ -8,6 +8,7 @@ import {
   Button,
   SiteImage,
   Breadcrumbs,
+  StrongText,
 } from "@/components/ui";
 import { companyContent } from "@/content/company";
 import { companyFaqs } from "@/content/faqs";
@@ -59,7 +60,7 @@ export default function CompanyPage() {
               {header.title}
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
-              {header.intro}
+              <StrongText text={header.intro} />
             </p>
           </div>
         </Container>
@@ -88,35 +89,25 @@ export default function CompanyPage() {
 
               <div className="space-y-4 type-body text-stone-grey-text text-base sm:text-lg leading-relaxed">
                 {story.paragraphs.map((para, idx) => (
-                  <p key={idx}>{para}</p>
+                  <p key={idx}>
+                    <StrongText text={para} />
+                  </p>
                 ))}
                 <p>
-                  Learn more about our cutting and polishing{" "}
-                  <Link
-                    href="/infrastructure"
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    Infrastructure
+                  Learn more about{" "}
+                  <Link href="/infrastructure" className="link-inline">
+                    Our Infrastructure
                   </Link>
                   ,{" "}
-                  <Link
-                    href="/infrastructure/quality-inspection"
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
+                  <Link href="/infrastructure/quality-inspection" className="link-inline">
                     Quality &amp; Inspection
                   </Link>
                   , browse our{" "}
-                  <Link
-                    href="/collection"
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    Collection
+                  <Link href="/collection" className="link-inline">
+                    Granite Collection
                   </Link>
                   , or{" "}
-                  <Link
-                    href="/get-quote"
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
+                  <Link href="/get-quote" className="link-inline">
                     Request a Quote
                   </Link>{" "}
                   for project pricing.
@@ -126,7 +117,7 @@ export default function CompanyPage() {
 
             {/* Image Slot */}
             <div className="lg:col-span-5 lg:sticky lg:top-28">
-              <figure className="relative p-2 border border-stone/30 rounded-xs bg-ivory-surface shadow-sm">
+              <figure className="relative p-2 border border-stone/30 rounded-xs bg-ivory-surface shadow-sm sm:after:content-[''] sm:after:block sm:after:absolute sm:after:-bottom-2.5 sm:after:-right-2.5 sm:after:h-12 sm:after:w-12 sm:after:border-r-2 sm:after:border-b-2 sm:after:border-gold/60 sm:after:pointer-events-none">
                 <SiteImage
                   imageKey={story.imageKey}
                   className="w-full aspect-[4/3] rounded-xs object-cover"
@@ -134,10 +125,6 @@ export default function CompanyPage() {
                 <figcaption className="mt-2 px-1 text-xs font-sans text-stone-grey-text">
                   The Lumbini Exports cutting unit in Elkathurthy, Hanamkonda, Telangana.
                 </figcaption>
-                <div
-                  className="absolute -bottom-2.5 -right-2.5 h-12 w-12 border-r-2 border-b-2 border-gold/60 pointer-events-none hidden sm:block"
-                  aria-hidden="true"
-                />
               </figure>
             </div>
           </div>
@@ -275,14 +262,11 @@ export default function CompanyPage() {
             {stones.map((stone) => {
               const cardLinkLabel =
                 stone.category === "Finish"
-                  ? `View ${stone.name} finish details`
-                  : `View ${stone.name} granite details`;
+                  ? `View ${stone.name} Granite Finish details`
+                  : `View ${stone.name} Granite details`;
 
               return (
-                <article
-                  key={stone.slug}
-                  className="group relative h-full flex flex-col justify-between p-6 bg-ivory-surface border border-stone/20 rounded-xs hover:border-gold/50 hover:bg-white/60 transition-all duration-200"
-                >
+                <article key={stone.slug} className="group company-stone-card">
                   <div>
                     <span className="type-label text-[10px] text-sage tracking-wider uppercase block">
                       {stone.category}
@@ -296,10 +280,7 @@ export default function CompanyPage() {
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-stone/10 flex items-center justify-between gap-2 text-xs text-stone-grey-text group-hover:text-gold transition-colors">
-                    <Link
-                      href={`/collection/${stone.slug}`}
-                      className="uppercase tracking-wider text-[11px] font-medium leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs"
-                    >
+                    <Link href={`/collection/${stone.slug}`} className="company-stone-link">
                       {cardLinkLabel}
                     </Link>
                     <span className="transform group-hover:translate-x-1 transition-transform duration-200 shrink-0" aria-hidden="true">

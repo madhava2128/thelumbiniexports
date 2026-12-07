@@ -85,7 +85,7 @@ export const homeContent: HomePageContent = {
   hero: {
     headline: "Granite cutting and polishing in Hanamkonda.",
     supportingLine:
-      "The Lumbini Exports cuts, polishes and supplies natural granite in Hanamkonda, Telangana for builders, distributors and importers.",
+      "The Lumbini Exports cuts, polishes and supplies **natural granite** in **Hanamkonda, Telangana** for builders, distributors and importers.",
     primaryCta: {
       label: "Request a Quote",
       href: "/get-quote",
@@ -146,7 +146,7 @@ export const homeContent: HomePageContent = {
     eyebrow: "About Our Unit",
     title: "Granite Cutting, Polishing & Export in Hanamkonda",
     description: [
-      "The Lumbini Exports was established in 2023 with a clear focus: to operate as a reliable granite manufacturer, supplier, and exporter of natural Indian granite.",
+      "The Lumbini Exports was **established in 2023** with a clear focus: to operate as a reliable granite manufacturer, supplier, and exporter of natural Indian granite.",
       "Our processing unit is located in Elkathurthy Mandal within the Hanamkonda District of Telangana (neighbouring Warangal). We process raw granite blocks sourced across South India into calibrated granite slabs, dimensioned paving tiles, and textured anti-skid surfaces for architectural projects, domestic construction, and international container export.",
     ],
     ctaLabel: "Learn More About Us",
@@ -198,7 +198,7 @@ export const homeContent: HomePageContent = {
     description:
       "Whether your project requires full container loads of gangsaw slabs, cut-to-size paving, or rough blocks, The Lumbini Exports provides direct quotations from Hanamkonda, Telangana.",
     primaryCta: {
-      label: "Request a Quote",
+      label: "Send your quote enquiry",
       href: "/get-quote",
     },
   },

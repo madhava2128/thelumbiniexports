@@ -20,7 +20,7 @@ function RouteList({ items }: { items: PublicRoute[] }) {
             href={route.path}
             className="font-sans text-base text-obsidian hover:text-gold-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-xs py-0.5 font-medium underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
           >
-            {route.title}
+            {route.path === "/" ? "Lumbini Exports Homepage" : route.title}
           </Link>
           <span className="font-mono text-xs text-stone-grey-text shrink-0">
             {route.path}
@@ -115,7 +115,7 @@ export default function SiteMapPage() {
                   as="h2"
                   className="text-obsidian text-2xl sm:text-3xl"
                 >
-                  Collection
+                  Granite Collection
                 </Heading>
                 {collectionRoute && (
                   <Link

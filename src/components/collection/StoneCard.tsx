@@ -1,29 +1,38 @@
 import React from "react";
 import Link from "next/link";
 import { Heading, SiteImage } from "@/components/ui";
-import { type StoneItem } from "@/content/stones";
+import { type StoneCategory } from "@/content/stones";
+import { type ImageSlotKey } from "@/content/images";
+
+export interface StoneCardItem {
+  slug: string;
+  name: string;
+  category: StoneCategory;
+  shortDescription: string;
+  mainImageKey: ImageSlotKey;
+}
 
 export interface StoneCardProps {
-  stone: StoneItem;
+  stone: StoneCardItem;
   priority?: boolean;
 }
 
 export function StoneCard({ stone, priority = false }: StoneCardProps) {
   const linkLabel =
     stone.category === "Finish"
-      ? `View ${stone.name} finish details`
-      : `View ${stone.name} granite details`;
+      ? `View ${stone.name} Granite Finish details`
+      : `View ${stone.name} Granite details`;
 
   return (
-    <article className="group relative h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/50 hover:-translate-y-1 transition-all duration-300">
+    <article className="group stone-card">
       <div>
         {/* Real Stone Photo Container (3:2) */}
         <div className="overflow-hidden bg-obsidian aspect-[3/2]">
           <SiteImage
-            imageKey={stone.imageKeys.main}
+            imageKey={stone.mainImageKey}
             priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-            className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+            className="stone-card-img"
           />
         </div>
 
@@ -55,17 +64,14 @@ export function StoneCard({ stone, priority = false }: StoneCardProps) {
       </div>
 
       {/* Card Action Link: whole card clickable via stretched pseudo-element */}
-      <div className="px-6 sm:px-7 pb-6 pt-3 flex items-center justify-between gap-2 border-t border-stone/15 text-xs font-sans font-medium text-obsidian group-hover:text-gold transition-colors">
+      <div className="stone-card-footer">
         <Link
           href={`/collection/${stone.slug}`}
-          className="uppercase tracking-wider font-semibold leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs"
+          className="stone-card-link"
         >
           {linkLabel}
         </Link>
-        <span
-          className="transform group-hover:translate-x-1.5 transition-transform duration-200 text-gold shrink-0"
-          aria-hidden="true"
-        >
+        <span className="stone-card-arrow" aria-hidden="true">
           &rarr;
         </span>
       </div>

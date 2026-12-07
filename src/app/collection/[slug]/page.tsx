@@ -10,6 +10,7 @@ import {
   Divider,
   SiteImage,
   Breadcrumbs,
+  StrongText,
 } from "@/components/ui";
 import {
   StoneGallery,
@@ -18,6 +19,7 @@ import {
   StoneQuoteNavButton,
 } from "@/components/collection";
 import { stones, getStoneBySlug } from "@/content/stones";
+import { imageSlots } from "@/content/images";
 import { getStoneFaqs } from "@/content/faqs";
 import { FaqSection } from "@/components/sections";
 import {
@@ -63,6 +65,15 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
     stone.category === "Finish"
       ? `${stone.name} Granite Finish`
       : `${stone.name} Granite`;
+  const galleryItems = [
+    { key: stone.imageKeys.main, label: "Primary Slab" },
+    { key: stone.imageKeys.texture, label: "Texture Detail" },
+    { key: stone.imageKeys.slab, label: "Factory Batch" },
+    { key: stone.imageKeys.application, label: "Application" },
+  ].map((item) => ({
+    ...item,
+    photoAlt: imageSlots[item.key]?.alt || item.label,
+  }));
 
   return (
     <div className="flex-1">
@@ -106,7 +117,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
 
               {/* Image Gallery with Thumbnails in raw HTML */}
               <StoneGallery
-                imageKeys={stone.imageKeys}
+                items={galleryItems}
                 stoneName={stone.name}
               />
 
@@ -116,31 +127,24 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                   About {stone.name}
                 </Heading>
                 <div className="type-body text-stone-grey-text space-y-4 text-base sm:text-lg leading-relaxed">
-                  <p>{stone.longDescription}</p>
+                  <p>
+                    <StrongText text={stone.longDescription} />
+                  </p>
                   {stone.category === "Colour" ? (
                     <p className="text-sm sm:text-base text-stone-grey-text">
                       See our finishes:{" "}
-                      <Link
-                        href="/collection/lapotra"
-                        className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                      >
-                        Lapotra
+                      <Link href="/collection/lapotra" className="link-inline">
+                        Lapotra Granite Finish
                       </Link>{" "}
                       and{" "}
-                      <Link
-                        href="/collection/flaming"
-                        className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                      >
-                        Flaming
+                      <Link href="/collection/flaming" className="link-inline">
+                        Flaming Granite Finish
                       </Link>
                       .
                     </p>
                   ) : (
                     <p className="text-sm sm:text-base text-stone-grey-text">
-                      <Link
-                        href="/collection"
-                        className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                      >
+                      <Link href="/collection" className="link-inline">
                         See our granite colours
                       </Link>
                       .
@@ -162,7 +166,13 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
 
             {/* Right Column: Sticky Quote Configuration Panel */}
             <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-              <StoneQuotePanel stone={stone} />
+              <StoneQuotePanel
+                stone={{
+                  slug: stone.slug,
+                  name: stone.name,
+                  category: stone.category,
+                }}
+              />
 
               {/* In-house Processing Highlights */}
               <div className="p-6 rounded-xs bg-ivory-surface border border-stone/20 shadow-xs space-y-3 text-xs text-stone-grey-text">
@@ -175,32 +185,20 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                   <li>Export packaging with protective wooden crating</li>
                 </ul>
                 <p className="pt-2 border-t border-stone/15 leading-relaxed">
-                  Explore our{" "}
-                  <Link
-                    href="/infrastructure"
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    Infrastructure
+                  Explore{" "}
+                  <Link href="/infrastructure" className="link-inline">
+                    Our Infrastructure
                   </Link>
                   ,{" "}
-                  <Link
-                    href="/infrastructure/quality-inspection"
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
+                  <Link href="/infrastructure/quality-inspection" className="link-inline">
                     Quality &amp; Inspection
                   </Link>
                   ,{" "}
-                  <Link
-                    href="/granite-comparison"
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
+                  <Link href="/granite-comparison" className="link-inline">
                     Granite Comparison
                   </Link>
                   , or{" "}
-                  <Link
-                    href="/get-quote"
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
+                  <Link href="/get-quote" className="link-inline">
                     Request a Quote
                   </Link>
                   .
@@ -236,20 +234,17 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
             {otherStones.map((item) => {
               const itemLinkLabel =
                 item.category === "Finish"
-                  ? `View ${item.name} finish details`
-                  : `View ${item.name} granite details`;
+                  ? `View ${item.name} Granite Finish details`
+                  : `View ${item.name} Granite details`;
 
               return (
-                <article
-                  key={item.slug}
-                  className="group relative h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/40 hover:-translate-y-1 transition-all duration-300"
-                >
+                <article key={item.slug} className="group other-stone-card">
                   <div>
                     <div className="overflow-hidden bg-obsidian aspect-[3/2]">
                       <SiteImage
                         imageKey={item.imageKeys.main}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                        className="stone-card-img"
                       />
                     </div>
                     <div className="p-5 space-y-2">
@@ -265,11 +260,8 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                     </div>
                   </div>
 
-                  <div className="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-stone/10 text-xs text-obsidian group-hover:text-gold transition-colors font-medium">
-                    <Link
-                      href={`/collection/${item.slug}`}
-                      className="uppercase tracking-wider text-[11px] leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs"
-                    >
+                  <div className="other-stone-footer">
+                    <Link href={`/collection/${item.slug}`} className="other-stone-link">
                       {itemLinkLabel}
                     </Link>
                     <span className="transform group-hover:translate-x-1 transition-transform duration-200 text-gold shrink-0" aria-hidden="true">
@@ -314,7 +306,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                 className="w-full sm:w-auto px-8 py-4 text-sm font-semibold tracking-wider shadow-lg"
               />
               <Button href="/collection" variant="goldOutline" size="lg" className="w-full sm:w-auto px-8 py-4">
-                View Granite Collection
+                Browse Granite Collection
               </Button>
             </div>
           </div>

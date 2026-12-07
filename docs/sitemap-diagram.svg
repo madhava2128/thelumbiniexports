@@ -16,16 +16,18 @@
 
   <!-- Tree Connectors -->
   <line x1="1200" y1="232" x2="1200" y2="274" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="236.5" y1="274" x2="2162.5" y2="274" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="236.5" y1="274" x2="236.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="557.5" y1="274" x2="557.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="878.5" y1="274" x2="878.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="1199.5" y1="274" x2="1199.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="1520.5" y1="274" x2="1520.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="1841.5" y1="274" x2="1841.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="2162.5" y1="274" x2="2162.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="557.5" y1="409" x2="557.5" y2="453" stroke="#777C7D" stroke-width="2.2" />
-  <line x1="557.5" y1="453" x2="1984" y2="453" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="200.5" y1="274" x2="2192.5" y2="274" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="200.5" y1="274" x2="200.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="449.5" y1="274" x2="449.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="698.5" y1="274" x2="698.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="947.5" y1="274" x2="947.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="1196.5" y1="274" x2="1196.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="1445.5" y1="274" x2="1445.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="1694.5" y1="274" x2="1694.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="1943.5" y1="274" x2="1943.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="2192.5" y1="274" x2="2192.5" y2="315" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="449.5" y1="409" x2="449.5" y2="453" stroke="#777C7D" stroke-width="2.2" />
+  <line x1="449.5" y1="453" x2="1984" y2="453" stroke="#777C7D" stroke-width="2.2" />
   <line x1="869" y1="453" x2="869" y2="492" stroke="#777C7D" stroke-width="2.2" />
   <line x1="1984" y1="453" x2="1984" y2="492" stroke="#777C7D" stroke-width="2.2" />
   <line x1="869" y1="526" x2="869" y2="548" stroke="#777C7D" stroke-width="2.2" />
@@ -44,7 +46,7 @@
   
       <g>
         <rect x="1030" y="140" width="340" height="92" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
-        <text x="1200" y="178" text-anchor="middle" fill="#F3F0E8" font-size="21" font-weight="600">Home</text>
+        <text x="1200" y="178" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">Home</text>
         <text x="1200" y="207" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/</text>
       </g>
     
@@ -52,51 +54,65 @@
   <!-- Level 2: Primary & Legal Routes -->
   
       <g>
-        <rect x="90" y="315" width="293" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
-        <text x="236.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="21" font-weight="600">Company</text>
-        <text x="236.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/company</text>
+        <rect x="90" y="315" width="221" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
+        <text x="200.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">About Us</text>
+        <text x="200.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/company</text>
       </g>
     
   
       <g>
-        <rect x="411" y="315" width="293" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
-        <text x="557.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="21" font-weight="600">Collection</text>
-        <text x="557.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/collection</text>
+        <rect x="339" y="315" width="221" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
+        <text x="449.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">Granite Collection</text>
+        <text x="449.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/collection</text>
       </g>
     
   
       <g>
-        <rect x="732" y="315" width="293" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
-        <text x="878.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="21" font-weight="600">Infrastructure</text>
-        <text x="878.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/infrastructure</text>
+        <rect x="588" y="315" width="221" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
+        <text x="698.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">Granite Comparison</text>
+        <text x="698.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/granite-comparison</text>
       </g>
     
   
       <g>
-        <rect x="1053" y="315" width="293" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
-        <text x="1199.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="21" font-weight="600">Request a Quote</text>
-        <text x="1199.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/get-quote</text>
+        <rect x="837" y="315" width="221" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
+        <text x="947.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">Our Infrastructure</text>
+        <text x="947.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/infrastructure</text>
       </g>
     
   
       <g>
-        <rect x="1374" y="315" width="293" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
-        <text x="1520.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="21" font-weight="600">Terms &amp; Conditions</text>
-        <text x="1520.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/terms</text>
+        <rect x="1086" y="315" width="221" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
+        <text x="1196.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">Quality &amp; Inspection</text>
+        <text x="1196.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/infrastructure/quality-inspection</text>
       </g>
     
   
       <g>
-        <rect x="1695" y="315" width="293" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
-        <text x="1841.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="21" font-weight="600">Privacy Policy</text>
-        <text x="1841.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/privacy</text>
+        <rect x="1335" y="315" width="221" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
+        <text x="1445.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">Request a Quote</text>
+        <text x="1445.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/get-quote</text>
       </g>
     
   
       <g>
-        <rect x="2016" y="315" width="293" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
-        <text x="2162.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="21" font-weight="600">Site Map</text>
-        <text x="2162.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/site-map</text>
+        <rect x="1584" y="315" width="221" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
+        <text x="1694.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">Terms &amp; Conditions</text>
+        <text x="1694.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/terms</text>
+      </g>
+    
+  
+      <g>
+        <rect x="1833" y="315" width="221" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
+        <text x="1943.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">Privacy Policy</text>
+        <text x="1943.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/privacy</text>
+      </g>
+    
+  
+      <g>
+        <rect x="2082" y="315" width="221" height="94" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
+        <text x="2192.5" y="353" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">Site Map</text>
+        <text x="2192.5" y="382" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/site-map</text>
       </g>
     
 
@@ -118,49 +134,49 @@
   
       <g>
         <rect x="125" y="580" width="280" height="92" rx="6" fill="#F3F0E8" stroke="#B89555" stroke-width="2.5" />
-        <text x="265" y="618" text-anchor="middle" fill="#252827" font-size="19" font-weight="600">Tan Brown</text>
+        <text x="265" y="618" text-anchor="middle" fill="#252827" font-size="17" font-weight="600">Tan Brown Granite</text>
         <text x="265" y="647" text-anchor="middle" fill="#4F5455" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/collection/tan-brown</text>
       </g>
     
   
       <g>
         <rect x="427" y="580" width="280" height="92" rx="6" fill="#F3F0E8" stroke="#B89555" stroke-width="2.5" />
-        <text x="567" y="618" text-anchor="middle" fill="#252827" font-size="19" font-weight="600">Peacock Brown</text>
+        <text x="567" y="618" text-anchor="middle" fill="#252827" font-size="17" font-weight="600">Peacock Brown Granite</text>
         <text x="567" y="647" text-anchor="middle" fill="#4F5455" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/collection/peacock-brown</text>
       </g>
     
   
       <g>
         <rect x="729" y="580" width="280" height="92" rx="6" fill="#F3F0E8" stroke="#B89555" stroke-width="2.5" />
-        <text x="869" y="618" text-anchor="middle" fill="#252827" font-size="19" font-weight="600">Royal Blue</text>
+        <text x="869" y="618" text-anchor="middle" fill="#252827" font-size="17" font-weight="600">Royal Blue Granite</text>
         <text x="869" y="647" text-anchor="middle" fill="#4F5455" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/collection/royal-blue</text>
       </g>
     
   
       <g>
         <rect x="1031" y="580" width="280" height="92" rx="6" fill="#F3F0E8" stroke="#B89555" stroke-width="2.5" />
-        <text x="1171" y="618" text-anchor="middle" fill="#252827" font-size="19" font-weight="600">Safari Blue</text>
+        <text x="1171" y="618" text-anchor="middle" fill="#252827" font-size="17" font-weight="600">Safari Blue Granite</text>
         <text x="1171" y="647" text-anchor="middle" fill="#4F5455" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/collection/safari-blue</text>
       </g>
     
   
       <g>
         <rect x="1333" y="580" width="280" height="92" rx="6" fill="#F3F0E8" stroke="#B89555" stroke-width="2.5" />
-        <text x="1473" y="618" text-anchor="middle" fill="#252827" font-size="19" font-weight="600">Honey Blue</text>
+        <text x="1473" y="618" text-anchor="middle" fill="#252827" font-size="17" font-weight="600">Honey Blue Granite</text>
         <text x="1473" y="647" text-anchor="middle" fill="#4F5455" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/collection/honey-blue</text>
       </g>
     
   
       <g>
         <rect x="1693" y="580" width="280" height="92" rx="6" fill="#F3F0E8" stroke="#B89555" stroke-width="2.5" />
-        <text x="1833" y="618" text-anchor="middle" fill="#252827" font-size="19" font-weight="600">Lapotra</text>
+        <text x="1833" y="618" text-anchor="middle" fill="#252827" font-size="17" font-weight="600">Lapotra Granite Finish</text>
         <text x="1833" y="647" text-anchor="middle" fill="#4F5455" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/collection/lapotra</text>
       </g>
     
   
       <g>
         <rect x="1995" y="580" width="280" height="92" rx="6" fill="#F3F0E8" stroke="#B89555" stroke-width="2.5" />
-        <text x="2135" y="618" text-anchor="middle" fill="#252827" font-size="19" font-weight="600">Flaming</text>
+        <text x="2135" y="618" text-anchor="middle" fill="#252827" font-size="17" font-weight="600">Flaming Granite Finish</text>
         <text x="2135" y="647" text-anchor="middle" fill="#4F5455" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">/collection/flaming</text>
       </g>
     
@@ -168,9 +184,9 @@
   <!-- Legend Footer -->
   <g transform="translate(90, 712)">
     <rect x="0" y="-14" width="20" height="16" rx="3" fill="#252827" stroke="#B89555" stroke-width="1.2" />
-    <text x="30" y="0" fill="#4F5455" font-size="15">Core Website &amp; Legal Pages (8)</text>
+    <text x="30" y="0" fill="#4F5455" font-size="15">Core Website &amp; Legal Pages (10)</text>
     <rect x="330" y="-14" width="20" height="16" rx="3" fill="#F3F0E8" stroke="#B89555" stroke-width="2" />
     <text x="360" y="0" fill="#4F5455" font-size="15">Granite Collection Detail Pages (7)</text>
-    <text x="2220" y="0" text-anchor="end" fill="#777C7D" font-size="14">Total Public Sitemap Routes: 15 &bull; Generated from src/lib/routes.ts</text>
+    <text x="2220" y="0" text-anchor="end" fill="#777C7D" font-size="14">Total Public Sitemap Routes: 17 &bull; Generated from src/lib/routes.ts</text>
   </g>
 </svg>

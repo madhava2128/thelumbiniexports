@@ -1,8 +1,9 @@
 import React from "react";
-import { siteConfig } from "@/content/site";
+import { siteConfig, socialLinks } from "@/content/site";
 import { imageSlots } from "@/content/images";
 import { type StoneItem } from "@/content/stones";
 import { getProductionWwwHost, toAbsoluteUrl, type BreadcrumbItem } from "@/lib/routes";
+import { stripStrongMarkers } from "@/lib/text";
 
 export function JsonLd({
   data,
@@ -28,11 +29,7 @@ export function getHomeJsonLd() {
   const heroImage = imageSlots.hero_primary.src
     ? toAbsoluteUrl(imageSlots.hero_primary.src, baseUrl)
     : undefined;
-  const sameAs = [
-    siteConfig.addresses.physicalUnit.googleMapsUrl,
-    siteConfig.socials?.linkedin,
-    siteConfig.socials?.instagram,
-  ].filter((url): url is string => Boolean(url));
+  const sameAs = socialLinks.map((item) => item.href);
 
   const organization = {
     "@context": "https://schema.org",
@@ -99,11 +96,7 @@ export function getCompanyLocalBusinessJsonLd() {
   const unitImage = imageSlots.company_unit_exterior.src
     ? toAbsoluteUrl(imageSlots.company_unit_exterior.src, baseUrl)
     : undefined;
-  const sameAs = [
-    siteConfig.addresses.physicalUnit.googleMapsUrl,
-    siteConfig.socials?.linkedin,
-    siteConfig.socials?.instagram,
-  ].filter((url): url is string => Boolean(url));
+  const sameAs = socialLinks.map((item) => item.href);
 
   return {
     "@context": "https://schema.org",
@@ -187,7 +180,7 @@ export function getStoneProductJsonLd(stone: StoneItem) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: stone.name,
-    description: `${stone.shortDescription} ${stone.longDescription}`,
+    description: stripStrongMarkers(`${stone.shortDescription} ${stone.longDescription}`),
     ...(imageUrl ? { image: imageUrl } : {}),
     category: `Natural Granite - ${stone.category}`,
     brand: {

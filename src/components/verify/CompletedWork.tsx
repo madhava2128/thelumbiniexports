@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckCircle2, Clock, AlertCircle } from "lucide-react";
+import { CheckCircle2, Clock, AlertCircle } from "@/components/icons";
 import { Heading } from "@/components/ui";
 import { InternshipTask, TaskSummary } from "@/lib/credential-types";
 

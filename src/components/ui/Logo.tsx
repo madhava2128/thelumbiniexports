@@ -3,14 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-// Exact aspect ratio of the official logo (738 / 338 = 2.1834)
-const LOGO_ASPECT_RATIO = "738 / 338";
-
 export interface LogoProps {
   variant?: "onDark" | "onLight";
   size?: "sm" | "md" | "lg" | "header" | "footer" | "showcase";
-  width?: number | string;
-  height?: number | string;
   href?: string;
   className?: string;
   priority?: boolean;
@@ -29,8 +24,6 @@ export interface LogoProps {
 export default function Logo({
   variant = "onDark",
   size,
-  width,
-  height,
   href,
   className,
   priority = false,
@@ -63,24 +56,17 @@ export default function Logo({
     sizeClasses = "w-[280px] sm:w-[360px] lg:w-[440px] h-auto";
   }
 
-  const customStyle: React.CSSProperties = {
-    aspectRatio: LOGO_ASPECT_RATIO,
-    ...(width !== undefined ? { width } : {}),
-    ...(height !== undefined ? { height } : {}),
-  };
-
   const imageElement = (
     <div
       className={cn(
-        "relative overflow-hidden select-none shrink-0 inline-flex items-center",
-        width === undefined && height === undefined ? sizeClasses : undefined,
+        "relative overflow-hidden select-none shrink-0 inline-flex items-center logo-aspect",
+        sizeClasses,
         className
       )}
-      style={customStyle}
     >
       <Image
         src={logoSrc}
-        alt="The Lumbini Exports - Granite Factory & Natural Stone Exporters"
+        alt="The Lumbini Exports home page"
         width={738}
         height={338}
         preload={priority}
@@ -102,7 +88,6 @@ export default function Logo({
       <Link
         href={href}
         className="inline-flex items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-4 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
-        aria-label="The Lumbini Exports - Return to Homepage"
       >
         {imageElement}
       </Link>

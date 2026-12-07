@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Container, Section, Heading, Eyebrow, Breadcrumbs } from "@/components/ui";
+import { Container, Section, Heading, Eyebrow, Breadcrumbs, StrongText } from "@/components/ui";
 import { QuoteForm, QuoteContactCard } from "@/components/quote";
 import { FaqSection } from "@/components/sections";
 import { quoteFaqs } from "@/content/faqs";
+import { quotePageContent } from "@/content/quote-options";
 import { type QuoteFormInput } from "@/lib/quote-schema";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -57,7 +58,7 @@ export default async function GetQuotePage({ searchParams }: GetQuotePageProps) 
               Request a Quote
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
-              Request direct factory granite pricing from The Lumbini Exports in Hanamkonda, Telangana, with itemized FOB or CIF quotations issued within 24&ndash;48 business hours.
+              <StrongText text={quotePageContent.headerIntro} />
             </p>
           </div>
         </Container>

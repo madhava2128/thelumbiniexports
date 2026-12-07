@@ -1,8 +1,18 @@
 import React from "react";
 import Link from "next/link";
 import { Container, Logo, Divider } from "@/components/ui";
-import { siteConfig } from "@/content/site";
+import { InstagramIcon, MapPinIcon } from "@/components/icons";
+import { siteConfig, socialLinks, type SocialPlatform } from "@/content/site";
 import { footerNav } from "@/content/nav";
+
+function renderSocialIcon(platform: SocialPlatform) {
+  switch (platform) {
+    case "instagram":
+      return <InstagramIcon className="h-5 w-5" />;
+    case "google-business":
+      return <MapPinIcon className="h-5 w-5" />;
+  }
+}
 
 /**
  * Global Footer Component for The Lumbini Exports.
@@ -31,6 +41,26 @@ export function Footer() {
                 granite. Precision cutting and polishing unit in Telangana,
                 India.
               </p>
+
+              {socialLinks.length > 0 && (
+                <nav
+                  aria-label="Social and business profiles"
+                  className="mt-5 flex flex-wrap items-center gap-3"
+                >
+                  {socialLinks.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.ariaLabel}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xs border border-gold/35 bg-white/5 text-gold hover:bg-gold/15 hover:border-gold hover:text-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    >
+                      {renderSocialIcon(item.platform)}
+                    </a>
+                  ))}
+                </nav>
+              )}
             </div>
 
             {/* Address Cards & Registration */}
@@ -51,19 +81,8 @@ export function Footer() {
                     className="inline-flex items-center gap-1 text-[11px] text-gold hover:underline pt-1"
                   >
                     <span>View on Google Maps</span>
-                    <svg
-                      className="w-3 h-3"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
+                    <svg className="w-3 h-3" aria-hidden="true">
+                      <use href="/icons/sprite.svg#external-link" />
                     </svg>
                   </a>
                 )}
@@ -99,10 +118,7 @@ export function Footer() {
             <ul className="space-y-2.5">
               {footerNav.quickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-ivory/80 hover:text-gold transition-colors inline-block py-0.5"
-                  >
+                  <Link href={link.href} className="footer-link">
                     {link.label}
                   </Link>
                 </li>
@@ -118,10 +134,7 @@ export function Footer() {
             <ul className="space-y-2.5">
               {footerNav.collectionLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-ivory/80 hover:text-gold transition-colors inline-block py-0.5"
-                  >
+                  <Link href={link.href} className="footer-link">
                     {link.label}
                   </Link>
                 </li>
@@ -200,12 +213,8 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xs bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366]/25 transition-colors text-xs font-medium"
                   >
-                    <svg
-                      className="w-4 h-4 fill-current"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.978-.276-.1-.477-.15-.678.15-.2.301-.778.978-.954 1.179-.176.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.501-1.786-1.677-2.087-.176-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.176.201-.301.301-.502.101-.2.05-.376-.025-.526-.075-.15-.678-1.635-.929-2.239-.245-.589-.494-.509-.678-.519l-.578-.01c-.2 0-.527.075-.803.376-.276.301-1.054 1.029-1.054 2.509 0 1.48 1.079 2.909 1.229 3.11.15.2 2.122 3.24 5.141 4.544.718.31 1.279.496 1.716.635.721.23 1.377.197 1.896.12.578-.087 1.78-.727 2.03-1.43.25-.703.25-1.306.175-1.43-.075-.125-.276-.2-.577-.35zM12.04 2C6.516 2 2.028 6.488 2.028 12.012c0 1.988.583 3.842 1.597 5.405L2 22l4.735-1.562a9.98 9.98 0 005.305 1.574h.004c5.524 0 10.012-4.488 10.012-10.012C22.056 6.488 17.564 2 12.04 2z" />
+                    <svg className="w-4 h-4" aria-hidden="true">
+                      <use href="/icons/sprite.svg#whatsapp-btn" />
                     </svg>
                     <span>Chat on WhatsApp</span>
                   </a>

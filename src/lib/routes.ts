@@ -81,10 +81,10 @@ export function isProductionEnvironment(): boolean {
  */
 export function getProductionWwwHost(): string {
   const baseUrl = getCanonicalBaseUrl();
+  const strippedHost = baseUrl.replace(/^https?:\/\//i, "");
   if (
-    baseUrl === "https://thelumbiniexports.in" ||
-    baseUrl === "http://thelumbiniexports.in" ||
-    baseUrl === "http://www.thelumbiniexports.in"
+    strippedHost === "thelumbiniexports.in" ||
+    strippedHost === "www.thelumbiniexports.in"
   ) {
     return PRODUCTION_WWW_HOST;
   }
@@ -114,7 +114,10 @@ function stoneToRoute(stone: StoneItem, collectionBasePath: string): PublicRoute
 
   return {
     path: `${collectionBasePath}/${stone.slug}`,
-    title: stone.name,
+    title:
+      stone.category === "Finish"
+        ? `${stone.name} Granite Finish`
+        : `${stone.name} Granite`,
     parent: collectionBasePath,
     group,
     lastModified: stone.lastUpdated || DEFAULT_LAST_UPDATED,
@@ -127,7 +130,7 @@ function stoneToRoute(stone: StoneItem, collectionBasePath: string): PublicRoute
  * from `nav.ts`, `stones.ts`, `site.ts`, and `images.ts`.
  */
 export function getPublicRoutes(): PublicRoute[] {
-  const collectionNavItem = headerNav.find((item) => item.label === "Collection");
+  const collectionNavItem = headerNav.find((item) => item.href === "/collection");
   const collectionBasePath = collectionNavItem?.href || "/collection";
 
   const mainRoutes: PublicRoute[] = headerNav.map((item) => ({

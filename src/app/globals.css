@@ -68,6 +68,88 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@layer base {
+  strong {
+    font-weight: 600;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .link-inline {
+    @apply text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors;
+  }
+  .link-inline-dark {
+    @apply text-gold underline decoration-gold/50 underline-offset-4 hover:text-gold-light transition-colors;
+  }
+  .footer-link {
+    @apply text-sm text-ivory/80 hover:text-gold transition-colors inline-block py-0.5;
+  }
+  .stone-card {
+    @apply relative h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/50 hover:-translate-y-1 transition-all duration-300;
+  }
+  .stone-card-img {
+    @apply w-full h-full object-cover group-hover:scale-103 transition-transform duration-500;
+  }
+  .stone-card-footer {
+    @apply px-6 sm:px-7 pb-6 pt-3 flex items-center justify-between gap-2 border-t border-stone/15 text-xs font-sans font-medium text-obsidian group-hover:text-gold transition-colors;
+  }
+  .stone-card-link {
+    @apply uppercase tracking-wider font-semibold leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs;
+  }
+  .stone-card-arrow {
+    @apply transform group-hover:translate-x-1.5 transition-transform duration-200 text-gold shrink-0;
+  }
+  .other-stone-card {
+    @apply relative h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/40 hover:-translate-y-1 transition-all duration-300;
+  }
+  .other-stone-footer {
+    @apply px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-stone/10 text-xs text-obsidian group-hover:text-gold transition-colors font-medium;
+  }
+  .other-stone-link {
+    @apply uppercase tracking-wider text-[11px] leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs;
+  }
+  .company-stone-card {
+    @apply relative h-full flex flex-col justify-between p-6 bg-ivory-surface border border-stone/20 rounded-xs hover:border-gold/50 hover:bg-white/60 transition-all duration-200;
+  }
+  .company-stone-link {
+    @apply uppercase tracking-wider text-[11px] font-medium leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs;
+  }
+  .infra-card {
+    @apply flex flex-col rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/45 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden;
+  }
+  .faq-card {
+    @apply p-6 rounded-xs border shadow-xs space-y-2.5;
+  }
+  .quote-label {
+    @apply block text-xs font-sans font-semibold uppercase tracking-wider text-obsidian;
+  }
+  .quote-stone-card {
+    @apply relative flex flex-col rounded-xs border p-1.5 cursor-pointer transition-all duration-150 select-none;
+  }
+  .quote-stone-card:has(:focus-visible),
+  .quote-seg-tab:has(:focus-visible),
+  .quote-pill:has(:focus-visible) {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .quote-seg-tab {
+    @apply flex min-h-[40px] items-center justify-center rounded-[2px] px-2.5 py-1.5 text-xs sm:text-sm font-sans cursor-pointer transition-all text-center select-none;
+  }
+  .quote-pill {
+    @apply inline-flex min-h-[40px] items-center rounded-sm border px-3.5 py-2 text-xs sm:text-sm font-sans cursor-pointer transition-all select-none;
+  }
+  .quote-pill-active {
+    @apply bg-obsidian text-ivory border-obsidian font-semibold ring-1 ring-gold/60 shadow-xs;
+  }
+  .quote-pill-idle {
+    @apply bg-white text-obsidian border-stone/30 font-medium hover:border-gold/70;
+  }
+  .quote-input-base {
+    @apply w-full rounded-xs border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
+  }
+}
+
 /* Accessible focus ring across all interactive elements */
 :focus-visible {
   outline: 2px solid var(--gold);
@@ -197,6 +279,61 @@ body {
   flex-shrink: 0;
 }
 
+/* Home hero calm entrance animation and landscape-phone adaptations */
+@keyframes heroLiftIn {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-headline {
+  animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
+}
+
+.animate-hero-subtext {
+  animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.animate-hero-actions {
+  animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.animate-hero-facts {
+  animation: heroLiftIn 450ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+/* Short-height screen adaptation (e.g. mobile landscape: height <= 550px)
+   Ensures headline never overlaps the header or facts row */
+@media (max-height: 550px) {
+  .hero-container-pad {
+    padding-top: 5rem !important;
+  }
+  .hero-headline-clamp {
+    font-size: clamp(1.75rem, 1.35rem + 1.25vw, 2.15rem) !important;
+    line-height: 1.1 !important;
+  }
+  .hero-text-spacing {
+    margin-bottom: 0.25rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  .hero-facts-pad {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+}
+
+/* Brand logo aspect ratio & anchor scroll target group */
+.logo-aspect {
+  aspect-ratio: 738 / 338;
+}
+
+.scroll-target-auto {
+  scroll-target-group: auto;
+}
+
 /* Respect user's motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -208,6 +345,13 @@ body {
   .page-fade-in {
     animation: none !important;
     opacity: 1 !important;
+    transform: none !important;
+  }
+  .animate-hero-headline,
+  .animate-hero-subtext,
+  .animate-hero-actions,
+  .animate-hero-facts {
+    animation: none !important;
     transform: none !important;
   }
 }

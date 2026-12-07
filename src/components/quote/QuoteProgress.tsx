@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Check } from "lucide-react";
+import { Check } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 export type QuoteStep = 1 | 2 | 3;
@@ -27,9 +27,13 @@ interface QuoteProgressProps {
  * 3-step progress indicator showing active step in gold, completed steps with
  * check marks, and a slim progress bar underneath.
  */
-export function QuoteProgress({ currentStep, onStepSelect }: QuoteProgressProps) {
-  const progressPercent = (currentStep / 3) * 100;
+const progressWidthClasses: Record<1 | 2 | 3, string> = {
+  1: "w-1/3",
+  2: "w-2/3",
+  3: "w-full",
+};
 
+export function QuoteProgress({ currentStep, onStepSelect }: QuoteProgressProps) {
   return (
     <nav aria-label="Quote form progress" className="mb-7 sm:mb-8">
       <ol className="grid grid-cols-3 gap-1 sm:gap-4 mb-3">
@@ -111,8 +115,10 @@ export function QuoteProgress({ currentStep, onStepSelect }: QuoteProgressProps)
         aria-label={`Step ${currentStep} of 3`}
       >
         <div
-          className="h-full bg-gold transition-all duration-300 ease-out"
-          style={{ width: `${progressPercent}%` }}
+          className={cn(
+            "h-full bg-gold transition-all duration-300 ease-out",
+            progressWidthClasses[currentStep]
+          )}
         />
       </div>
     </nav>

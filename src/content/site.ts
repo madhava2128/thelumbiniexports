@@ -14,6 +14,34 @@ export interface CompanyAddress {
   googleMapsUrl?: string;
 }
 
+export type SocialPlatform = "instagram" | "google-business";
+
+export interface SocialLinkItem {
+  platform: SocialPlatform;
+  label: string;
+  href: string;
+  ariaLabel: string;
+}
+
+/**
+ * Verified social media and business profiles for The Lumbini Exports.
+ * Used in Footer icon links and matched 1:1 in Organization JSON-LD `sameAs`.
+ */
+export const socialLinks: SocialLinkItem[] = [
+  {
+    platform: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/thelumbiniexports?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==",
+    ariaLabel: "The Lumbini Exports on Instagram (opens in a new tab)",
+  },
+  {
+    platform: "google-business",
+    label: "Google Business Profile",
+    href: "https://maps.app.goo.gl/qTx1ihVKGhwQbgqU9",
+    ariaLabel: "The Lumbini Exports on Google Maps (opens in a new tab)",
+  },
+];
+
 export interface SiteConfig {
   name: string;
   legalName: string;
@@ -34,10 +62,6 @@ export interface SiteConfig {
   // Compliance & Environmental
   // TODO(client): Enable only after client provides the Telangana State Pollution Control Board GREEN category consent records
   showGreenClassification: boolean;
-  socials?: {
-    linkedin?: string;
-    instagram?: string;
-  };
 }
 
 const rawPhone = process.env.NEXT_PUBLIC_PHONE?.trim();

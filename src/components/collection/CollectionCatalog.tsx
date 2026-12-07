@@ -2,14 +2,13 @@
 
 import React, { useState } from "react";
 import { Heading } from "@/components/ui";
-import { type StoneItem } from "@/content/stones";
-import { StoneCard } from "./StoneCard";
+import { StoneCard, type StoneCardItem } from "./StoneCard";
 import { cn } from "@/lib/utils";
 
 export type CollectionCategoryFilter = "all" | "colour" | "finish";
 
 export interface CollectionCatalogProps {
-  stones: StoneItem[];
+  stones: StoneCardItem[];
   initialCategory?: CollectionCategoryFilter;
 }
 
@@ -51,9 +50,11 @@ export function CollectionCatalog({
             return (
               <button
                 key={tab.id}
+                id={`collection-tab-${tab.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls="collection-tabpanel"
                 onClick={() => setActiveCategory(tab.id)}
                 className={cn(
                   "px-5 py-2.5 rounded-xs text-xs sm:text-sm font-sans font-medium transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-gold",
@@ -70,29 +71,35 @@ export function CollectionCatalog({
       </div>
 
       {/* Stone Cards Grid: 4 cols wide desktop (1280px+), 3 cols laptop, 2 cols tablet, 1 col mobile */}
-      {filteredStones.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
-          {filteredStones.map((stone, idx) => (
-            <StoneCard key={stone.slug} stone={stone} priority={idx === 0} />
-          ))}
-        </div>
-      ) : (
-        <div className="max-w-md mx-auto text-center py-12 px-6 border border-stone/20 rounded-xs bg-ivory-surface space-y-4">
-          <Heading variant="product" as="h3" className="text-obsidian">
-            No items found
-          </Heading>
-          <p className="type-body text-stone-grey-text text-sm">
-            No stone varieties match the selected category.
-          </p>
-          <button
-            type="button"
-            onClick={() => setActiveCategory("all")}
-            className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-sans font-semibold uppercase tracking-wider rounded-xs bg-obsidian text-ivory hover:bg-obsidian/90 transition-colors cursor-pointer"
-          >
-            View All Granite
-          </button>
-        </div>
-      )}
+      <div
+        id="collection-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`collection-tab-${activeCategory}`}
+      >
+        {filteredStones.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
+            {filteredStones.map((stone, idx) => (
+              <StoneCard key={stone.slug} stone={stone} priority={idx === 0} />
+            ))}
+          </div>
+        ) : (
+          <div className="max-w-md mx-auto text-center py-12 px-6 border border-stone/20 rounded-xs bg-ivory-surface space-y-4">
+            <Heading variant="product" as="h3" className="text-obsidian">
+              No items found
+            </Heading>
+            <p className="type-body text-stone-grey-text text-sm">
+              No stone varieties match the selected category.
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveCategory("all")}
+              className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-sans font-semibold uppercase tracking-wider rounded-xs bg-obsidian text-ivory hover:bg-obsidian/90 transition-colors cursor-pointer"
+            >
+              View All Granite
+            </button>
+          </div>
+        )}
+      </div>
     </>
   );
 }

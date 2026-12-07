@@ -60,3 +60,10 @@ export const deliveryChoices: QuoteOptionItem[] = [
   { id: "cif", label: "CIF (Cost, Insurance & Freight)", description: "Delivered to buyer's destination port of discharge" },
   { id: "other", label: "Other / Domestic Delivery", description: "Door-to-door or regional logistics" },
 ];
+
+export const quotePageContent = {
+  headerIntro:
+    "Request direct factory granite pricing from The Lumbini Exports in **Hanamkonda, Telangana**, with itemized **FOB or CIF quotations** issued within 24–48 business hours.",
+  step1Lead:
+    "Choose your **stone, quantity, dimensions, and preferred shipment terms**.",
+};

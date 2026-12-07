@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, Section, Heading, Eyebrow, Button, Breadcrumbs } from "@/components/ui";
+import { Container, Section, Heading, Eyebrow, Button, Breadcrumbs, StrongText } from "@/components/ui";
 import { FaqSection } from "@/components/sections";
 import { CollectionCatalog, type CollectionCategoryFilter } from "@/components/collection";
 import { collectionFaqs } from "@/content/faqs";
-import { stones } from "@/content/stones";
+import { stones, collectionPageContent } from "@/content/stones";
 import { JsonLd, getCollectionJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -28,6 +28,13 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
 
   const colourStones = stones.filter((s) => s.category === "Colour");
   const finishStones = stones.filter((s) => s.category === "Finish");
+  const catalogStones = stones.map((s) => ({
+    slug: s.slug,
+    name: s.name,
+    category: s.category,
+    shortDescription: s.shortDescription,
+    mainImageKey: s.imageKeys.main,
+  }));
 
   return (
     <div className="flex-1">
@@ -51,7 +58,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
               Our Granite Collection
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
-              Browse natural South Indian granite varieties supplied by The Lumbini Exports in Hanamkonda, Telangana, precision cut and polished to project specifications.
+              <StrongText text={collectionPageContent.headerIntro} />
             </p>
           </div>
         </Container>
@@ -66,16 +73,11 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
               Granite Colours &amp; Finishes
             </h2>
             <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed">
-              The Lumbini Exports organizes its granite range into natural <strong className="text-obsidian font-semibold">Colour</strong> selections and specialized architectural <strong className="text-obsidian font-semibold">Finishes</strong> processed in Hanamkonda, Telangana. Colour stones highlight natural mineral crystals from South Indian geological formations, while Lapotra (mechanical brushing) and Flaming (high-temperature flame torching) provide high-traction, slip-resistant surfaces where grip matters.{" "}
+              <StrongText text={collectionPageContent.catalogIntroLead} />{" "}
               Our natural colours include{" "}
               {colourStones.map((stone, idx) => (
                 <span key={stone.slug}>
-                  <Link
-                    href={`/collection/${stone.slug}`}
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    {stone.name}
-                  </Link>
+                  {stone.name} Granite
                   {idx < colourStones.length - 2
                     ? ", "
                     : idx === colourStones.length - 2
@@ -83,23 +85,18 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
                     : ""}
                 </span>
               ))}
-              , alongside our{" "}
+              , alongside{" "}
               {finishStones.map((stone, idx) => (
                 <span key={stone.slug}>
-                  <Link
-                    href={`/collection/${stone.slug}`}
-                    className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    {stone.name}
-                  </Link>
+                  {stone.name} Granite Finish
                   {idx < finishStones.length - 1 ? " and " : ""}
                 </span>
-              ))}{" "}
-              finishes.
+              ))}
+              .
             </p>
           </div>
 
-          <CollectionCatalog stones={stones} initialCategory={initialCategory} />
+          <CollectionCatalog stones={catalogStones} initialCategory={initialCategory} />
         </Container>
       </Section>
 
@@ -116,10 +113,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
               </Heading>
               <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
                 Each granite colour in our range can be supplied in calibrated interior polish or textured anti-skid finishes processed at our Elkathurthy, Hanamkonda unit. See full side-by-side formats and stone breakdowns on{" "}
-                <Link
-                  href="/granite-comparison"
-                  className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                >
+                <Link href="/granite-comparison" className="link-inline">
                   Granite Comparison
                 </Link>
                 .
@@ -128,6 +122,9 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
 
             <div className="overflow-x-auto rounded-xs border border-stone/25 bg-ivory-surface">
               <table className="w-full text-left border-collapse text-sm">
+                <caption className="px-4 py-2.5 text-left font-sans text-xs font-semibold uppercase tracking-wider text-stone-grey-text bg-ivory border-b border-stone/20">
+                  Comparison of Polished, Lapotra, and Flaming granite finishes
+                </caption>
                 <thead>
                   <tr className="border-b border-stone/25 bg-obsidian text-ivory">
                     <th scope="col" className="px-4 py-3 font-sans font-semibold">Finish</th>
@@ -146,7 +143,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
                   <tr>
                     <th scope="row" className="px-4 py-3.5 font-semibold text-obsidian">
                       <Link href="/collection/lapotra" className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover">
-                        Lapotra
+                        Lapotra finish guide
                       </Link>
                     </th>
                     <td className="px-4 py-3.5">Mechanical abrasive brushing for structured texture</td>
@@ -156,7 +153,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
                   <tr>
                     <th scope="row" className="px-4 py-3.5 font-semibold text-obsidian">
                       <Link href="/collection/flaming" className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover">
-                        Flaming
+                        Flaming finish guide
                       </Link>
                     </th>
                     <td className="px-4 py-3.5">High-temperature flame torching of the upper granite face</td>
@@ -199,7 +196,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
                 Request a Quote
               </Button>
               <Button href="/infrastructure" variant="goldOutline" size="lg" className="w-full sm:w-auto px-8 py-4">
-                Infrastructure
+                Explore our infrastructure
               </Button>
             </div>
           </div>

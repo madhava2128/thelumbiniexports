@@ -2,7 +2,7 @@ import { stones } from "./stones";
 
 /**
  * Navigation structure for The Lumbini Exports.
- * Consistent page names: Home, Company, Collection, Infrastructure, Request a Quote.
+ * Descriptive multi-word page names: Home, About Us, Granite Collection, Our Infrastructure, Request a Quote.
  * Consistent quote action wording: "Request a Quote".
  */
 
@@ -14,16 +14,25 @@ export interface NavItem {
 
 export const headerNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Company", href: "/company" },
-  { label: "Collection", href: "/collection" },
-  { label: "Infrastructure", href: "/infrastructure" },
+  { label: "About Us", href: "/company" },
+  { label: "Granite Collection", href: "/collection" },
+  { label: "Our Infrastructure", href: "/infrastructure" },
   { label: "Request a Quote", href: "/get-quote", isCta: true },
 ];
 
 export const footerNav = {
-  quickLinks: headerNav.map(({ label, href }) => ({ label, href })),
+  quickLinks: [
+    { label: "Lumbini Exports Home", href: "/" },
+    { label: "Our Granite Unit", href: "/company" },
+    { label: "Stone Varieties", href: "/collection" },
+    { label: "Plant & Machinery", href: "/infrastructure" },
+    { label: "Request a granite quote", href: "/get-quote" },
+  ],
   collectionLinks: stones.map((stone) => ({
-    label: stone.category === "Finish" ? `${stone.name} (Finish)` : stone.name,
+    label:
+      stone.category === "Finish"
+        ? `${stone.name} Granite Finish`
+        : `${stone.name} Granite`,
     href: `/collection/${stone.slug}`,
   })),
   legal: [

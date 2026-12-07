@@ -5,34 +5,23 @@ import { SiteImage } from "@/components/ui";
 import { type ImageSlotKey } from "@/content/images";
 import { cn } from "@/lib/utils";
 
+export interface StoneGalleryItem {
+  key: ImageSlotKey;
+  label: string;
+  photoAlt: string;
+}
+
 export interface StoneGalleryProps {
-  imageKeys: {
-    main: ImageSlotKey;
-    texture: ImageSlotKey;
-    slab: ImageSlotKey;
-    application: ImageSlotKey;
-  };
+  items: StoneGalleryItem[];
   stoneName: string;
 }
 
-const thumbnailLabels: Record<string, string> = {
-  main: "Primary Slab",
-  texture: "Texture Detail",
-  slab: "Factory Batch",
-  application: "Application",
-};
-
-export function StoneGallery({ imageKeys, stoneName }: StoneGalleryProps) {
-  const [selectedKey, setSelectedKey] = useState<ImageSlotKey>(imageKeys.main);
+export function StoneGallery({ items, stoneName }: StoneGalleryProps) {
+  const [selectedKey, setSelectedKey] = useState<ImageSlotKey>(items[0].key);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const galleryItems: { key: ImageSlotKey; label: string }[] = [
-    { key: imageKeys.main, label: thumbnailLabels.main },
-    { key: imageKeys.texture, label: thumbnailLabels.texture },
-    { key: imageKeys.slab, label: thumbnailLabels.slab },
-    { key: imageKeys.application, label: thumbnailLabels.application },
-  ];
+  const galleryItems = items;
 
   // Handle lightbox keyboard shortcuts & body scroll lock
   useEffect(() => {
@@ -83,15 +72,8 @@ export function StoneGallery({ imageKeys, stoneName }: StoneGalleryProps) {
             aria-label={`Enlarge photo of ${stoneName}`}
           >
             {/* Expand / zoom icon */}
-            <svg
-              className="h-3.5 w-3.5 text-gold"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 3h6m0 0v6m0-6L14 10M9 21H3m0 0v-6m0 6l7-7" />
+            <svg className="h-3.5 w-3.5 text-gold" aria-hidden="true">
+              <use href="/icons/sprite.svg#enlarge" />
             </svg>
             <span>Enlarge</span>
           </button>
@@ -108,7 +90,7 @@ export function StoneGallery({ imageKeys, stoneName }: StoneGalleryProps) {
         aria-label={`${stoneName} image gallery thumbnails`}
         className="grid grid-cols-4 gap-3 sm:gap-4"
       >
-        {galleryItems.map((item) => {
+        {galleryItems.map((item, index) => {
           const isSelected = selectedKey === item.key;
           return (
             <button
@@ -116,7 +98,7 @@ export function StoneGallery({ imageKeys, stoneName }: StoneGalleryProps) {
               type="button"
               onClick={() => setSelectedKey(item.key)}
               aria-pressed={isSelected}
-              aria-label={`View ${item.label} for ${stoneName}`}
+              aria-label={`Show photo ${index + 1} of ${galleryItems.length}: ${item.photoAlt}`}
               className={cn(
                 "relative overflow-hidden rounded-xs border transition-all duration-200 text-left cursor-pointer",
                 isSelected
@@ -126,12 +108,15 @@ export function StoneGallery({ imageKeys, stoneName }: StoneGalleryProps) {
             >
               <SiteImage
                 imageKey={item.key}
+                alt=""
                 showDetailsInPlaceholder={false}
                 sizes="(max-width: 640px) 25vw, 150px"
                 className="w-full aspect-[3/2] object-cover"
               />
-              <span className="sr-only">{item.label}</span>
-              <span className="block text-[10px] text-center font-sans uppercase tracking-wider py-1 bg-ivory-surface text-stone-grey-text truncate px-1">
+              <span
+                aria-hidden="true"
+                className="block text-[10px] text-center font-sans uppercase tracking-wider py-1 bg-ivory-surface text-stone-grey-text truncate px-1"
+              >
                 {item.label}
               </span>
             </button>
@@ -161,7 +146,7 @@ export function StoneGallery({ imageKeys, stoneName }: StoneGalleryProps) {
               aria-label="Close enlarged photo view"
             >
               <span>Close</span>
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -177,7 +162,8 @@ export function StoneGallery({ imageKeys, stoneName }: StoneGalleryProps) {
 
             {/* Caption */}
             <div className="mt-3 text-center text-ivory/80 text-xs sm:text-sm font-sans">
-              <span className="text-gold font-medium">{stoneName}</span> &bull; {thumbnailLabels[selectedKey] || "Photograph"}
+              <span className="text-gold font-medium">{stoneName}</span> &bull;{" "}
+              {galleryItems.find((item) => item.key === selectedKey)?.label || "Photograph"}
             </div>
           </div>
         </div>

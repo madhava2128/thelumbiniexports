@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Check } from "lucide-react";
+import { Check } from "@/components/icons";
 import { Button } from "@/components/ui";
 import { type QuoteFormInput } from "@/lib/quote-schema";
 import { getQuoteSummaryView } from "./quote-summary";
@@ -85,7 +85,7 @@ export function QuoteConfirmation({ formData }: QuoteConfirmationProps) {
 
       <div className="pt-2 flex flex-col sm:flex-row gap-3 sm:gap-4">
         <Button href="/collection" variant="primary" size="md" className="min-h-[48px]">
-          Back to Collection
+          Back to Granite Collection
         </Button>
         <Button href="/" variant="secondary" size="md" className="min-h-[48px]">
           Back to Home

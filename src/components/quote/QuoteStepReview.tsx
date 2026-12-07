@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { AlertCircle, Pencil } from "lucide-react";
+import { AlertCircle, Pencil } from "@/components/icons";
 import { siteConfig } from "@/content/site";
 import { type QuoteFormInput, type QuoteFormErrors } from "@/lib/quote-schema";
 import { cn } from "@/lib/utils";

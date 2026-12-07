@@ -94,7 +94,7 @@ export const companyContent: CompanyPageContent = {
     badge: "Company Profile",
     title: "About The Lumbini Exports",
     intro:
-      "Company profile of The Lumbini Exports, a natural granite cutting and polishing unit in Elkathurthy, Hanamkonda, Telangana, established in 2023.",
+      "Company profile of The Lumbini Exports, a **natural granite cutting and polishing unit** in **Elkathurthy, Hanamkonda, Telangana**, established in 2023.",
   },
 
   // 2. Our Story / Background
@@ -103,8 +103,8 @@ export const companyContent: CompanyPageContent = {
     tagline: "Established 2023 in Hanamkonda, Telangana",
     heading: "Granite Cutting and Polishing in Hanamkonda",
     paragraphs: [
-      "The Lumbini Exports was established in 2023 in Elkathurthy Mandal, Hanamkonda, built with our own capital to operate an independent natural granite cutting and polishing unit.",
-      "Every slab and cut-to-size order is sawed and finished inside our covered bays using a 14-blade multi-cutter, a 20-head continuous line polisher, and bridge edge cutters, supported by our factory rooftop solar plant.",
+      "The Lumbini Exports was **established in 2023** in Elkathurthy Mandal, Hanamkonda, built with our own capital to operate an independent natural granite cutting and polishing unit.",
+      "Every slab and cut-to-size order is sawed and finished inside our covered bays using a **14-blade multi-cutter, a 20-head continuous line polisher, and bridge edge cutters**, supported by our factory rooftop solar plant.",
       "Builders, architects, and stone distributors deal directly with our Elkathurthy facility team for stone availability, custom dimensions, and ex-factory quotes.",
     ],
     keyStrengthsHeading: "Our Key Strengths",
@@ -227,7 +227,7 @@ export const companyContent: CompanyPageContent = {
     heading: "Request a Granite Quotation",
     description:
       "Contact The Lumbini Exports in Hanamkonda, Telangana for bulk dimensional slabs, project cut-to-size orders, or rough granite blocks.",
-    ctaLabel: "Request a Quote",
+    ctaLabel: "Request a granite quote",
     ctaHref: "/get-quote",
   },
 };

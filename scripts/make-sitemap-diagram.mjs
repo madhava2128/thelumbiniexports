@@ -196,7 +196,7 @@ function buildSvgDiagram(routes) {
     return `
       <g>
         <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#252827" stroke="#B89555" stroke-width="1.5" />
-        <text x="${cx}" y="${cyTitle}" text-anchor="middle" fill="#F3F0E8" font-size="21" font-weight="600">${escapeXml(route.title)}</text>
+        <text x="${cx}" y="${cyTitle}" text-anchor="middle" fill="#F3F0E8" font-size="18" font-weight="600">${escapeXml(route.title)}</text>
         <text x="${cx}" y="${cyPath}" text-anchor="middle" fill="#D5CFC3" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">${escapeXml(route.path)}</text>
       </g>
     `;
@@ -208,7 +208,7 @@ function buildSvgDiagram(routes) {
     return `
       <g>
         <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#F3F0E8" stroke="#B89555" stroke-width="2.5" />
-        <text x="${cx}" y="${cyTitle}" text-anchor="middle" fill="#252827" font-size="19" font-weight="600">${escapeXml(route.title)}</text>
+        <text x="${cx}" y="${cyTitle}" text-anchor="middle" fill="#252827" font-size="17" font-weight="600">${escapeXml(route.title)}</text>
         <text x="${cx}" y="${cyPath}" text-anchor="middle" fill="#4F5455" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">${escapeXml(route.path)}</text>
       </g>
     `;

@@ -1,5 +1,4 @@
 import { stones } from "./stones";
-import { imageSlots } from "./images";
 
 export const SITE_BRAND_NAME = "The Lumbini Exports";
 export const TITLE_TEMPLATE = `%s | ${SITE_BRAND_NAME}`;
@@ -27,12 +26,7 @@ export interface SeoPageEntry {
   path: string;
   isAbsoluteTitle?: boolean;
   isNotFound?: boolean;
-  ogImage?: {
-    url: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
+  ogImageAlt?: string;
 }
 
 function buildCollectionDescription(): string {
@@ -61,59 +55,29 @@ const staticSeoPages: Record<StaticSeoPageKey, SeoPageEntry> = {
     description:
       "The Lumbini Exports, established 2023, cuts, polishes and exports granite from Elkathurthy, Hanamkonda, Telangana. Explore our unit and team.",
     path: "/company",
-    ogImage: {
-      url: imageSlots.company_unit_exterior.src || "/images/og-default.jpg",
-      width: imageSlots.company_unit_exterior.recommendedWidth,
-      height: imageSlots.company_unit_exterior.recommendedHeight,
-      alt: imageSlots.company_unit_exterior.alt,
-    },
   },
   collection: {
     title: "Granite Colours and Finishes",
     description: buildCollectionDescription(),
     path: "/collection",
-    ogImage: {
-      url: imageSlots.stone_tan_brown_slab.src || "/images/og-default.jpg",
-      width: imageSlots.stone_tan_brown_slab.recommendedWidth,
-      height: imageSlots.stone_tan_brown_slab.recommendedHeight,
-      alt: imageSlots.stone_tan_brown_slab.alt,
-    },
   },
   infrastructure: {
     title: "Granite Processing Unit & Facilities",
     description:
       "See the machines, operations and delivery set-up at The Lumbini Exports' granite processing unit in Elkathurthy, Hanamkonda, and its rooftop solar.",
     path: "/infrastructure",
-    ogImage: {
-      url: imageSlots.infra_multi_cutter.src || "/images/og-default.jpg",
-      width: imageSlots.infra_multi_cutter.recommendedWidth,
-      height: imageSlots.infra_multi_cutter.recommendedHeight,
-      alt: imageSlots.infra_multi_cutter.alt,
-    },
   },
   "granite-comparison": {
     title: "Granite Formats & Colour Comparison",
     description:
       "Compare gangsaw slabs, cutter slabs, and calibrated tiles alongside Tan Brown vs Peacock Brown and Royal, Safari, and Honey Blue granite.",
     path: "/granite-comparison",
-    ogImage: {
-      url: imageSlots.stone_royal_blue_slab.src || "/images/og-default.jpg",
-      width: imageSlots.stone_royal_blue_slab.recommendedWidth,
-      height: imageSlots.stone_royal_blue_slab.recommendedHeight,
-      alt: imageSlots.stone_royal_blue_slab.alt,
-    },
   },
   "infrastructure/quality-inspection": {
     title: "Quality Control & Slab Inspection",
     description:
       "See how The Lumbini Exports stages blocks, calibrates thicknesses on 14-blade cutters, polishes slabs, and checks quality before dispatch.",
     path: "/infrastructure/quality-inspection",
-    ogImage: {
-      url: imageSlots.infra_inspection_area.src || "/images/og-default.jpg",
-      width: imageSlots.infra_inspection_area.recommendedWidth,
-      height: imageSlots.infra_inspection_area.recommendedHeight,
-      alt: imageSlots.infra_inspection_area.alt,
-    },
   },
   "get-quote": {
     title: "Request a Granite Quote",
@@ -157,7 +121,6 @@ function stripBrandSuffix(rawTitle: string): string {
 
 const stoneSeoPages: Record<string, SeoPageEntry> = Object.fromEntries(
   stones.map((stone) => {
-    const mainSlot = imageSlots[stone.imageKeys.main];
     const cleanTitle = stone.metaTitle
       ? stripBrandSuffix(stone.metaTitle)
       : `${stone.name} Granite`;
@@ -168,12 +131,6 @@ const stoneSeoPages: Record<string, SeoPageEntry> = Object.fromEntries(
         title: cleanTitle,
         description: stone.metaDescription || stone.shortDescription,
         path: `/collection/${stone.slug}`,
-        ogImage: {
-          url: mainSlot?.src || "/images/og-default.jpg",
-          width: 1200,
-          height: 800,
-          alt: mainSlot?.alt || `${stone.name} granite slab`,
-        },
       } satisfies SeoPageEntry,
     ];
   })

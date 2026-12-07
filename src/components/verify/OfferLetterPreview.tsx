@@ -1,5 +1,5 @@
 import React from "react";
-import { Download, ExternalLink, AlertCircle } from "lucide-react";
+import { Download, ExternalLink, AlertCircle } from "@/components/icons";
 import { Heading, Button } from "@/components/ui";
 import { DocumentReference } from "@/lib/credential-types";
 

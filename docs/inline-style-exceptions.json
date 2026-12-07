@@ -1,0 +1,14 @@
+[
+  {
+    "tag": "img",
+    "styleRegex": "^color:\\s*transparent;?$",
+    "markupPattern": "<img ... style=\"color:transparent\">",
+    "reason": "Automatically injected by Next.js next/image (getImgProps in node_modules/next/dist/shared/lib/get-img-props.js) to keep alt text transparent while placeholder=\"empty\" images load. Cannot be removed via supported props for raster/local images without disabling image optimization."
+  },
+  {
+    "tag": "next-route-announcer",
+    "styleRegex": "^position:\\s*absolute;?$",
+    "markupPattern": "<next-route-announcer style=\"position: absolute;\"></next-route-announcer>",
+    "reason": "Automatically injected client-side into the hydrated DOM by the Next.js App Router runtime (node_modules/next/dist/client/components/app-router-announcer.js) to expose an accessible live region for client route transitions."
+  }
+]

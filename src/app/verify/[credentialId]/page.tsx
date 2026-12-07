@@ -13,6 +13,7 @@ import {
   verifyCredential,
   generateLinkedInCertUrl,
 } from "@/lib/credential-service";
+import { buildCustomMetadata } from "@/lib/metadata";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -35,12 +36,10 @@ export async function generateMetadata({
   const description =
     "Official credential verification page for internship completion issued by The Lumbini Exports.";
 
-  return {
+  return buildCustomMetadata({
     title,
     description,
-    alternates: {
-      canonical: result.canonicalVerificationUrl,
-    },
+    canonicalUrl: result.canonicalVerificationUrl,
     robots: {
       index: false,
       follow: true,
@@ -52,7 +51,7 @@ export async function generateMetadata({
         "max-snippet": -1,
       },
     },
-  };
+  });
 }
 
 export default async function VerifyCredentialPage({ params }: VerifyPageProps) {

@@ -1,5 +1,5 @@
 import React from "react";
-import { ShieldCheck, Info } from "lucide-react";
+import { ShieldCheck, Info } from "@/components/icons";
 import { Heading } from "@/components/ui";
 
 interface VerificationExplanationProps {

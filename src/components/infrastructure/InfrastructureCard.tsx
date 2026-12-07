@@ -21,7 +21,7 @@ export function InfrastructureCard({
     <figure
       aria-labelledby={`card-heading-${card.id}`}
       className={cn(
-        "group flex flex-col rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/45 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden",
+        "group infra-card",
         isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
       )}
     >

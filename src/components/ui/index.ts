@@ -7,5 +7,6 @@ export * from "./Divider";
 export * from "./Logo";
 export * from "./SiteImage";
 export * from "./Breadcrumbs";
+export * from "./StrongText";
 export * from "./MetallicPaint";
 export { default as MetallicPaint } from "./MetallicPaint";

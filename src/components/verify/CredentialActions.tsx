@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Check, Download } from "lucide-react";
+import { Copy, Check, Download } from "@/components/icons";
 import { Heading, Button } from "@/components/ui";
 import { CredentialRecord } from "@/lib/credential-types";
 

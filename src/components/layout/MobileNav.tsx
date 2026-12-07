@@ -88,16 +88,15 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
     };
   }, [isOpen, onClose]);
 
+  if (!isOpen) {
+    return null;
+  }
+
   return (
     <div
-      className={cn(
-        "fixed inset-0 z-50 justify-end",
-        isOpen ? "flex" : "hidden"
-      )}
+      className="fixed inset-0 z-50 flex justify-end"
       role="dialog"
       aria-modal="true"
-      aria-hidden={!isOpen}
-      inert={!isOpen}
       aria-label="Mobile Navigation Menu"
     >
       {/* Dimmed backdrop */}
@@ -161,7 +160,15 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
                       : "text-ivory/85 hover:text-gold hover:bg-white/5"
                   )}
                 >
-                  <span>{item.label}</span>
+                  <span>
+                    {item.href === "/" ? (
+                      <>
+                        Home<span className="sr-only"> page of The Lumbini Exports</span>
+                      </>
+                    ) : (
+                      item.label
+                    )}
+                  </span>
                   {isActive && (
                     <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
                   )}

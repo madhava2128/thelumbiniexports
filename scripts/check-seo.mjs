@@ -67,11 +67,55 @@ function extractLinksFromHtml(html) {
   );
 }
 
+function normalizeImgFilePath(src) {
+  if (!src) return "";
+  try {
+    if (src.includes("/_next/image")) {
+      const parsed = new URL(src, "http://localhost");
+      const innerUrl = parsed.searchParams.get("url");
+      if (innerUrl) return innerUrl.split("?")[0];
+    }
+    const parsed = new URL(src, "http://localhost");
+    return parsed.pathname;
+  } catch {
+    return src.split("?")[0];
+  }
+}
+
 function extractImagesFromHtml(html) {
-  return [...html.matchAll(/<img\b([^>]*)>/gi)].map((m) => ({
-    src: decodeHtml(m[1].match(/src=["']([^"']*)["']/i)?.[1] || ""),
-    alt: decodeHtml(m[1].match(/alt=["']([^"']*)["']/i)?.[1] || ""),
-  }));
+  const buttonRanges = [];
+  for (const bm of html.matchAll(/<button\b([^>]*)>[\s\S]*?<\/button>/gi)) {
+    const bAttrs = bm[1];
+    const bAriaLabel = decodeHtml(bAttrs.match(/\baria-label=["']([^"']*)["']/i)?.[1] || "").trim();
+    if (bAriaLabel) {
+      buttonRanges.push({
+        start: bm.index ?? 0,
+        end: (bm.index ?? 0) + bm[0].length,
+        ariaLabel: bAriaLabel,
+      });
+    }
+  }
+
+  return [...html.matchAll(/<img\b([^>]*)>/gi)].map((m) => {
+    const attrs = m[1];
+    const src = decodeHtml(attrs.match(/\bsrc=["']([^"']*)["']/i)?.[1] || "");
+    const altMatch = attrs.match(/\balt=["']([^"']*)["']/i);
+    const hasAlt = altMatch !== null;
+    const alt = altMatch ? decodeHtml(altMatch[1]) : "";
+    const idx = m.index ?? 0;
+    const enclosingButton = buttonRanges.find((r) => idx >= r.start && idx <= r.end);
+    const isAriaHidden = /\baria-hidden=["']true["']/i.test(attrs);
+    const isPresentation = /\brole=["'](?:presentation|none)["']/i.test(attrs);
+
+    return {
+      src,
+      filePath: normalizeImgFilePath(src),
+      hasAlt,
+      alt,
+      isDecorative: isAriaHidden || isPresentation || Boolean(enclosingButton),
+      buttonAriaLabel: enclosingButton?.ariaLabel || null,
+    };
+  });
 }
 
 function firstTextDifference(a, b) {
@@ -200,7 +244,111 @@ async function inspectInChrome(port, url, disableJs) {
       bodyText: document.body ? document.body.innerText : "",
       mainText: document.querySelector("main") ? document.querySelector("main").innerText : "",
       h1Text: document.querySelector("h1") ? document.querySelector("h1").innerText : "",
-      imgCount: document.querySelectorAll("img").length
+      imgCount: document.querySelectorAll("img").length,
+      inlineStyles: Array.from(document.querySelectorAll("[style]")).map((el) => ({
+        tag: el.tagName.toLowerCase(),
+        style: (el.getAttribute("style") || "").trim(),
+        outerSnippet: el.outerHTML.slice(0, 140),
+      })),
+      httpHits: (() => {
+        const hits = [];
+        for (const el of document.querySelectorAll("*")) {
+          for (const attr of el.attributes) {
+            if (attr.value.includes("http://")) {
+              hits.push({
+                kind: "dom-attr:" + el.tagName.toLowerCase() + "[" + attr.name + "]",
+                url: attr.value,
+              });
+            }
+          }
+        }
+        if (document.body) {
+          const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let n;
+          while ((n = tw.nextNode())) {
+            if (n.nodeValue && n.nodeValue.includes("http://")) {
+              hits.push({ kind: "dom-text", url: n.nodeValue.trim().slice(0, 120) });
+            }
+          }
+        }
+        return hits;
+      })(),
+      tables: Array.from(document.querySelectorAll("table")).map((t) => ({
+        hasCaption: Boolean(t.querySelector("caption")),
+        captionIsFirstChild: t.firstElementChild?.tagName === "CAPTION",
+        captionText: (t.querySelector("caption")?.textContent || "").trim(),
+        thCount: t.querySelectorAll("th").length,
+        scopedThCount: t.querySelectorAll('th[scope="col"], th[scope="row"]').length,
+      })),
+      gtmAudit: (() => {
+        const scripts = Array.from(document.querySelectorAll("script"));
+        const isNextFlight = (s) => {
+          const src = s.getAttribute("src") || "";
+          const txt = s.textContent || "";
+          return !src && (txt.includes("self.__next_f") || s.getAttribute("type") === "application/ld+json");
+        };
+        const gtmScripts = scripts
+          .filter((s) => {
+            if (isNextFlight(s)) return false;
+            const src = s.getAttribute("src") || "";
+            const txt = s.textContent || "";
+            return (
+              src.includes("googletagmanager.com") ||
+              src.includes("gtm.js") ||
+              txt.includes("googletagmanager.com/gtm.js") ||
+              /\\bGTM-[A-Z0-9]+\\b/.test(txt)
+            );
+          })
+          .map((s) => ({
+            id: s.id || "",
+            src: s.getAttribute("src") || "",
+          }));
+        const gtagScripts = scripts
+          .filter((s) => {
+            if (isNextFlight(s)) return false;
+            const src = s.getAttribute("src") || "";
+            const txt = s.textContent || "";
+            return src.includes("googletagmanager.com/gtag/js") || /\\bgtag\\s*\\(/.test(txt);
+          })
+          .map((s) => ({
+            id: s.id || "",
+            src: s.getAttribute("src") || "",
+          }));
+        const htmlStr = document.documentElement ? document.documentElement.innerHTML : "";
+        const containerIds = Array.from(new Set(htmlStr.match(/\\bGTM-[A-Z0-9]+\\b/g) || []));
+        const nsIframes = Array.from(document.querySelectorAll("noscript"))
+          .map((n) => n.textContent || n.innerHTML || "")
+          .filter((t) => t.includes("googletagmanager.com/ns.html") || /\\bns\\.html\\b/i.test(t));
+        const domIframes = Array.from(document.querySelectorAll("iframe"))
+          .map((f) => f.getAttribute("src") || "")
+          .filter((src) => src.includes("googletagmanager.com/ns.html"));
+        return {
+          gtmScripts,
+          gtagScripts,
+          containerIds,
+          nsIframeCount: nsIframes.length + domIframes.length,
+        };
+      })(),
+      strongAudit: (() => {
+        const strongEls = Array.from(document.querySelectorAll("strong"));
+        const bEls = Array.from(document.querySelectorAll("b"));
+        const items = strongEls.map((el) => {
+          const ancestor = el.closest("h1, h2, h3, h4, h5, h6, a, button");
+          const cs = getComputedStyle(el);
+          const parentCs = el.parentElement ? getComputedStyle(el.parentElement) : null;
+          return {
+            text: (el.textContent || "").trim(),
+            forbiddenAncestor: ancestor ? ancestor.tagName.toLowerCase() : null,
+            fontWeight: cs.fontWeight,
+            sameColorAsParent: parentCs ? cs.color === parentCs.color : true,
+          };
+        });
+        return {
+          count: strongEls.length,
+          bCount: bEls.length,
+          items,
+        };
+      })(),
     }))()`,
     returnByValue: true,
   });
@@ -270,7 +418,30 @@ function getRouteExpectations(publicRoutes) {
   return entries;
 }
 
-async function runRenderingSection(chromePort) {
+function extractInlineStylesFromHtml(html) {
+  const withoutScripts = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  return [...withoutScripts.matchAll(/<([a-z0-9-]+)\b([^>]*\bstyle=["']([^"']*)["'][^>]*)>/gi)].map((m) => ({
+    tag: m[1].toLowerCase(),
+    style: decodeHtml(m[3]).trim(),
+    outerSnippet: m[0].slice(0, 140),
+  }));
+}
+
+function extractHttpUrlsFromHtml(html) {
+  const hits = [];
+  const withoutScripts = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  for (const m of withoutScripts.matchAll(/http:\/\/[^\s"'<>\\)]+/gi)) {
+    hits.push({ kind: "raw-html", url: decodeHtml(m[0]) });
+  }
+  for (const sm of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    for (const m of sm[1].matchAll(/http:\/\/[^\s"'<>\\)]+/gi)) {
+      hits.push({ kind: "raw-jsonld", url: m[0] });
+    }
+  }
+  return hits;
+}
+
+async function runRenderingSection(chromePort, styleAuditMap = null, httpAuditMap = null, tagsAuditMap = null, strongAuditMap = null) {
   const { getPublicRoutes } = loadRoutesModule();
   const routes = getPublicRoutes();
   const stoneSlugs = routes
@@ -325,21 +496,15 @@ async function runRenderingSection(chromePort) {
       routeFailures.push(`Main body word count too low: ${mainWordCount} < ${spec.minWords}`);
     }
 
-    // Header desktop nav, full mobile drawer (nav + Request a Quote CTA), and footer links in raw HTML
+    // Header desktop nav and footer links in raw HTML (mobile drawer mounts on open to avoid duplicate nav anchors)
     const headerHtml = extractTagInner(rawHtml, "header");
-    const mobileIdx = rawHtml.indexOf('aria-label="Mobile Navigation Menu"');
-    const mainIdx = rawHtml.indexOf("<main");
-    const mobileDrawerHtml =
-      mobileIdx !== -1 && mainIdx > mobileIdx ? rawHtml.slice(mobileIdx, mainIdx) : "";
     const footerHtml = extractTagInner(rawHtml, "footer");
 
     const headerLinks = new Set(extractLinksFromHtml(headerHtml));
-    const mobileLinks = new Set(extractLinksFromHtml(mobileDrawerHtml));
     const footerLinks = new Set(extractLinksFromHtml(footerHtml));
 
     for (const p of ["/", "/company", "/collection", "/infrastructure", "/get-quote"]) {
       if (!headerLinks.has(p)) routeFailures.push(`Header raw HTML missing link "${p}"`);
-      if (!mobileLinks.has(p)) routeFailures.push(`MobileNav raw HTML missing link "${p}"`);
     }
     for (const p of requiredNavPaths) {
       if (!footerLinks.has(p)) routeFailures.push(`Footer raw HTML missing link "${p}"`);
@@ -351,7 +516,10 @@ async function runRenderingSection(chromePort) {
       routeFailures.push(`Raw HTML <img> count=${rawImgs.length} < expected ${spec.minImgs}`);
     }
     for (const img of rawImgs) {
-      if (!img.alt) routeFailures.push(`<img> missing alt attribute (${img.src})`);
+      if (!img.hasAlt) routeFailures.push(`<img> missing alt attribute (${img.src})`);
+      else if (!img.alt.trim() && !img.isDecorative) {
+        routeFailures.push(`Meaningful <img> has empty alt attribute (${img.filePath || img.src})`);
+      }
     }
 
     // Route-specific raw HTML assertions
@@ -401,6 +569,50 @@ async function runRenderingSection(chromePort) {
     if (jsView.consoleIssues.length > 0) {
       routeFailures.push(`Browser console errors/hydration warnings: ${jsView.consoleIssues.join(" | ")}`);
     }
+    for (const [idx, t] of (jsView.tables || []).entries()) {
+      if (!t.hasCaption || !t.captionText) {
+        routeFailures.push(`DOM table #${idx + 1} has no <caption>`);
+      } else if (!t.captionIsFirstChild) {
+        routeFailures.push(`DOM table #${idx + 1} <caption> is not the first child`);
+      }
+      if (t.thCount === 0) {
+        routeFailures.push(`DOM table #${idx + 1} has no <th> header cells`);
+      }
+    }
+
+    if (styleAuditMap) {
+      styleAuditMap.set(spec.path, {
+        raw: extractInlineStylesFromHtml(rawHtml),
+        dom: jsView.inlineStyles || [],
+      });
+    }
+    if (httpAuditMap) {
+      httpAuditMap.set(spec.path, {
+        raw: extractHttpUrlsFromHtml(rawHtml),
+        dom: jsView.httpHits || [],
+      });
+    }
+    if (tagsAuditMap) {
+      tagsAuditMap.set(spec.path, {
+        rawHtml,
+        dom: jsView.gtmAudit || {
+          gtmScripts: [],
+          gtagScripts: [],
+          containerIds: [],
+          nsIframeCount: 0,
+        },
+      });
+    }
+    if (strongAuditMap) {
+      strongAuditMap.set(spec.path, {
+        rawHtml,
+        dom: jsView.strongAudit || {
+          count: 0,
+          bCount: 0,
+          items: [],
+        },
+      });
+    }
 
     if (routeFailures.length > 0) {
       failures++;
@@ -410,7 +622,7 @@ async function runRenderingSection(chromePort) {
       }
     } else {
       console.log(
-        `✅ PASS ${spec.path} — status=${rawRes.status}, mainWords=${mainWordCount}, imgs=${rawImgs.length}, mobileNavLinks=${mobileLinks.size}, footerLinks=${footerLinks.size}, raw==JS=true, warnings=0`
+        `✅ PASS ${spec.path} — status=${rawRes.status}, mainWords=${mainWordCount}, imgs=${rawImgs.length}, headerLinks=${headerLinks.size}, footerLinks=${footerLinks.size}, raw==JS=true, warnings=0`
       );
     }
   }
@@ -424,11 +636,21 @@ async function runRenderingSection(chromePort) {
   return failures;
 }
 
+function extractAllMetaValues(html, key) {
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const keyRe = new RegExp(`(?:name|property)=["']${escaped}["']`, "i");
+  const values = [];
+  for (const m of html.matchAll(/<meta\b([^>]*)>/gi)) {
+    const attrs = m[1];
+    if (!keyRe.test(attrs)) continue;
+    const contentMatch = attrs.match(/\bcontent=["']([^"']*)["']/i);
+    if (contentMatch) values.push(decodeHtml(contentMatch[1]));
+  }
+  return values;
+}
+
 function extractMetaContent(html, key) {
-  const r1 = new RegExp(`<meta\\s+[^>]*(?:name|property)=["']${key}["'][^>]*content=["']([^"']*)["']`, "i");
-  const r2 = new RegExp(`<meta\\s+[^>]*content=["']([^"']*)["'][^>]*(?:name|property)=["']${key}["']`, "i");
-  const raw = html.match(r1)?.[1] ?? html.match(r2)?.[1] ?? null;
-  return raw !== null ? decodeHtml(raw) : null;
+  return extractAllMetaValues(html, key)[0] ?? null;
 }
 
 async function runTitlesSection() {
@@ -898,7 +1120,7 @@ async function runHeadingsSection(chromePort) {
   const testPaths = [...routes.map((r) => r.path), "/non-existent-404"];
 
   console.log("======================================================");
-  console.log("HEADINGS VERIFICATION (Single Visible H1, No Header/Nav/Footer H1, Heading Order)");
+  console.log("HEADINGS VERIFICATION (Single Visible H1, Plain-Text H1 Raw+DOM, No Header/Nav/Footer H1, Heading Order)");
   console.log(`Server: ${TEST_HOST}`);
   console.log(`Routes: ${testPaths.length} (15 public + 404 page)`);
   console.log("======================================================\n");
@@ -906,6 +1128,16 @@ async function runHeadingsSection(chromePort) {
   let failures = 0;
 
   for (const routePath of testPaths) {
+    const rawRes = await fetch(`${TEST_HOST}${routePath}`, {
+      headers: { Accept: "text/html" },
+      redirect: "manual",
+    });
+    const rawHtml = await rawRes.text();
+    const rawHtmlClean = rawHtml
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, " ");
+    const rawH1Matches = [...rawHtmlClean.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+
     const target = await (
       await fetch(`http://127.0.0.1:${chromePort}/json/new?about:blank`, { method: "PUT" })
     ).json();
@@ -962,6 +1194,8 @@ async function runHeadingsSection(chromePort) {
             tag: el.tagName.toLowerCase(),
             level: Number(el.tagName.slice(1)),
             text: (el.innerText || "").replace(/\\u00a0/g, " ").replace(/\\s+/g, " ").trim(),
+            childCount: el.children.length,
+            childTags: [...el.querySelectorAll("*")].map((c) => c.tagName.toLowerCase()),
             inLandmark,
             inMain,
             isVisible,
@@ -980,11 +1214,27 @@ async function runHeadingsSection(chromePort) {
     const h1s = list.filter((h) => h.level === 1);
     const routeFailures = [];
 
+    if (rawH1Matches.length !== 1) {
+      routeFailures.push(`Expected 1 <h1> in raw HTML, found ${rawH1Matches.length}`);
+    } else {
+      const rawChildTags = [...rawH1Matches[0][1].matchAll(/<([a-zA-Z][^\s/>]*)/g)].map((m) =>
+        m[1].toLowerCase()
+      );
+      if (rawChildTags.length > 0) {
+        routeFailures.push(`Raw HTML <h1> contains child tag(s): <${rawChildTags.join(">, <")}>`);
+      }
+    }
+
     if (h1s.length !== 1) {
       routeFailures.push(`Expected exactly 1 <h1>, found ${h1s.length}`);
     } else {
       const h1 = h1s[0];
       if (!h1.text) routeFailures.push("H1 text is empty");
+      if (h1.childCount > 0) {
+        routeFailures.push(
+          `Hydrated DOM <h1> contains child element(s): <${h1.childTags.join(">, <")}>`
+        );
+      }
       if (!h1.isVisible) routeFailures.push("H1 is hidden/invisible");
       if (h1.inLandmark) routeFailures.push("H1 is inside <header>, <nav>, or <footer>");
       if (!h1.inMain) routeFailures.push("H1 is not inside <main>");
@@ -1009,6 +1259,7 @@ async function runHeadingsSection(chromePort) {
     }
 
     const outline = list.map((h) => `${h.tag}: ${h.text}`).join(" | ");
+
     if (routeFailures.length > 0) {
       failures++;
       console.log(`❌ FAIL ${routePath} — H1="${h1s[0]?.text || ""}" -> ${routeFailures.join(" ; ")}`);
@@ -1159,10 +1410,12 @@ async function runBreadcrumbsSection() {
             const liHtml = liMatches[i][1];
             const expected = expectedItems[i];
             const itemText = normalizeText(stripTags(liHtml));
+            const expectedHtmlName =
+              expected.path === "/" ? "Home page of The Lumbini Exports" : expected.name;
 
-            if (itemText !== expected.name) {
+            if (itemText !== expectedHtmlName) {
               routeFailures.push(
-                `Item #${i + 1} visible text "${itemText}" !== expected "${expected.name}"`
+                `Item #${i + 1} visible text "${itemText}" !== expected "${expectedHtmlName}"`
               );
             }
 
@@ -1285,14 +1538,16 @@ function extractAnchorsWithText(htmlFragment, stripBreadcrumbs = false) {
     const rel = relMatch ? relMatch[1].toLowerCase() : "";
     const ariaLabelMatch = attrs.match(/\baria-label=["']([^"']*)["']/i);
     const ariaLabel = ariaLabelMatch ? decodeHtml(ariaLabelMatch[1].trim()) : "";
-    const imgAltMatch = inner.match(/<img\b[^>]*\balt=["']([^"']*)["']/i);
-    const imgAlt = imgAltMatch ? decodeHtml(imgAltMatch[1].trim()) : "";
+    const imgAlts = [...inner.matchAll(/<img\b[^>]*\balt=["']([^"']*)["']/gi)]
+      .map((m) => decodeHtml(m[1].trim()))
+      .filter(Boolean)
+      .join(" ");
 
     let text = normalizeText(stripTags(inner))
       .replace(/^[\u2190\u2192\u2197\s]+|[\u2190\u2192\u2197\s]+$/g, "")
       .trim();
     if (!text) {
-      text = ariaLabel || imgAlt;
+      text = imgAlts || ariaLabel;
     }
 
     anchors.push({ href, rel, text });
@@ -1323,7 +1578,7 @@ async function runLinksSection() {
   const anchorsByDest = new Map(); // dest -> Set(anchorText)
   const linkIssues = [];
 
-  const genericAnchorRe = /^(click here|here|read more|more|learn more|view details|details|link|this page|go)$/i;
+  const genericAnchorRe = /^(click here|here|read more|more|learn more|view details|details|link|view|this page|go)$/i;
 
   function classifyInternalHref(rawHref) {
     if (!rawHref) return { kind: "empty" };
@@ -1383,6 +1638,7 @@ async function runLinksSection() {
     const allAnchors = extractAnchorsWithText(html, false);
 
     let mainPageLinksCount = 0;
+    const perPageAnchorCounts = new Map(); // `${destHref}|||${anchor.text}` -> count
 
     for (const anchor of allAnchors) {
       const classified = classifyInternalHref(anchor.href);
@@ -1399,11 +1655,34 @@ async function runLinksSection() {
 
       if (!anchor.text) {
         linkIssues.push(`${currentPath}: empty anchor text for href="${anchor.href}"`);
-      } else if (genericAnchorRe.test(anchor.text)) {
-        linkIssues.push(`${currentPath}: generic anchor "${anchor.text}" for href="${anchor.href}"`);
+      } else {
+        const anchorWords = anchor.text
+          .split(/\s+/)
+          .map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""))
+          .filter(Boolean);
+        if (anchorWords.length < 2) {
+          linkIssues.push(
+            `${currentPath}: single-word anchor "${anchor.text}" for href="${anchor.href}"`
+          );
+        }
+        if (genericAnchorRe.test(anchor.text)) {
+          linkIssues.push(`${currentPath}: generic anchor "${anchor.text}" for href="${anchor.href}"`);
+        }
       }
 
-      if (classified.kind === "hash") continue;
+      const targetDestKey =
+        classified.kind === "hash" ? `${currentPath}${classified.rawHref}` : classified.path;
+      if (anchor.text) {
+        const pairKey = `${targetDestKey}|||${anchor.text}`;
+        perPageAnchorCounts.set(pairKey, (perPageAnchorCounts.get(pairKey) || 0) + 1);
+      }
+
+      if (classified.kind === "hash") {
+        const hashKey = `${currentPath}${classified.rawHref}`;
+        if (!anchorsByDest.has(hashKey)) anchorsByDest.set(hashKey, new Set());
+        if (anchor.text) anchorsByDest.get(hashKey).add(anchor.text);
+        continue;
+      }
 
       if (classified.hasQuery) {
         linkIssues.push(`${currentPath}: internal link contains query string "${anchor.href}"`);
@@ -1427,6 +1706,15 @@ async function runLinksSection() {
 
       if (!visited.has(destPath) && !queue.some((q) => q.path === destPath)) {
         queue.push({ path: destPath, depth: depth + 1 });
+      }
+    }
+
+    for (const [pairKey, count] of perPageAnchorCounts.entries()) {
+      if (count >= 3) {
+        const [destHref, anchorText] = pairKey.split("|||");
+        linkIssues.push(
+          `${currentPath}: ${count} links to "${destHref}" share anchor text "${anchorText}" (max 2)`
+        );
       }
     }
 
@@ -1500,6 +1788,11 @@ async function runLinksSection() {
     }
   }
 
+  console.log("\n--- Every Anchor Text by Destination ---");
+  for (const [dest, set] of [...anchorsByDest.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    console.log(`  ${dest}: ${[...set].join(" | ")}`);
+  }
+
   console.log("\n======================================================");
   console.log(
     `Links Checks Summary: ${sitemapPaths.length} sitemap routes crawled, ${linkIssues.length} link issues, ${failures} total failures`
@@ -1509,12 +1802,898 @@ async function runLinksSection() {
   return failures;
 }
 
+async function runAltSection() {
+  const baseUrl = TEST_HOST;
+  const { getPublicRoutes } = loadRoutesModule();
+  const routes = getPublicRoutes();
+
+  console.log("======================================================");
+  console.log(`Image Alt Audit & Checks: ${baseUrl}`);
+  console.log("======================================================\n");
+
+  let failures = 0;
+
+  for (const route of routes) {
+    const routeUrl = `${baseUrl}${route.path}`;
+    const res = await fetch(routeUrl, { headers: { Accept: "text/html" }, redirect: "manual" });
+    const status = res.status;
+    const rawHtml = await res.text();
+    const routeFailures = [];
+
+    if (status !== 200) {
+      routeFailures.push(`Expected HTTP 200, got ${status}`);
+    }
+
+    const imgs = extractImagesFromHtml(rawHtml);
+    const altToFiles = new Map();
+
+    console.log(`\nRoute: ${route.path} (${imgs.length} images)`);
+    for (const img of imgs) {
+      const fileKey = img.filePath || img.src;
+      const trimmedAlt = img.alt.trim();
+
+      if (!img.hasAlt) {
+        routeFailures.push(`<img> missing alt attribute (${fileKey})`);
+      } else if (trimmedAlt === "" && !img.isDecorative) {
+        routeFailures.push(`Meaningful image has empty alt (${fileKey})`);
+      }
+
+      if (trimmedAlt.length > 0) {
+        if (!altToFiles.has(trimmedAlt)) altToFiles.set(trimmedAlt, new Set());
+        altToFiles.get(trimmedAlt).add(fileKey);
+      }
+
+      const tagNote =
+        trimmedAlt === ""
+          ? img.buttonAriaLabel
+            ? `[thumbnail alt="" | button aria-label="${img.buttonAriaLabel}"]`
+            : `[decorative alt=""]`
+          : `"${trimmedAlt}"`;
+      console.log(`  - ${fileKey} -> ${tagNote}`);
+    }
+
+    for (const [altText, files] of altToFiles.entries()) {
+      if (files.size > 1) {
+        routeFailures.push(
+          `${files.size} different image files share identical alt "${altText}": ${[...files].join(", ")}`
+        );
+      }
+    }
+
+    if (routeFailures.length > 0) {
+      failures++;
+      console.log(`❌ FAIL ${route.path} -> ${routeFailures.join(" | ")}`);
+    } else {
+      console.log(`✅ PASS ${route.path} | imgs=${imgs.length} | unique non-empty alts=${altToFiles.size}`);
+    }
+  }
+
+  console.log("\n======================================================");
+  console.log(`Alt Checks Summary: ${routes.length} routes tested, ${failures} failed`);
+  console.log("======================================================\n");
+
+  return failures;
+}
+
+async function runTablesSection() {
+  const baseUrl = TEST_HOST;
+  const { getPublicRoutes } = loadRoutesModule();
+  const routes = getPublicRoutes();
+
+  console.log("======================================================");
+  console.log(`Table Accessibility Audit & Checks: ${baseUrl}`);
+  console.log("======================================================\n");
+
+  let failures = 0;
+  let totalTables = 0;
+
+  for (const route of routes) {
+    const routeUrl = `${baseUrl}${route.path}`;
+    const res = await fetch(routeUrl, { headers: { Accept: "text/html" }, redirect: "manual" });
+    const status = res.status;
+    const rawHtml = await res.text();
+    const routeFailures = [];
+
+    if (status !== 200) {
+      routeFailures.push(`Expected HTTP 200, got ${status}`);
+    }
+
+    const tableMatches = [...rawHtml.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)];
+    for (const [idx, tm] of tableMatches.entries()) {
+      totalTables++;
+      const inner = tm[1].replace(/<!--[\s\S]*?-->/g, "").trimStart();
+      const firstCapMatch = inner.match(/^<caption\b[^>]*>([\s\S]*?)<\/caption>/i);
+      const anyCapMatch = inner.match(/<caption\b[^>]*>([\s\S]*?)<\/caption>/i);
+      const thMatches = [...inner.matchAll(/<th\b([^>]*)>/gi)];
+      const scopedThs = thMatches.filter((m) => /\bscope=["'](?:col|row)["']/i.test(m[1]));
+
+      if (!anyCapMatch) {
+        routeFailures.push(`Table #${idx + 1} has no <caption>`);
+      } else if (!firstCapMatch) {
+        routeFailures.push(`Table #${idx + 1} <caption> is not the first child`);
+      }
+
+      const captionText = anyCapMatch ? normalizeText(stripTags(anyCapMatch[1])) : "";
+      if (anyCapMatch && !captionText) {
+        routeFailures.push(`Table #${idx + 1} <caption> is empty`);
+      }
+
+      if (thMatches.length === 0) {
+        routeFailures.push(`Table #${idx + 1} has no <th> header cells`);
+      } else if (scopedThs.length === 0) {
+        routeFailures.push(`Table #${idx + 1} <th> header cells lack scope="col" or scope="row"`);
+      }
+
+      if (captionText) {
+        console.log(
+          `  - ${route.path} [Table #${idx + 1}]: caption="${captionText}" | th=${thMatches.length} (scoped=${scopedThs.length})`
+        );
+      }
+    }
+
+    if (routeFailures.length > 0) {
+      failures++;
+      console.log(`❌ FAIL ${route.path} -> ${routeFailures.join(" | ")}`);
+    } else if (tableMatches.length > 0) {
+      console.log(`✅ PASS ${route.path} | tables=${tableMatches.length}`);
+    }
+  }
+
+  console.log("\n======================================================");
+  console.log(`Table Checks Summary: ${routes.length} routes inspected, ${totalTables} table(s), ${failures} failed`);
+  console.log("======================================================\n");
+
+  return failures;
+}
+
+async function runInlineStylesSection(styleAuditMap) {
+  const exceptionsPath = path.join(process.cwd(), "docs", "inline-style-exceptions.json");
+  let exceptions = [];
+  if (fs.existsSync(exceptionsPath)) {
+    exceptions = JSON.parse(fs.readFileSync(exceptionsPath, "utf8"));
+  }
+
+  console.log("======================================================");
+  console.log("Inline Style Attributes Audit (Raw SSR HTML & Hydrated DOM)");
+  console.log(`Exceptions loaded: ${exceptions.length} pattern(s) from docs/inline-style-exceptions.json`);
+  console.log("======================================================\n");
+
+  const isExcepted = (item) =>
+    exceptions.some(
+      (ex) =>
+        ex.tag === item.tag &&
+        new RegExp(ex.styleRegex, "i").test(item.style)
+    );
+
+  let failures = 0;
+
+  for (const [routePath, audit] of styleAuditMap.entries()) {
+    const rawUnexcepted = audit.raw.filter((item) => !isExcepted(item));
+    const domUnexcepted = audit.dom.filter((item) => !isExcepted(item));
+
+    if (rawUnexcepted.length > 0 || domUnexcepted.length > 0) {
+      failures++;
+      console.log(
+        `❌ FAIL ${routePath} | raw=${audit.raw.length} (unexcepted=${rawUnexcepted.length}) | dom=${audit.dom.length} (unexcepted=${domUnexcepted.length})`
+      );
+      for (const bad of rawUnexcepted) {
+        console.log(`   - RAW <${bad.tag} style="${bad.style}"> (${bad.outerSnippet})`);
+      }
+      for (const bad of domUnexcepted) {
+        console.log(`   - DOM <${bad.tag} style="${bad.style}"> (${bad.outerSnippet})`);
+      }
+    } else {
+      console.log(
+        `✅ PASS ${routePath} | raw=${audit.raw.length} (all excepted) | dom=${audit.dom.length} (all excepted)`
+      );
+    }
+  }
+
+  console.log("\n======================================================");
+  console.log(`Inline Styles Checks Summary: ${styleAuditMap.size} routes audited, ${failures} failed`);
+  console.log("======================================================\n");
+
+  return failures;
+}
+
+async function runHttpUrlsSection(httpAuditMap) {
+  const exceptionsPath = path.join(process.cwd(), "docs", "http-exceptions.json");
+  let exceptions = [];
+  if (fs.existsSync(exceptionsPath)) {
+    exceptions = JSON.parse(fs.readFileSync(exceptionsPath, "utf8"));
+  }
+
+  console.log("======================================================");
+  console.log("Insecure http:// URL Audit (Raw SSR HTML & Hydrated DOM)");
+  console.log(`Exceptions loaded: ${exceptions.length} entry(s) from docs/http-exceptions.json`);
+  console.log("======================================================\n");
+
+  const extraRes = await fetch(`${TEST_HOST}/verify/TLE-INT-2026-005`, {
+    headers: { Accept: "text/html" },
+    redirect: "manual",
+  });
+  if (extraRes.status === 200) {
+    const extraHtml = await extraRes.text();
+    httpAuditMap.set("/verify/TLE-INT-2026-005 (raw)", {
+      raw: extractHttpUrlsFromHtml(extraHtml),
+      dom: [],
+    });
+  }
+
+  const isExcepted = (url) =>
+    exceptions.some((ex) => {
+      const pattern = typeof ex === "string" ? ex : ex?.pattern;
+      return Boolean(pattern && url.includes(pattern));
+    });
+
+  let failures = 0;
+
+  for (const [routePath, audit] of httpAuditMap.entries()) {
+    const combined = [...audit.raw, ...audit.dom];
+    const unexcepted = combined.filter((item) => !isExcepted(item.url));
+
+    if (unexcepted.length > 0) {
+      failures++;
+      console.log(`❌ FAIL ${routePath} | found=${unexcepted.length} unexcepted http:// reference(s)`);
+      for (const hit of unexcepted) {
+        console.log(`   - [${hit.kind}] ${hit.url}`);
+      }
+    } else {
+      console.log(`✅ PASS ${routePath} | http:// hits=${combined.length} (0 unexcepted)`);
+    }
+  }
+
+  console.log("\n======================================================");
+  console.log(`HTTP URL Checks Summary: ${httpAuditMap.size} routes audited, ${failures} failed`);
+  console.log("======================================================\n");
+
+  return failures;
+}
+
+async function runSocialSection() {
+  const { getPublicRoutes, getProductionWwwHost } = loadRoutesModule();
+  const baseUrl = getProductionWwwHost();
+  const routes = [
+    ...getPublicRoutes().map((r) => ({ path: r.path, is404: false })),
+    { path: "/non-existent-404", is404: true },
+    { path: "/verify", is404: false, skipCanonicalCheck: false },
+    { path: "/verify/TLE-INT-2026-005", is404: false, skipCanonicalCheck: false },
+  ];
+
+  const envTwitterRaw = process.env.NEXT_PUBLIC_TWITTER_HANDLE?.trim() || "";
+  const expectedTwitterHandle = envTwitterRaw
+    ? envTwitterRaw.startsWith("@")
+      ? envTwitterRaw
+      : `@${envTwitterRaw}`
+    : "";
+
+  console.log("======================================================");
+  console.log("SOCIAL METADATA VERIFICATION (Twitter Card + Complete Open Graph + Image JPEG 200)");
+  console.log(`Server: ${TEST_HOST} | Canonical Host: ${baseUrl}`);
+  console.log(`Routes: ${routes.length} | NEXT_PUBLIC_TWITTER_HANDLE: ${expectedTwitterHandle || "(unset — twitter:site & twitter:creator omitted)"}`);
+  console.log("======================================================\n");
+
+  const imageCheckCache = new Map();
+  let failures = 0;
+
+  async function verifyShareImage(absImageUrl) {
+    if (imageCheckCache.has(absImageUrl)) return imageCheckCache.get(absImageUrl);
+    const localUrl = absImageUrl.startsWith(baseUrl)
+      ? `${TEST_HOST}${absImageUrl.slice(baseUrl.length)}`
+      : absImageUrl;
+    let info;
+    try {
+      const imgRes = await fetch(localUrl, { redirect: "manual" });
+      const contentType = imgRes.headers.get("content-type") || "";
+      info = {
+        ok: imgRes.status === 200 && contentType.toLowerCase().includes("image/jpeg"),
+        status: imgRes.status,
+        contentType,
+      };
+    } catch (err) {
+      info = { ok: false, status: 0, contentType: err.message };
+    }
+    imageCheckCache.set(absImageUrl, info);
+    return info;
+  }
+
+  for (const spec of routes) {
+    const res = await fetch(`${TEST_HOST}${spec.path}`, {
+      headers: { Accept: "text/html" },
+      redirect: "manual",
+    });
+    const html = await res.text();
+    const routeFailures = [];
+
+    const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
+    const pageTitle = titleMatch ? decodeHtml(titleMatch[1].trim()) : "";
+    const metaDesc = extractMetaContent(html, "description") || "";
+    const canonical = extractCanonicalTags(html)[0] || "";
+
+    const requiredKeys = [
+      "twitter:card",
+      "twitter:title",
+      "twitter:description",
+      "twitter:image",
+      "twitter:image:alt",
+      "og:title",
+      "og:description",
+      "og:url",
+      "og:site_name",
+      "og:locale",
+      "og:type",
+      "og:image",
+      "og:image:width",
+      "og:image:height",
+      "og:image:type",
+      "og:image:alt",
+    ];
+
+    const values = {};
+    for (const key of requiredKeys) {
+      const list = extractAllMetaValues(html, key);
+      if (list.length === 0) {
+        routeFailures.push(`Missing ${key}`);
+      } else if (list.length > 1) {
+        routeFailures.push(`Duplicate ${key} (${list.length}x)`);
+      } else if (!list[0].trim()) {
+        routeFailures.push(`Empty ${key}`);
+      }
+      values[key] = list[0] || "";
+    }
+
+    if (values["twitter:card"] && values["twitter:card"] !== "summary_large_image") {
+      routeFailures.push(`twitter:card="${values["twitter:card"]}" !== "summary_large_image"`);
+    }
+    if (values["twitter:title"] && values["twitter:title"] !== pageTitle) {
+      routeFailures.push(`twitter:title mismatch`);
+    }
+    if (values["og:title"] && values["og:title"] !== pageTitle) {
+      routeFailures.push(`og:title mismatch`);
+    }
+    if (values["twitter:description"] && values["twitter:description"] !== metaDesc) {
+      routeFailures.push(`twitter:description mismatch`);
+    }
+    if (values["og:description"] && values["og:description"] !== metaDesc) {
+      routeFailures.push(`og:description mismatch`);
+    }
+    if (values["og:site_name"] && values["og:site_name"] !== "The Lumbini Exports") {
+      routeFailures.push(`og:site_name="${values["og:site_name"]}" !== "The Lumbini Exports"`);
+    }
+    if (values["og:locale"] && values["og:locale"] !== "en_IN") {
+      routeFailures.push(`og:locale="${values["og:locale"]}" !== "en_IN"`);
+    }
+    if (values["og:type"] && values["og:type"] !== "website") {
+      routeFailures.push(`og:type="${values["og:type"]}" !== "website"`);
+    }
+
+    const expectedOgUrl = spec.is404 ? baseUrl : canonical;
+    if (values["og:url"]) {
+      if (!values["og:url"].startsWith("https://")) {
+        routeFailures.push(`og:url is relative/non-https: "${values["og:url"]}"`);
+      } else if (expectedOgUrl && values["og:url"] !== expectedOgUrl) {
+        routeFailures.push(`og:url="${values["og:url"]}" !== "${expectedOgUrl}"`);
+      }
+    }
+
+    for (const imgKey of ["og:image", "twitter:image"]) {
+      const imgUrl = values[imgKey];
+      if (imgUrl && !imgUrl.startsWith("https://")) {
+        routeFailures.push(`${imgKey} must be absolute https:// URL, got "${imgUrl}"`);
+      }
+    }
+    if (values["og:image"] && values["twitter:image"] && values["og:image"] !== values["twitter:image"]) {
+      routeFailures.push(`twitter:image "${values["twitter:image"]}" != og:image "${values["og:image"]}"`);
+    }
+
+    if (values["og:image:width"] && values["og:image:width"] !== "1200") {
+      routeFailures.push(`og:image:width="${values["og:image:width"]}" !== "1200"`);
+    }
+    if (values["og:image:height"] && values["og:image:height"] !== "630") {
+      routeFailures.push(`og:image:height="${values["og:image:height"]}" !== "630"`);
+    }
+    if (values["og:image:type"] && values["og:image:type"] !== "image/jpeg") {
+      routeFailures.push(`og:image:type="${values["og:image:type"]}" !== "image/jpeg"`);
+    }
+
+    if (values["og:image"] && values["og:image"].startsWith("https://")) {
+      const imgCheck = await verifyShareImage(values["og:image"]);
+      if (!imgCheck.ok) {
+        routeFailures.push(
+          `Image check failed for ${values["og:image"]} (status=${imgCheck.status}, type=${imgCheck.contentType})`
+        );
+      }
+    }
+
+    const twitterSiteList = extractAllMetaValues(html, "twitter:site");
+    const twitterCreatorList = extractAllMetaValues(html, "twitter:creator");
+    if (expectedTwitterHandle) {
+      if (twitterSiteList[0] !== expectedTwitterHandle) {
+        routeFailures.push(`twitter:site="${twitterSiteList[0] || ""}" !== "${expectedTwitterHandle}"`);
+      }
+      if (twitterCreatorList[0] !== expectedTwitterHandle) {
+        routeFailures.push(`twitter:creator="${twitterCreatorList[0] || ""}" !== "${expectedTwitterHandle}"`);
+      }
+    } else if (twitterSiteList.length > 0 || twitterCreatorList.length > 0) {
+      routeFailures.push("twitter:site or twitter:creator emitted while NEXT_PUBLIC_TWITTER_HANDLE is unset");
+    }
+
+    if (routeFailures.length > 0) {
+      failures++;
+      console.log(`❌ FAIL ${spec.path} -> ${routeFailures.join(" | ")}`);
+    } else {
+      console.log(
+        `✅ PASS ${spec.path} | card=${values["twitter:card"]} | og:url=${values["og:url"]} | img=${values["og:image"]} (1200x630 ${values["og:image:type"]}) | twitter:alt=ok`
+      );
+    }
+  }
+
+  console.log("\n======================================================");
+  console.log(`Social Metadata Checks Summary: ${routes.length} routes audited, ${failures} failed`);
+  console.log("======================================================\n");
+
+  return failures;
+}
+
+async function runSocialLinksSection() {
+  const knownSocialDomains = [
+    "instagram.com",
+    "linkedin.com",
+    "facebook.com",
+    "x.com",
+    "twitter.com",
+    "youtube.com",
+    "maps.app.goo.gl",
+    "google.com/maps",
+    "g.page",
+  ];
+
+  const isKnownSocialUrl = (url) =>
+    knownSocialDomains.some((domain) => url.toLowerCase().includes(domain));
+
+  console.log("======================================================");
+  console.log("SOCIAL LINKS & ORGANIZATION sameAs VERIFICATION (Home Page /)");
+  console.log(`Server: ${TEST_HOST}`);
+  console.log("======================================================\n");
+
+  const res = await fetch(`${TEST_HOST}/`, {
+    headers: { Accept: "text/html" },
+    redirect: "manual",
+  });
+  const rawHtml = await res.text();
+  const failuresList = [];
+
+  // 1. Check all anchors pointing to known social / Google Maps domains on /
+  const socialDomainAnchors = [];
+  for (const m of rawHtml.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = m[1];
+    const inner = m[2];
+    const hrefMatch = attrs.match(/\bhref=["']([^"']*)["']/i);
+    if (!hrefMatch) continue;
+    const href = decodeHtml(hrefMatch[1].trim());
+    if (!isKnownSocialUrl(href)) continue;
+
+    const relMatch = attrs.match(/\brel=["']([^"']*)["']/i);
+    const relTokens = (relMatch ? relMatch[1] : "").toLowerCase().split(/\s+/).filter(Boolean);
+    const ariaMatch = attrs.match(/\baria-label=["']([^"']*)["']/i);
+    const ariaLabel = ariaMatch ? decodeHtml(ariaMatch[1].trim()) : "";
+    const text = normalizeText(stripTags(inner));
+    const accessibleName = ariaLabel || text;
+
+    if (!accessibleName) {
+      failuresList.push(`Social link "${href}" lacks an accessible name`);
+    }
+    if (!relTokens.includes("noopener") || !relTokens.includes("noreferrer")) {
+      failuresList.push(`Social link "${href}" missing rel="noopener noreferrer" (got "${relTokens.join(" ")}")`);
+    }
+    socialDomainAnchors.push({ href, accessibleName, rel: relTokens.join(" ") });
+  }
+
+  if (socialDomainAnchors.length === 0) {
+    failuresList.push("Home page raw HTML has zero links to known social domains");
+  }
+
+  // 2. Check dedicated footer social links nav matches Organization.sameAs 1:1
+  const socialNavMatch = rawHtml.match(
+    /<nav\b[^>]*aria-label=["']Social and business profiles["'][^>]*>([\s\S]*?)<\/nav>/i
+  );
+  const visibleSocialUrls = [];
+  if (!socialNavMatch) {
+    failuresList.push('Footer <nav aria-label="Social and business profiles"> missing on /');
+  } else {
+    for (const m of socialNavMatch[1].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const attrs = m[1];
+      const hrefMatch = attrs.match(/\bhref=["']([^"']*)["']/i);
+      const targetMatch = attrs.match(/\btarget=["']([^"']*)["']/i);
+      if (!hrefMatch) continue;
+      const href = decodeHtml(hrefMatch[1].trim());
+      if (!isKnownSocialUrl(href)) {
+        failuresList.push(`Unexpected non-social href in social nav: "${href}"`);
+      }
+      if ((targetMatch?.[1] || "") !== "_blank") {
+        failuresList.push(`Social link "${href}" missing target="_blank"`);
+      }
+      visibleSocialUrls.push(href);
+    }
+    if (visibleSocialUrls.length === 0) {
+      failuresList.push("Social links nav on / contains 0 links");
+    }
+  }
+
+  // 3. Extract Organization sameAs from JSON-LD on /
+  const sameAsUrls = [];
+  for (const sm of rawHtml.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const parsed = JSON.parse(sm[1]);
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      for (const node of items) {
+        const types = Array.isArray(node?.["@type"]) ? node["@type"] : [node?.["@type"]];
+        if (types.includes("Organization") && Array.isArray(node.sameAs)) {
+          sameAsUrls.push(...node.sameAs);
+        }
+      }
+    } catch (e) {
+      failuresList.push(`Invalid JSON-LD on /: ${e.message}`);
+    }
+  }
+
+  const sortedVisible = [...visibleSocialUrls].sort();
+  const sortedSameAs = [...sameAsUrls].sort();
+  if (JSON.stringify(sortedVisible) !== JSON.stringify(sortedSameAs)) {
+    failuresList.push(
+      `Organization JSON-LD sameAs [${sortedSameAs.join(", ")}] !== visible social links [${sortedVisible.join(", ")}]`
+    );
+  }
+
+  for (const a of socialDomainAnchors) {
+    console.log(`  - ${a.href} | name="${a.accessibleName}" | rel="${a.rel}"`);
+  }
+  console.log(`  - JSON-LD Organization.sameAs: [${sameAsUrls.join(", ")}]`);
+
+  if (failuresList.length > 0) {
+    for (const f of failuresList) console.log(`❌ FAIL ${f}`);
+  } else {
+    console.log(`✅ PASS / | visible social nav (${visibleSocialUrls.length}) == Organization.sameAs (${sameAsUrls.length})`);
+  }
+
+  console.log("\n======================================================");
+  console.log(`Social Links Checks Summary: ${failuresList.length === 0 ? "1/1 PASSED, 0 FAILED" : `0/1 PASSED, ${failuresList.length} issues`}`);
+  console.log("======================================================\n");
+
+  return failuresList.length;
+}
+
+function readLocalEnvVar(key) {
+  if (process.env[key] !== undefined) return process.env[key];
+  const envFile = path.join(process.cwd(), ".env.local");
+  if (!fs.existsSync(envFile)) return undefined;
+  const raw = fs.readFileSync(envFile, "utf8");
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eqIdx = trimmed.indexOf("=");
+    if (eqIdx <= 0) continue;
+    const k = trimmed.slice(0, eqIdx).trim();
+    if (k !== key) continue;
+    let v = trimmed.slice(eqIdx + 1).trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+      v = v.slice(1, -1);
+    }
+    return v;
+  }
+  return undefined;
+}
+
+function collectFilesRecursive(dirPath, exts) {
+  const out = [];
+  if (!fs.existsSync(dirPath)) return out;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".next") continue;
+    const full = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...collectFilesRecursive(full, exts));
+    } else if (exts.some((ext) => entry.name.endsWith(ext))) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+function extractRawGtmDetails(html) {
+  // Strip Next.js RSC flight chunks (`self.__next_f.push(...)`) and JSON-LD blocks
+  // when counting actual HTML <script> tags so serialized props aren't double-counted.
+  const withoutFlight = html.replace(
+    /<script\b[^>]*>\s*(?:\(self\.__next_f=self\.__next_f\|\|\[\]\)\.push|self\.__next_f\.push)[\s\S]*?<\/script>/gi,
+    ""
+  );
+  const scriptTags = [...withoutFlight.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  const rawGtmScripts = [];
+  const rawGtagScripts = [];
+  for (const m of scriptTags) {
+    const attrs = m[1] || "";
+    const body = m[2] || "";
+    const src = attrs.match(/\bsrc=["']([^"']*)["']/i)?.[1] || "";
+    if (
+      src.includes("googletagmanager.com/gtm.js") ||
+      src.includes("gtm.js") ||
+      body.includes("googletagmanager.com/gtm.js") ||
+      /\bGTM-[A-Z0-9]+\b/.test(body)
+    ) {
+      rawGtmScripts.push(src || "[inline-gtm]");
+    }
+    if (src.includes("googletagmanager.com/gtag/js") || /\bgtag\s*\(/.test(body)) {
+      rawGtagScripts.push(src || "[inline-gtag]");
+    }
+  }
+
+  const rawNsIframes = [
+    ...withoutFlight.matchAll(/<iframe\b[^>]*src=["'][^"']*googletagmanager\.com\/ns\.html[^"']*["'][^>]*>/gi),
+  ].map((m) => m[0]);
+
+  const rawPreloads = [
+    ...withoutFlight.matchAll(/<link\b[^>]*href=["'][^"']*googletagmanager\.com\/gtm\.js[^"']*["'][^>]*>/gi),
+  ].map((m) => m[0]);
+
+  // Unique container IDs across the entire raw HTML payload (head, body, noscript, RSC)
+  const uniqueIds = [...new Set(html.match(/\bGTM-[A-Z0-9]+\b/g) || [])];
+
+  return {
+    rawGtmScripts,
+    rawGtagScripts,
+    rawNsIframes,
+    rawPreloads,
+    uniqueIds,
+  };
+}
+
+async function runTagsSection(tagsAuditMap) {
+  console.log("======================================================");
+  console.log("GOOGLE TAG MANAGER & ANALYTICS DEDUPLICATION CHECKS");
+  console.log(`Server: ${TEST_HOST}`);
+  console.log("======================================================\n");
+
+  let failures = 0;
+
+  // 1. Repo-level source check: no GTM or analytics code outside src/components/analytics/Tags.tsx
+  const rootDir = process.cwd();
+  const allowedRelPath = path.join("src", "components", "analytics", "Tags.tsx");
+  const allowedAbsPath = path.join(rootDir, allowedRelPath);
+
+  if (!fs.existsSync(allowedAbsPath)) {
+    failures++;
+    console.log(`❌ FAIL Missing required component: ${allowedRelPath}`);
+  } else {
+    const tagsSrc = fs.readFileSync(allowedAbsPath, "utf8");
+    if (!tagsSrc.includes("next/script") || !tagsSrc.includes("afterInteractive") || !tagsSrc.includes("NEXT_PUBLIC_GTM_ID")) {
+      failures++;
+      console.log(`❌ FAIL ${allowedRelPath} must use next/script with strategy="afterInteractive" gated by NEXT_PUBLIC_GTM_ID`);
+    } else {
+      console.log(`✅ PASS Component check: ${allowedRelPath} uses next/script (afterInteractive) gated by NEXT_PUBLIC_GTM_ID`);
+    }
+  }
+
+  const sourceFiles = [
+    ...collectFilesRecursive(path.join(rootDir, "src"), [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]),
+    ...collectFilesRecursive(path.join(rootDir, "public"), [".html", ".js", ".mjs"]),
+    path.join(rootDir, "next.config.ts"),
+  ].filter((f) => fs.existsSync(f));
+
+  const forbiddenPatterns = [
+    { label: "googletagmanager.com", regex: /googletagmanager\.com/i },
+    { label: "gtm.js", regex: /\bgtm\.js\b/i },
+    { label: "ns.html", regex: /\bns\.html\b/i },
+    { label: "GTM- ID", regex: /\bGTM-[A-Z0-9]{4,}\b/ },
+    { label: "gtag()", regex: /\bgtag\s*\(/ },
+    { label: "dataLayer", regex: /\bdataLayer\b/ },
+  ];
+
+  let outsideHits = 0;
+  let totalMounts = 0;
+  for (const absFile of sourceFiles) {
+    const relFile = path.relative(rootDir, absFile);
+    if (relFile === allowedRelPath) continue;
+    const content = fs.readFileSync(absFile, "utf8");
+    for (const pat of forbiddenPatterns) {
+      if (pat.regex.test(content)) {
+        outsideHits++;
+        failures++;
+        console.log(`❌ FAIL GTM/analytics code outside ${allowedRelPath} in ${relFile} (matched ${pat.label})`);
+      }
+    }
+    const mountMatches = content.match(/<Tags\b/g) || [];
+    if (mountMatches.length > 0) {
+      totalMounts += mountMatches.length;
+      if (relFile !== path.join("src", "app", "layout.tsx")) {
+        outsideHits++;
+        failures++;
+        console.log(`❌ FAIL <Tags /> mounted outside src/app/layout.tsx in ${relFile}`);
+      }
+    }
+  }
+
+  const layoutAbs = path.join(rootDir, "src", "app", "layout.tsx");
+  if (fs.existsSync(layoutAbs)) {
+    const layoutSrc = fs.readFileSync(layoutAbs, "utf8");
+    const layoutMounts = (layoutSrc.match(/<Tags\b/g) || []).length;
+    if (layoutMounts !== 1) {
+      failures++;
+      console.log(`❌ FAIL Expected <Tags /> mounted exactly once in src/app/layout.tsx, found ${layoutMounts}`);
+    } else if (outsideHits === 0 && totalMounts === 1) {
+      console.log(`✅ PASS Repo scan: 0 GTM/analytics references outside ${allowedRelPath}; <Tags /> mounted once in src/app/layout.tsx`);
+    }
+  }
+
+  // 2. Per-page raw HTML & hydrated DOM checks
+  const extraVerifyPaths = ["/verify", "/verify/TLE-INT-2026-005"];
+  const auditEntries = new Map(tagsAuditMap);
+  for (const vp of extraVerifyPaths) {
+    const res = await fetch(`${TEST_HOST}${vp}`, {
+      headers: { Accept: "text/html" },
+      redirect: "manual",
+    });
+    auditEntries.set(vp, {
+      rawHtml: await res.text(),
+      dom: null,
+    });
+  }
+
+  const rawEnvGtm = readLocalEnvVar("NEXT_PUBLIC_GTM_ID")?.trim() || "";
+  const validEnvGtm = /^GTM-[A-Z0-9]{6,10}$/.test(rawEnvGtm) ? rawEnvGtm : null;
+  console.log(`Configured NEXT_PUBLIC_GTM_ID: ${validEnvGtm || "(unset/invalid — expecting 0 containers)"}`);
+
+  for (const [routePath, entry] of auditEntries.entries()) {
+    const rawInfo = extractRawGtmDetails(entry.rawHtml);
+    const domInfo = entry.dom;
+    const allUniqueIds = [
+      ...new Set([...rawInfo.uniqueIds, ...(domInfo ? domInfo.containerIds : [])]),
+    ];
+    const routeFailures = [];
+
+    if (allUniqueIds.length > 1) {
+      routeFailures.push(`More than one GTM container ID found: [${allUniqueIds.join(", ")}]`);
+    }
+    if (rawInfo.rawGtmScripts.length > 1) {
+      routeFailures.push(`More than one GTM <script> in raw HTML (${rawInfo.rawGtmScripts.length})`);
+    }
+    if (domInfo && domInfo.gtmScripts.length > 1) {
+      routeFailures.push(`More than one GTM <script> in hydrated DOM (${domInfo.gtmScripts.length})`);
+    }
+    if (rawInfo.rawNsIframes.length > 1) {
+      routeFailures.push(`More than one GTM <noscript> iframe in raw HTML (${rawInfo.rawNsIframes.length})`);
+    }
+    if (rawInfo.rawGtagScripts.length > 0 || (domInfo && domInfo.gtagScripts.length > 0)) {
+      routeFailures.push(
+        `Unexpected/duplicate gtag() script found (raw=${rawInfo.rawGtagScripts.length}, dom=${domInfo ? domInfo.gtagScripts.length : 0})`
+      );
+    }
+
+    if (validEnvGtm) {
+      if (allUniqueIds.length !== 1 || allUniqueIds[0] !== validEnvGtm) {
+        routeFailures.push(`Expected GTM container "${validEnvGtm}", found [${allUniqueIds.join(", ")}]`);
+      }
+      if (rawInfo.rawNsIframes.length !== 1) {
+        routeFailures.push(`Expected 1 GTM <noscript> iframe in raw HTML, found ${rawInfo.rawNsIframes.length}`);
+      }
+      if (domInfo && domInfo.gtmScripts.length !== 1) {
+        routeFailures.push(`Expected 1 GTM <script> in hydrated DOM, found ${domInfo.gtmScripts.length}`);
+      }
+    } else {
+      if (allUniqueIds.length > 0 || rawInfo.rawGtmScripts.length > 0 || rawInfo.rawNsIframes.length > 0) {
+        routeFailures.push("GTM markup emitted while NEXT_PUBLIC_GTM_ID is unset or invalid");
+      }
+      if (domInfo && (domInfo.gtmScripts.length > 0 || domInfo.nsIframeCount > 0)) {
+        routeFailures.push("GTM DOM elements emitted while NEXT_PUBLIC_GTM_ID is unset or invalid");
+      }
+    }
+
+    if (routeFailures.length > 0) {
+      failures++;
+      console.log(`❌ FAIL ${routePath} -> ${routeFailures.join(" | ")}`);
+    } else {
+      console.log(
+        `✅ PASS ${routePath} | ids=[${allUniqueIds.join(", ") || "none"}] | domGtmScripts=${domInfo ? domInfo.gtmScripts.length : "n/a"} | rawNsIframes=${rawInfo.rawNsIframes.length}`
+      );
+    }
+  }
+
+  console.log("\n======================================================");
+  console.log(`GTM & Analytics Tags Summary: ${auditEntries.size} routes audited, ${failures} failed`);
+  console.log("======================================================\n");
+
+  return failures;
+}
+
+async function runStrongSection(strongAuditMap) {
+  const { getPublicRoutes } = loadRoutesModule();
+  const contentPagePaths = new Set(
+    getPublicRoutes()
+      .filter((r) => r.group !== "Legal" && r.path !== "/site-map")
+      .map((r) => r.path)
+  );
+
+  console.log("======================================================");
+  console.log("STRONG IMPORTANCE ELEMENTS VERIFICATION");
+  console.log(`Server: ${TEST_HOST}`);
+  console.log(`Content pages requiring 1..6 <strong>: ${contentPagePaths.size}`);
+  console.log("======================================================\n");
+
+  let failures = 0;
+
+  for (const [routePath, entry] of strongAuditMap.entries()) {
+    const isContentPage = contentPagePaths.has(routePath);
+    const withoutFlight = entry.rawHtml.replace(
+      /<script\b[^>]*>[\s\S]*?<\/script>/gi,
+      ""
+    );
+    const rawStrongMatches = [...withoutFlight.matchAll(/<strong\b[^>]*>([\s\S]*?)<\/strong>/gi)];
+    const rawBMatches = [...withoutFlight.matchAll(/<b\b[^>]*>([\s\S]*?)<\/b>/gi)];
+    const dom = entry.dom;
+    const routeFailures = [];
+
+    if (rawBMatches.length > 0 || dom.bCount > 0) {
+      routeFailures.push(`Forbidden <b> element found (raw=${rawBMatches.length}, dom=${dom.bCount})`);
+    }
+
+    if (isContentPage) {
+      if (dom.count === 0 || rawStrongMatches.length === 0) {
+        routeFailures.push(`Content page has no <strong> elements (raw=${rawStrongMatches.length}, dom=${dom.count})`);
+      }
+    }
+
+    if (dom.count > 6 || rawStrongMatches.length > 6) {
+      routeFailures.push(`More than 6 <strong> elements found (raw=${rawStrongMatches.length}, dom=${dom.count})`);
+    }
+
+    for (const item of dom.items) {
+      if (item.forbiddenAncestor) {
+        routeFailures.push(`<strong> inside <${item.forbiddenAncestor}>: "${item.text}"`);
+      }
+      if (isContentPage && item.fontWeight !== "600") {
+        routeFailures.push(`<strong> font-weight is ${item.fontWeight} (expected 600): "${item.text}"`);
+      }
+      if (isContentPage && !item.sameColorAsParent) {
+        routeFailures.push(`<strong> colour differs from surrounding text: "${item.text}"`);
+      }
+    }
+
+    // Raw HTML ancestor check inside h1-h6, a, button
+    for (const tag of ["h1", "h2", "h3", "h4", "h5", "h6", "a", "button"]) {
+      const containerRe = new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?<\\/${tag}>`, "gi");
+      for (const m of withoutFlight.matchAll(containerRe)) {
+        if (/<strong\b/i.test(m[0])) {
+          routeFailures.push(`Raw HTML has <strong> inside <${tag}>`);
+        }
+      }
+    }
+
+    const phrases = dom.items.map((i) => `"${i.text}"`).join(", ");
+    if (routeFailures.length > 0) {
+      failures++;
+      console.log(`❌ FAIL ${routePath} | strong=${dom.count} -> ${routeFailures.join(" | ")}`);
+    } else {
+      console.log(
+        `✅ PASS ${routePath} (${isContentPage ? "content" : "non-content"}) | strong=${dom.count}${phrases ? ` | [${phrases}]` : ""}`
+      );
+    }
+  }
+
+  console.log("\n======================================================");
+  console.log(`Strong Elements Summary: ${strongAuditMap.size} routes audited, ${failures} failed`);
+  console.log("======================================================\n");
+
+  return failures;
+}
+
 async function main() {
+  const styleAuditMap = new Map();
+  const httpAuditMap = new Map();
+  const tagsAuditMap = new Map();
+  const strongAuditMap = new Map();
   const chrome = await launchHeadlessChrome();
   let renderingFailures = 0;
   let headingFailures = 0;
   try {
-    renderingFailures = await runRenderingSection(chrome.port);
+    renderingFailures = await runRenderingSection(chrome.port, styleAuditMap, httpAuditMap, tagsAuditMap, strongAuditMap);
     headingFailures = await runHeadingsSection(chrome.port);
   } finally {
     await chrome.close();
@@ -1525,6 +2704,14 @@ async function main() {
   const canonicalFailures = await runCanonicalsSection();
   const breadcrumbFailures = await runBreadcrumbsSection();
   const linkFailures = await runLinksSection();
+  const altFailures = await runAltSection();
+  const tableFailures = await runTablesSection();
+  const inlineStyleFailures = await runInlineStylesSection(styleAuditMap);
+  const httpFailures = await runHttpUrlsSection(httpAuditMap);
+  const socialFailures = await runSocialSection();
+  const socialLinkFailures = await runSocialLinksSection();
+  const tagFailures = await runTagsSection(tagsAuditMap);
+  const strongFailures = await runStrongSection(strongAuditMap);
   const totalFailures =
     renderingFailures +
     headingFailures +
@@ -1532,7 +2719,15 @@ async function main() {
     descriptionFailures +
     canonicalFailures +
     breadcrumbFailures +
-    linkFailures;
+    linkFailures +
+    altFailures +
+    tableFailures +
+    inlineStyleFailures +
+    httpFailures +
+    socialFailures +
+    socialLinkFailures +
+    tagFailures +
+    strongFailures;
   assert.equal(totalFailures, 0, `${totalFailures} SEO check failure(s)`);
 }
 

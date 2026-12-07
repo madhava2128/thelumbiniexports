@@ -170,7 +170,7 @@ export function LegalPageLayout({ document, routePath, faq }: LegalPageLayoutPro
                     href="/get-quote"
                     className="text-obsidian font-semibold hover:text-gold transition-colors underline"
                   >
-                    Request a Quote
+                    Send your quote enquiry
                   </Link>
                 </div>
               </div>

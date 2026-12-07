@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { Header, Footer, FloatingWhatsApp } from "@/components/layout";
+import { Tags } from "@/components/analytics/Tags";
 import { getProductionWwwHost, isProductionEnvironment } from "@/lib/routes";
-import { SITE_BRAND_NAME, TITLE_TEMPLATE } from "@/lib/metadata";
+import {
+  buildSocialMetadata,
+  DEFAULT_OG_IMAGE,
+  TITLE_TEMPLATE,
+} from "@/lib/metadata";
 import { seoPages } from "@/content/seo";
 import "./globals.css";
 
@@ -30,27 +35,12 @@ export const metadata: Metadata = {
     template: TITLE_TEMPLATE,
   },
   description: seoPages.home.description,
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: SITE_BRAND_NAME,
+  ...buildSocialMetadata({
     title: seoPages.home.title,
     description: seoPages.home.description,
-    images: [
-      {
-        url: "/images/og-default.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${SITE_BRAND_NAME} - Natural Granite Exporter & Processing Unit in Hanamkonda, Telangana`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: seoPages.home.title,
-    description: seoPages.home.description,
-    images: ["/images/og-default.jpg"],
-  },
+    url: siteUrl,
+    image: DEFAULT_OG_IMAGE,
+  }),
   robots: isProduction
     ? {
         index: true,
@@ -98,23 +88,9 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${dmSans.variable} h-full antialiased`}
     >
-      <head>
-        {/* Google Tag (GTM-5PNHP4CZ) */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-5PNHP4CZ"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-            `,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-ivory text-obsidian font-sans selection:bg-gold/25 selection:text-obsidian relative">
+        <Tags />
+
         {/* Accessible Skip to Content Link */}
         <a
           href="#main-content"

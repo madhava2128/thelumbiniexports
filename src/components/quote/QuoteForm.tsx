@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2 } from "@/components/icons";
 import { Button } from "@/components/ui";
 import { stones, type StoneItem } from "@/content/stones";
 import {
@@ -495,7 +495,7 @@ export function QuoteForm({ initialValues }: QuoteFormProps) {
 
       <form onSubmit={handleFormSubmit} noValidate>
         {/* Anti-spam honeypot field (hidden from real users) */}
-        <div style={{ display: "none" }} aria-hidden="true">
+        <div className="hidden" aria-hidden="true">
           <label htmlFor="website_hp">Website (leave blank)</label>
           <input
             id="website_hp"

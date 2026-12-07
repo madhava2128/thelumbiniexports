@@ -1,4 +1,4 @@
-import { Container, Section, Heading, Eyebrow, Button, SiteImage } from "@/components/ui";
+import { Container, Section, Heading, Eyebrow, Button, SiteImage, StrongText } from "@/components/ui";
 import { homeContent } from "@/content/home";
 
 export function HomeAboutTeaser() {
@@ -20,7 +20,9 @@ export function HomeAboutTeaser() {
 
             <div className="space-y-4 type-body text-ivory/80 text-base sm:text-lg leading-relaxed">
               {aboutTeaser.description.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
+                <p key={index}>
+                  <StrongText text={paragraph} />
+                </p>
               ))}
             </div>
 
@@ -33,7 +35,7 @@ export function HomeAboutTeaser() {
 
           {/* Right Column: Physical Facility Image Slot */}
           <div className="lg:col-span-5">
-            <figure className="relative p-2 border border-gold/30 rounded-xs bg-obsidian shadow-xl">
+            <figure className="relative p-2 border border-gold/30 rounded-xs bg-obsidian shadow-xl sm:after:content-[''] sm:after:block sm:after:absolute sm:after:-bottom-3 sm:after:-right-3 sm:after:h-16 sm:after:w-16 sm:after:border-r-2 sm:after:border-b-2 sm:after:border-gold/50 sm:after:pointer-events-none">
               <SiteImage
                 imageKey={aboutTeaser.imageKey}
                 className="w-full aspect-[4/3] rounded-xs object-cover"
@@ -41,10 +43,6 @@ export function HomeAboutTeaser() {
               <figcaption className="sr-only">
                 The Lumbini Exports granite cutting unit exterior in Elkathurthy, Hanamkonda, Telangana
               </figcaption>
-              <div
-                className="absolute -bottom-3 -right-3 h-16 w-16 border-r-2 border-b-2 border-gold/50 pointer-events-none hidden sm:block"
-                aria-hidden="true"
-              />
             </figure>
           </div>
         </div>
