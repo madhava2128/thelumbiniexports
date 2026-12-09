@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getProductionWwwHost, isProductionEnvironment } from "@/lib/routes";
+import { getProductionWwwHost, isProductionEnvironment } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 

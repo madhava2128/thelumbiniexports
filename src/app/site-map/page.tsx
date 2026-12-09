@@ -36,6 +36,7 @@ export default function SiteMapPage() {
   const mainRoutes = routes.filter((r) => r.group === "Main");
   const colourRoutes = routes.filter((r) => r.group === "Collection - Colours");
   const finishRoutes = routes.filter((r) => r.group === "Collection - Finishes");
+  const blogArticleRoutes = routes.filter((r) => r.group === "Blog articles");
   const legalRoutes = routes.filter((r) => r.group === "Legal");
   const collectionRoute = mainRoutes.find((r) =>
     colourRoutes[0]?.path.startsWith(`${r.path}/`)
@@ -141,6 +142,15 @@ export default function SiteMapPage() {
                   </h3>
                   <RouteList items={finishRoutes} />
                 </div>
+
+                {blogArticleRoutes.length > 0 && (
+                  <div className="space-y-3">
+                    <h3 className="text-xs font-sans font-bold uppercase tracking-wider text-sage border-b border-stone/15 pb-1.5">
+                      Granite Blog Articles
+                    </h3>
+                    <RouteList items={blogArticleRoutes} />
+                  </div>
+                )}
               </div>
             </section>
           </div>

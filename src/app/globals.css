@@ -29,6 +29,14 @@
   /* Semantic defaults */
   --background: var(--ivory);
   --foreground: var(--obsidian);
+
+  /* Granite Blog Typography & Layout Tokens */
+  --blog-body-size: 1.125rem;          /* 18px editorial reading size */
+  --blog-body-leading: 1.7;            /* Comfortable ~1.7 line-height */
+  --blog-prose-measure: 68ch;          /* 60-75 character readable measure */
+  --blog-meta-text: var(--stone-grey-text); /* >= 4.5:1 AA contrast on Ivory */
+  --blog-answer-bg: color-mix(in srgb, var(--ivory) 93%, var(--obsidian) 7%); /* Quiet ivory-darker tint */
+  --blog-radius: 0.125rem;             /* Single shared rounded-xs radius */
 }
 
 @theme {
@@ -147,6 +155,76 @@ body {
   }
   .quote-input-base {
     @apply w-full rounded-xs border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
+  }
+
+  /* ========================================================================
+     GRANITE BLOG DESIGN SYSTEM CLASSES
+     ======================================================================== */
+  .blog-card {
+    border-radius: var(--blog-radius);
+    @apply relative bg-ivory-surface border border-stone/20 shadow-xs transition-colors duration-200 hover:border-gold/50;
+  }
+  .blog-meta-label {
+    color: var(--blog-meta-text);
+    @apply text-xs sm:text-sm font-sans leading-snug;
+  }
+  .blog-answer-block {
+    border-radius: var(--blog-radius);
+    background-color: var(--blog-answer-bg);
+    @apply border border-stone/20 border-l-[3px] border-l-gold p-5 sm:p-6 shadow-xs space-y-2;
+  }
+  .blog-callout {
+    border-radius: var(--blog-radius);
+    @apply my-7 border border-stone/25 border-l-[3px] border-l-gold bg-ivory-surface px-5 py-4 shadow-xs text-base leading-relaxed text-obsidian;
+  }
+  .blog-prose {
+    max-width: var(--blog-prose-measure);
+    font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+    font-size: var(--blog-body-size);
+    line-height: var(--blog-body-leading);
+    color: var(--obsidian);
+    text-align: left;
+  }
+  .blog-prose > * + * {
+    margin-top: 1.25rem;
+  }
+  .blog-prose h2 {
+    font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.625rem, 1.35rem + 1vw, 2.125rem);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--obsidian);
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--stone) 20%, transparent);
+    scroll-margin-top: 7rem;
+  }
+  .blog-prose h3 {
+    font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--obsidian);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    scroll-margin-top: 7rem;
+  }
+  .blog-prose ul {
+    @apply list-disc pl-6 space-y-2;
+  }
+  .blog-prose ol {
+    @apply list-decimal pl-6 space-y-2;
+  }
+  .blog-prose blockquote {
+    @apply border-l-2 border-gold pl-4 italic text-stone-grey-text my-6;
+  }
+  .blog-prose a {
+    @apply text-obsidian font-medium underline decoration-gold/70 underline-offset-4 hover:text-gold-hover transition-colors;
+  }
+  .blog-prose hr {
+    @apply my-8 border-t border-stone/20;
   }
 }
 

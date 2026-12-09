@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { Header, Footer, FloatingWhatsApp } from "@/components/layout";
 import { Tags } from "@/components/analytics/Tags";
-import { getProductionWwwHost, isProductionEnvironment } from "@/lib/routes";
+import { getProductionWwwHost, isProductionEnvironment } from "@/lib/site-url";
 import {
   buildSocialMetadata,
   DEFAULT_OG_IMAGE,
@@ -35,6 +35,16 @@ export const metadata: Metadata = {
     template: TITLE_TEMPLATE,
   },
   description: seoPages.home.description,
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        {
+          url: `${siteUrl}/rss.xml`,
+          title: "Granite Blog RSS Feed - The Lumbini Exports",
+        },
+      ],
+    },
+  },
   ...buildSocialMetadata({
     title: seoPages.home.title,
     description: seoPages.home.description,

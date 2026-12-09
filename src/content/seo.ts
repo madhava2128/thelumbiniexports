@@ -10,6 +10,7 @@ export type StaticSeoPageKey =
   | "granite-comparison"
   | "infrastructure"
   | "infrastructure/quality-inspection"
+  | "blog"
   | "get-quote"
   | "terms"
   | "privacy"
@@ -78,6 +79,12 @@ const staticSeoPages: Record<StaticSeoPageKey, SeoPageEntry> = {
     description:
       "See how The Lumbini Exports stages blocks, calibrates thicknesses on 14-blade cutters, polishes slabs, and checks quality before dispatch.",
     path: "/infrastructure/quality-inspection",
+  },
+  blog: {
+    title: "Granite Blog & Technical Guides",
+    description:
+      "Technical granite guides from The Lumbini Exports in Hanamkonda, Telangana covering stone finishes, slab formats, and export quote preparation.",
+    path: "/blog",
   },
   "get-quote": {
     title: "Request a Granite Quote",

@@ -37,6 +37,7 @@
 - **Stone Detail**: `/collection/[slug]` (`Tan Brown Granite`, `Peacock Brown Granite`, `Royal Blue Granite`, `Safari Blue Granite`, `Honey Blue Granite`, `Lapotra Granite Finish`, `Flaming Granite Finish`)
 - **Our Infrastructure**: `/infrastructure`
 - **Quality & Inspection**: `/infrastructure/quality-inspection`
+- **Granite Blog**: `/blog` and `/blog/[slug]` (MDX articles in `content/blog/`, RSS feed at `/blog/rss.xml`)
 - **Request a Quote**: `/get-quote`
 - **Terms & Conditions**: `/terms`
 - **Privacy Policy**: `/privacy`
@@ -118,14 +119,14 @@
 
 ## Out of Scope
 - Ongoing post-launch SEO campaigns (Search Console submissions, off-page link building, backlink acquisition).
-- CMS, blog, multi-language internationalisation.
+- External CMS, multi-language internationalisation.
 
 
 ---
 
 ## Engineering Rules
 - **Server Components by Default**: Add `"use client"` only where interactivity is required (menu, quote options, interactive form).
-- **External Content**: Content originates in `src/content/`, never hard-coded inside components.
+- **External Content**: Structured data originates in `src/content/` and blog articles originate in `content/blog/` (MDX), never hard-coded inside components.
 - **Standards & A11y**: Semantic HTML, one `<h1>` per page, keyboard accessible, visible focus states, respects `prefers-reduced-motion`.
 - **Responsive / Mobile-First**: Tested across 360px, 390px, 768px, 1024px, and 1440px viewports.
 - **Images**: Rendered exclusively via the shared `SiteImage` component.

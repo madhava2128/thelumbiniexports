@@ -12,6 +12,7 @@ import {
   publicRoutes,
   toAbsoluteUrl,
 } from "@/lib/routes";
+import type { BlogPost } from "@/lib/blog";
 
 export interface ShareImageSpec {
   url: string;
@@ -97,6 +98,10 @@ export interface CustomMetadataInput {
   pageKeyForOgImage?: string;
   ogImageAlt?: string;
   robots?: Metadata["robots"];
+  openGraphType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
 }
 
 /**
@@ -107,32 +112,57 @@ export function buildSocialMetadata({
   description,
   url,
   image = DEFAULT_OG_IMAGE,
+  openGraphType = "website",
+  publishedTime,
+  modifiedTime,
+  authors,
 }: {
   title: string;
   description: string;
   url: string;
   image?: ShareImageSpec;
+  openGraphType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
 }): Pick<Metadata, "openGraph" | "twitter"> {
   const twitterHandle = getTwitterHandle();
+  const ogImages = [
+    {
+      url: image.url,
+      width: image.width,
+      height: image.height,
+      type: image.type,
+      alt: image.alt,
+    },
+  ];
+
+  const openGraph: Metadata["openGraph"] =
+    openGraphType === "article"
+      ? {
+          type: "article",
+          locale: "en_IN",
+          siteName: SITE_BRAND_NAME,
+          title,
+          description,
+          url,
+          images: ogImages,
+          ...(publishedTime ? { publishedTime } : {}),
+          ...(modifiedTime ? { modifiedTime } : {}),
+          ...(authors && authors.length > 0 ? { authors } : {}),
+        }
+      : {
+          type: "website",
+          locale: "en_IN",
+          siteName: SITE_BRAND_NAME,
+          title,
+          description,
+          url,
+          images: ogImages,
+        };
 
   return {
-    openGraph: {
-      type: "website",
-      locale: "en_IN",
-      siteName: SITE_BRAND_NAME,
-      title,
-      description,
-      url,
-      images: [
-        {
-          url: image.url,
-          width: image.width,
-          height: image.height,
-          type: image.type,
-          alt: image.alt,
-        },
-      ],
-    },
+    openGraph,
     twitter: {
       card: "summary_large_image",
       title,
@@ -151,7 +181,7 @@ export function buildSocialMetadata({
 }
 
 /**
- * Builds complete Next.js Metadata for non-registry pages (e.g. `/verify`, `/verify/[credentialId]`)
+ * Builds complete Next.js Metadata for non-registry pages (e.g. `/verify`, `/verify/[credentialId]`, `/blog/[slug]`)
  * with complete Open Graph and Twitter metadata matching page title/description/canonical.
  */
 export function buildCustomMetadata({
@@ -164,6 +194,10 @@ export function buildCustomMetadata({
   pageKeyForOgImage = "default",
   ogImageAlt,
   robots,
+  openGraphType = "website",
+  publishedTime,
+  modifiedTime,
+  authors,
 }: CustomMetadataInput): Metadata {
   const baseUrl = getProductionWwwHost();
   const resolvedFullTitle =
@@ -183,17 +217,57 @@ export function buildCustomMetadata({
       description,
       url: resolvedOgUrl,
       image: shareImage,
+      openGraphType,
+      publishedTime,
+      modifiedTime,
+      authors,
     }),
-    ...(canonicalUrl ? { alternates: { canonical: canonicalUrl } } : {}),
+    alternates: {
+      ...(canonicalUrl ? { canonical: canonicalUrl } : {}),
+      types: {
+        "application/rss+xml": [
+          {
+            url: `${baseUrl}/rss.xml`,
+            title: `Granite Blog RSS Feed - ${SITE_BRAND_NAME}`,
+          },
+        ],
+      },
+    },
     ...(robots ? { robots } : {}),
   };
+}
+
+/**
+ * Builds complete Next.js Metadata for a published Granite Blog article page.
+ */
+export function buildBlogPostMetadata(post: BlogPost): Metadata {
+  const baseUrl = getProductionWwwHost();
+  const canonicalUrl = toAbsoluteUrl(`/blog/${post.slug}`, baseUrl);
+  const fullTitle = `${post.title} | ${SITE_BRAND_NAME}`;
+
+  return buildCustomMetadata({
+    title: post.title,
+    description: post.description,
+    fullTitle,
+    canonicalUrl,
+    ogUrl: canonicalUrl,
+    pageKeyForOgImage: `blog-${post.slug}`,
+    ogImageAlt: post.coverAlt,
+    openGraphType: "article",
+    publishedTime: `${post.publishedAt}T00:00:00.000Z`,
+    ...(post.updatedAt ? { modifiedTime: `${post.updatedAt}T00:00:00.000Z` } : {}),
+    authors: [SITE_BRAND_NAME],
+  });
 }
 
 /**
  * Builds consistent Next.js Metadata for any route from `src/content/seo.ts`
  * and `src/lib/routes.ts`, emitting complete Open Graph and Twitter card tags.
  */
-export function buildMetadata(pageKey: SeoPageKey): Metadata {
+export function buildMetadata(
+  pageKey: SeoPageKey,
+  robotsOverride?: Metadata["robots"]
+): Metadata {
   const entry = seoPages[pageKey];
   if (!entry) {
     throw new Error(`Unknown SEO page key: "${pageKey}"`);
@@ -219,7 +293,7 @@ export function buildMetadata(pageKey: SeoPageKey): Metadata {
     ogUrl: canonicalUrl ?? baseUrl,
     pageKeyForOgImage: pageKey,
     ogImageAlt: entry.ogImageAlt,
-    robots: entry.isNotFound ? { index: false, follow: true } : undefined,
+    robots: robotsOverride ?? (entry.isNotFound ? { index: false, follow: true } : undefined),
   });
 }
 

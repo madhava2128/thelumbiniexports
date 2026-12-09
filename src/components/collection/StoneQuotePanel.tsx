@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
 import { type StoneItem } from "@/content/stones";
 import {
   finishOptions,

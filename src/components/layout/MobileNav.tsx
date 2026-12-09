@@ -4,7 +4,8 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { headerNav } from "@/content/nav";
 import { siteConfig } from "@/content/site";
-import { Logo, Button } from "@/components/ui";
+import { Logo } from "@/components/ui/Logo";
+import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 export interface MobileNavProps {

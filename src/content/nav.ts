@@ -17,6 +17,7 @@ export const headerNav: NavItem[] = [
   { label: "About Us", href: "/company" },
   { label: "Granite Collection", href: "/collection" },
   { label: "Our Infrastructure", href: "/infrastructure" },
+  { label: "Granite Blog", href: "/blog" },
   { label: "Request a Quote", href: "/get-quote", isCta: true },
 ];
 
@@ -26,6 +27,7 @@ export const footerNav = {
     { label: "Our Granite Unit", href: "/company" },
     { label: "Stone Varieties", href: "/collection" },
     { label: "Plant & Machinery", href: "/infrastructure" },
+    { label: "Granite Blog Guides", href: "/blog" },
     { label: "Request a granite quote", href: "/get-quote" },
   ],
   collectionLinks: stones.map((stone) => ({

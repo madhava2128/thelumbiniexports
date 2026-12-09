@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { Container, Section, Heading, Eyebrow, Button } from "@/components/ui";
+import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
+import { Heading } from "@/components/ui/Heading";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Button } from "@/components/ui/Button";
 
 export default function ErrorBoundary({
   error,

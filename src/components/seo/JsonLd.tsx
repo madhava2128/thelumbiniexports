@@ -2,6 +2,7 @@ import React from "react";
 import { siteConfig, socialLinks } from "@/content/site";
 import { imageSlots } from "@/content/images";
 import { type StoneItem } from "@/content/stones";
+import type { BlogPost } from "@/lib/blog";
 import { getProductionWwwHost, toAbsoluteUrl, type BreadcrumbItem } from "@/lib/routes";
 import { stripStrongMarkers } from "@/lib/text";
 
@@ -34,6 +35,7 @@ export function getHomeJsonLd() {
   const organization = {
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
+    "@id": `${baseUrl}/#organization`,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: baseUrl,
@@ -191,6 +193,60 @@ export function getStoneProductJsonLd(stone: StoneItem) {
       "@type": "Organization",
       name: siteConfig.name,
       url: baseUrl,
+    },
+  };
+}
+
+/**
+ * Generates Blog + ItemList structured data for `/blog`.
+ */
+export function getBlogListJsonLd(posts: BlogPost[]) {
+  const baseUrl = getProductionWwwHost();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Granite Blog",
+    url: toAbsoluteUrl("/blog", baseUrl),
+    publisher: {
+      "@id": `${baseUrl}/#organization`,
+    },
+    ...(posts.length > 0
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: posts.map((post, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: post.title,
+              url: toAbsoluteUrl(`/blog/${post.slug}`, baseUrl),
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+/**
+ * Generates BlogPosting structured data for a published Granite Blog article.
+ * References the existing Organization node by `@id`; emits only properties visible on the page.
+ */
+export function getBlogPostingJsonLd(post: BlogPost) {
+  const baseUrl = getProductionWwwHost();
+  const articleUrl = toAbsoluteUrl(`/blog/${post.slug}`, baseUrl);
+  const slot = imageSlots[post.coverImage];
+  const imageUrl = slot?.src ? toAbsoluteUrl(slot.src, baseUrl) : undefined;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.publishedAt,
+    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+    mainEntityOfPage: articleUrl,
+    ...(imageUrl ? { image: imageUrl } : {}),
+    publisher: {
+      "@id": `${baseUrl}/#organization`,
     },
   };
 }

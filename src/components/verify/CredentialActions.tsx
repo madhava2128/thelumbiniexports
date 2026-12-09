@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { Copy, Check, Download } from "@/components/icons";
-import { Heading, Button } from "@/components/ui";
+import { Heading } from "@/components/ui/Heading";
+import { Button } from "@/components/ui/Button";
 import { CredentialRecord } from "@/lib/credential-types";
 
 interface CredentialActionsProps {

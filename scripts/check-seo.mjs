@@ -1754,7 +1754,8 @@ async function runLinksSection() {
     const inboundMain = inboundMainSources.get(sitemapPath)?.size || 0;
     const anchors = [...(anchorsByDest.get(sitemapPath) || [])];
     const isLegal = sitemapPath === "/terms" || sitemapPath === "/privacy";
-    const minInbound = isLegal ? 2 : 3;
+    const isBlogArticle = sitemapPath.startsWith("/blog/");
+    const minInbound = isLegal || isBlogArticle ? 2 : 3;
 
     const routeErrors = [];
     if (!info) {
@@ -2163,8 +2164,12 @@ async function runSocialSection() {
     if (values["og:locale"] && values["og:locale"] !== "en_IN") {
       routeFailures.push(`og:locale="${values["og:locale"]}" !== "en_IN"`);
     }
-    if (values["og:type"] && values["og:type"] !== "website") {
-      routeFailures.push(`og:type="${values["og:type"]}" !== "website"`);
+    const expectedOgType =
+      spec.path.startsWith("/blog/") && !spec.path.startsWith("/blog/page/")
+        ? "article"
+        : "website";
+    if (values["og:type"] && values["og:type"] !== expectedOgType) {
+      routeFailures.push(`og:type="${values["og:type"]}" !== "${expectedOgType}"`);
     }
 
     const expectedOgUrl = spec.is404 ? baseUrl : canonical;

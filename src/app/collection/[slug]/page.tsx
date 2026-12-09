@@ -27,6 +27,7 @@ import {
   getStoneProductJsonLd,
 } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
+import { getRelatedPublishedPostsForStone } from "@/lib/blog";
 
 interface StoneDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -61,6 +62,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
 
   // Filter out current stone for "Other Stones" row
   const otherStones = stones.filter((s) => s.slug !== stone.slug);
+  const relatedBlogPosts = getRelatedPublishedPostsForStone(stone.slug);
   const stoneHeading =
     stone.category === "Finish"
       ? `${stone.name} Granite Finish`
@@ -208,6 +210,42 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
           </div>
         </Container>
       </Section>
+
+      {/* 2. Optional Related Blog Articles (shown only when >= 1 published article references this stone) */}
+      {relatedBlogPosts.length > 0 && (
+        <Section background="ivory" spacing="default" className="border-t border-stone/20">
+          <Container>
+            <div className="max-w-4xl space-y-5">
+              <div className="space-y-1">
+                <Eyebrow accent="gold" withLine>
+                  Technical Reading
+                </Eyebrow>
+                <Heading variant="section" as="h2" className="text-obsidian">
+                  Related Articles on {stone.name}
+                </Heading>
+              </div>
+              <ul className="space-y-3">
+                {relatedBlogPosts.map((article) => (
+                  <li
+                    key={article.slug}
+                    className="blog-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="space-y-1">
+                      <Link
+                        href={`/blog/${article.slug}`}
+                        className="font-serif text-xl font-semibold text-obsidian hover:text-gold-hover underline decoration-gold/40 underline-offset-4 transition-colors"
+                      >
+                        {article.title}
+                      </Link>
+                      <p className="text-sm text-stone-grey-text">{article.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* 2. "Other Stones" in Our Collection */}
       <Section background="ivory" spacing="default" className="border-t border-stone/20 bg-ivory/50">

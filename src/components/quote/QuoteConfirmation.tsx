@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Check } from "@/components/icons";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
 import { type QuoteFormInput } from "@/lib/quote-schema";
 import { getQuoteSummaryView } from "./quote-summary";
 

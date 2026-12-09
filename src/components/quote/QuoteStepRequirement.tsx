@@ -2,7 +2,8 @@
 
 import React from "react";
 import { Check, Info, Lock } from "@/components/icons";
-import { SiteImage, StrongText } from "@/components/ui";
+import { SiteImage } from "@/components/ui/SiteImage";
+import { StrongText } from "@/components/ui/StrongText";
 import { stones, type StoneItem } from "@/content/stones";
 import {
   finishOptions,

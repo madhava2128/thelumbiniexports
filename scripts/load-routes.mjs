@@ -30,6 +30,7 @@ function loadTsModule(filePath, cache = new Map()) {
 
   const mod = new Module(absPath);
   mod.filename = absPath;
+  mod.paths = Module._nodeModulePaths(path.dirname(absPath));
   cache.set(absPath, mod);
 
   const origRequire = mod.require.bind(mod);
@@ -70,4 +71,8 @@ export function loadRoutesModule() {
 
 export function loadRobotsModule() {
   return loadTsModule(path.join(projectRoot, "src", "app", "robots.ts"));
+}
+
+export function loadBlogModule() {
+  return loadTsModule(path.join(projectRoot, "src", "lib", "blog.ts"));
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { SiteImage } from "@/components/ui";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { type ImageSlotKey } from "@/content/images";
 import { cn } from "@/lib/utils";
 

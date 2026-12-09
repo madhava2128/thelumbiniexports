@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Heading } from "@/components/ui";
+import { Heading } from "@/components/ui/Heading";
 import { StoneCard, type StoneCardItem } from "./StoneCard";
 import { cn } from "@/lib/utils";
 

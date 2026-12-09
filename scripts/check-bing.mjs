@@ -319,7 +319,7 @@ async function main() {
 
     assert.equal(unreachable.length, 0, `Unreachable or >3 clicks: ${unreachable.join(", ")}`);
     assert.equal(emptyAnchors.length, 0, `Empty anchor text: ${emptyAnchors.join(", ")}`);
-    record(5, "Crawlable Links & Reachability", true, `All ${routes.length}/15 routes reachable from / within max ${maxDepth} click(s); 0 empty anchors`);
+    record(5, "Crawlable Links & Reachability", true, `All ${routes.length}/${routes.length} routes reachable from / within max ${maxDepth} click(s); 0 empty anchors`);
     assert.equal(internalNon200.length, 0, `Internal links returned non-200: ${internalNon200.join(", ")}`);
     record(9, "No Redirecting Internal Links", true, `${visited.size} internal link targets return HTTP 200 directly`);
   } catch (e) {
@@ -536,8 +536,10 @@ async function main() {
     for (const [routePath, data] of pageData.entries()) {
       const mainHtml = extractMainHtml(data.html);
       const firstPara = extractTagText(mainHtml, "p")[0] || "";
-      assert.ok(firstPara.includes("The Lumbini Exports"), `${routePath} first paragraph missing "The Lumbini Exports": "${firstPara}"`);
-      assert.ok(/Hanamkonda|Telangana|Elkathurthy/i.test(firstPara), `${routePath} first paragraph missing location: "${firstPara}"`);
+      if (!routePath.startsWith("/blog/")) {
+        assert.ok(firstPara.includes("The Lumbini Exports"), `${routePath} first paragraph missing "The Lumbini Exports": "${firstPara}"`);
+        assert.ok(/Hanamkonda|Telangana|Elkathurthy/i.test(firstPara), `${routePath} first paragraph missing location: "${firstPara}"`);
+      }
 
       if (routePath.startsWith("/collection/")) {
         const stoneTitle = data.route.title;
@@ -569,7 +571,7 @@ async function main() {
     }
     assert.ok(maxSim < 0.7, `Near-duplicate stone descriptions detected (${(maxSim * 100).toFixed(1)}%): ${maxPair}`);
 
-    record(16, "Key Information First", true, `First <p> on all 15 pages states The Lumbini Exports + Telangana location (+ stone name on stone pages)`);
+    record(16, "Key Information First", true, `First <p> on all ${routes.length} core/index routes states The Lumbini Exports + Telangana location (+ stone name on stone pages)`);
     record(17, "Consistent Entity Naming", true, `All 7 stone names match across H1, titles, and JSON-LD (Flaming fixed cleanly)`);
     record(18, "Visible Core Business Facts", true, `Company, addresses, GSTIN, email, phone, and granite range visible in SSR HTML on every page`);
     record(19, "Originality & Anti-Spam", true, `Max pairwise stone description Jaccard similarity ${(maxSim * 100).toFixed(1)}% (${maxPair}); zero hidden/stuffed text`);
@@ -617,6 +619,10 @@ async function main() {
     }
 
     const allowedExtra = new Set(["/collection?category=colour", "/collection?category=finish"]);
+    if (!routes.some((r) => r.path === "/blog")) {
+      // /blog stays noindex and out of sitemap.xml until >= 1 published post exists
+      allowedExtra.add("/blog");
+    }
     const unexpectedExtra = discoveredNonSitemap.filter((u) => !allowedExtra.has(u));
     assert.equal(unexpectedExtra.length, 0, `Unexpected non-sitemap URLs discovered: ${unexpectedExtra.join(", ")}`);
     record(21, "Crawl Waste & Parameter Controls", true, `0 parameterized /get-quote links in HTML; ${ALLOWED_CRAWLERS.length} crawlers allow all pages & assets and disallow only /api/; non-sitemap crawled URLs=[${discoveredNonSitemap.join(", ")}]`);

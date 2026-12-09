@@ -3,7 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Container, Button, Logo } from "@/components/ui";
+import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import { Logo } from "@/components/ui/Logo";
 import { headerNav } from "@/content/nav";
 import { MobileNav } from "./MobileNav";
 import { cn } from "@/lib/utils";
@@ -61,7 +63,7 @@ export function Header() {
             {/* Desktop Navigation Links */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden lg:flex items-center gap-8"
+              className="hidden lg:flex items-center gap-6 xl:gap-8"
             >
               {navLinks.map((item) => {
                 const isActive =

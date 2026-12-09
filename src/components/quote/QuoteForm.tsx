@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Loader2 } from "@/components/icons";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
 import { stones, type StoneItem } from "@/content/stones";
 import {
   finishOptions,

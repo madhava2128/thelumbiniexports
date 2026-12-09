@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { PRODUCTION_WWW_HOST, isProductionEnvironment } from "@/lib/routes";
+import {
+  PRODUCTION_WWW_HOST,
+  isProductionEnvironment,
+} from "@/lib/site-url";
 
 const INDEX_FILE_PATTERN = /^\/index(\.(html?|php))?$/i;
 const INDEXNOW_KEY_PATH_PATTERN = /^\/([0-9a-f]{32})\.txt$/i;

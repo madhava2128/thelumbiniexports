@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { Container } from "@/components/ui";
+import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 import { type InfrastructureSection } from "@/content/infrastructure";
 

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { Heading, SiteImage } from "@/components/ui";
+import { Heading } from "@/components/ui/Heading";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { type StoneCategory } from "@/content/stones";
 import { type ImageSlotKey } from "@/content/images";
 
