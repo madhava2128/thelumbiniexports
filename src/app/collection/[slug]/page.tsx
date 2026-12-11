@@ -143,6 +143,20 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                         Flaming Granite Finish
                       </Link>
                       .
+                      {(stone.slug === "tan-brown" ||
+                        stone.slug === "royal-blue" ||
+                        stone.slug === "honey-blue") && (
+                        <>
+                          {" "}Read our{" "}
+                          <Link
+                            href="/blog/indian-granite-colours-finishes-applications"
+                            className="link-inline"
+                          >
+                            Indian granite colours and finishes guide
+                          </Link>
+                          .
+                        </>
+                      )}
                     </p>
                   ) : (
                     <p className="text-sm sm:text-base text-stone-grey-text">

@@ -22,6 +22,7 @@ export interface BlogHeading {
  */
 export interface BlogPost {
   title: string;
+  seoTitle?: string;
   slug: string;
   description: string;
   answerBlock: string;
@@ -161,6 +162,15 @@ function buildFrontmatterSchema(expectedSlug: string, fileName: string) {
         .trim()
         .min(18, "must be at least 18 characters")
         .max(45, 'must be <= 45 characters so "<title> | The Lumbini Exports" stays within ~60 chars'),
+      seoTitle: z
+        .string()
+        .trim()
+        .min(18, "must be at least 18 characters")
+        .max(60, 'must be <= 60 characters including " | The Lumbini Exports"')
+        .refine((val) => val.endsWith(" | The Lumbini Exports"), {
+          message: 'must include " | The Lumbini Exports" suffix and stay <= 60 characters total',
+        })
+        .optional(),
       slug: z
         .string()
         .trim()
@@ -482,6 +492,7 @@ export function parseBlogSourceFile(
 
   const post: BlogPost = {
     title: data.title,
+    ...(data.seoTitle ? { seoTitle: data.seoTitle } : {}),
     slug: data.slug,
     description: data.description,
     answerBlock: data.answerBlock,

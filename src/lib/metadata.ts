@@ -243,12 +243,13 @@ export function buildCustomMetadata({
 export function buildBlogPostMetadata(post: BlogPost): Metadata {
   const baseUrl = getProductionWwwHost();
   const canonicalUrl = toAbsoluteUrl(`/blog/${post.slug}`, baseUrl);
-  const fullTitle = `${post.title} | ${SITE_BRAND_NAME}`;
+  const fullTitle = post.seoTitle || `${post.title} | ${SITE_BRAND_NAME}`;
 
   return buildCustomMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.description,
     fullTitle,
+    isAbsoluteTitle: Boolean(post.seoTitle),
     canonicalUrl,
     ogUrl: canonicalUrl,
     pageKeyForOgImage: `blog-${post.slug}`,

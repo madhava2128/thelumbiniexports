@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 export interface PostTableProps {
   caption: string;
@@ -40,6 +41,47 @@ function parseRows(input: string[][] | string | undefined): string[][] {
     }
   }
   return [];
+}
+
+function renderCellContent(cell: string): React.ReactNode {
+  const linkRe = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = linkRe.exec(cell)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(cell.slice(lastIndex, match.index));
+    }
+    const label = match[1];
+    const href = match[2];
+    if (href.startsWith("/")) {
+      parts.push(
+        <Link key={`${match.index}-${href}`} href={href} className="link-inline">
+          {label}
+        </Link>
+      );
+    } else {
+      parts.push(
+        <a
+          key={`${match.index}-${href}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link-inline"
+        >
+          {label}
+        </a>
+      );
+    }
+    lastIndex = linkRe.lastIndex;
+  }
+
+  if (parts.length === 0) return cell;
+  if (lastIndex < cell.length) {
+    parts.push(cell.slice(lastIndex));
+  }
+  return parts;
 }
 
 /**
@@ -84,14 +126,14 @@ export function PostTable({ caption, headers, rows, children }: PostTableProps) 
                           scope="row"
                           className="px-4 py-3 font-medium text-obsidian align-top"
                         >
-                          {cell}
+                          {renderCellContent(cell)}
                         </th>
                       ) : (
                         <td
                           key={`${rowIndex}-${cellIndex}`}
                           className="px-4 py-3 text-stone-grey-text align-top"
                         >
-                          {cell}
+                          {renderCellContent(cell)}
                         </td>
                       )
                     )}

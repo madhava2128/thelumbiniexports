@@ -32,6 +32,24 @@ const mdxComponents = {
   PostTable,
   RelatedLinks,
   SiteImage,
+  a: ({ href, children, ...props }: React.ComponentPropsWithoutRef<"a">) => {
+    const isExternal =
+      typeof href === "string" &&
+      /^https?:\/\//i.test(href) &&
+      !href.startsWith("https://www.thelumbiniexports.in");
+    if (isExternal) {
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+          {children}
+        </a>
+      );
+    }
+    return (
+      <a href={href} {...props}>
+        {children}
+      </a>
+    );
+  },
 };
 
 export async function generateStaticParams() {
@@ -85,7 +103,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <Breadcrumbs path={`/blog/${post.slug}`} variant="onLight" />
 
               {/* 2. H1 (plain text) */}
-              <header className="max-w-[68ch] space-y-4">
+              <div className="max-w-[68ch] space-y-4">
                 <Heading variant="display" as="h1" className="text-obsidian leading-tight">
                   {post.title}
                 </Heading>
@@ -101,7 +119,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     readingTimeText={post.readingTimeText}
                   />
                 </div>
-              </header>
+              </div>
 
               {/* 4. AnswerBlock (ivory-darker tint, gold left border, single paragraph before first H2) */}
               <div className="max-w-[68ch]">
