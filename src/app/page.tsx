@@ -5,6 +5,7 @@ import {
   HomeFeaturedStones,
   HomeAboutTeaser,
   HomeHowWeWork,
+  HomeRegistrationsStrip,
   HomeClosingCta,
   FaqSection,
 } from "@/components/sections";
@@ -34,6 +35,9 @@ export default function HomePage() {
 
       {/* 5. How We Work (Process strip linking to Machines, Facilities, Delivery) */}
       <HomeHowWeWork />
+
+      {/* 5a. Registrations Strip (hidden automatically if 0 publishable certificates) */}
+      <HomeRegistrationsStrip />
 
       {/* 5b. Frequently Asked Questions */}
       <FaqSection faq={homeFaqs} background="ivory" />

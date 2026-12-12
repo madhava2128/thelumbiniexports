@@ -2,6 +2,7 @@ import { headerNav, footerNav } from "@/content/nav";
 import { stones, type StoneItem } from "@/content/stones";
 import { pageLastUpdated, DEFAULT_LAST_UPDATED } from "@/content/site";
 import { imageSlots } from "@/content/images";
+import { WARANGAL_PROXIMITY_LABEL } from "@/content/landing-pages";
 
 export type RouteGroup =
   | "Main"
@@ -103,6 +104,32 @@ export function getCorePublicRoutes(): PublicRoute[] {
   if (!insertedStones) {
     orderedRoutes.push(comparisonRoute, ...colourStoneRoutes, ...finishStoneRoutes);
   }
+
+  orderedRoutes.push(
+    {
+      path: "/granite-exporter-telangana",
+      title: "Granite Exporter in Telangana",
+      parent: "/",
+      group: "Main",
+      lastModified:
+        pageLastUpdated["/granite-exporter-telangana"] || DEFAULT_LAST_UPDATED,
+    },
+    {
+      path: "/granite-manufacturers-warangal",
+      title: `Granite Manufacturers ${WARANGAL_PROXIMITY_LABEL}`,
+      parent: "/",
+      group: "Main",
+      lastModified:
+        pageLastUpdated["/granite-manufacturers-warangal"] || DEFAULT_LAST_UPDATED,
+    },
+    {
+      path: "/certifications",
+      title: "Certifications",
+      parent: "/",
+      group: "Main",
+      lastModified: pageLastUpdated["/certifications"] || DEFAULT_LAST_UPDATED,
+    }
+  );
 
   orderedRoutes.push(...legalRoutes);
   return orderedRoutes;

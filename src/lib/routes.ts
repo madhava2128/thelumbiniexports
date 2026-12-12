@@ -1,4 +1,5 @@
 import { getPublishedBlogPosts } from "@/lib/blog";
+import { getPublishableCertificates } from "@/lib/certificates";
 import { imageSlots } from "@/content/images";
 import {
   getCorePublicRoutes,
@@ -39,6 +40,7 @@ export {
 export function getPublicRoutes(): PublicRoute[] {
   const coreRoutes = getCorePublicRoutes();
   const publishedPosts = getPublishedBlogPosts();
+  const publishableCertificates = getPublishableCertificates();
 
   const latestBlogDate = publishedPosts.reduce<string | undefined>(
     (latest, post) => {
@@ -70,6 +72,11 @@ export function getPublicRoutes(): PublicRoute[] {
           lastModified: latestBlogDate || route.lastModified,
         });
         orderedRoutes.push(...blogArticleRoutes);
+      }
+    } else if (route.path === "/certifications") {
+      // Keep `/certifications` out of `sitemap.xml` while noindex (0 publishable certificates)
+      if (publishableCertificates.length > 0) {
+        orderedRoutes.push(route);
       }
     } else {
       orderedRoutes.push(route);

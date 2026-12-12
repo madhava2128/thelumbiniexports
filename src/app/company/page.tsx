@@ -15,6 +15,7 @@ import { companyFaqs } from "@/content/faqs";
 import { FaqSection } from "@/components/sections";
 import { siteConfig } from "@/content/site";
 import { stones } from "@/content/stones";
+import { getPublishableCertificates } from "@/lib/certificates";
 import { JsonLd, getCompanyLocalBusinessJsonLd } from "@/components/seo/JsonLd";
 
 import { buildMetadata } from "@/lib/metadata";
@@ -106,6 +107,14 @@ export default function CompanyPage() {
                   <Link href="/collection" className="link-inline">
                     Granite Collection
                   </Link>
+                  {getPublishableCertificates().length > 0 ? (
+                    <>
+                      , view our{" "}
+                      <Link href="/certifications" className="link-inline">
+                        company registrations and certificates
+                      </Link>
+                    </>
+                  ) : null}
                   , or{" "}
                   <Link href="/get-quote" className="link-inline">
                     Request a Quote

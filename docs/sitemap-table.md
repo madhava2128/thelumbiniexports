@@ -1,6 +1,6 @@
 # Website Route & Sitemap Table
 
-Generated directly from `src/lib/routes.ts` (17 public pages).
+Generated directly from `src/lib/routes.ts` (19 public pages).
 
 | # | URL Path | Page Name | Group |
 |---|---|---|---|
@@ -18,6 +18,8 @@ Generated directly from `src/lib/routes.ts` (17 public pages).
 | 12 | `/infrastructure` | Our Infrastructure | Main |
 | 13 | `/infrastructure/quality-inspection` | Quality & Inspection | Main |
 | 14 | `/get-quote` | Request a Quote | Main |
-| 15 | `/terms` | Terms & Conditions | Legal |
-| 16 | `/privacy` | Privacy Policy | Legal |
-| 17 | `/site-map` | Site Map | Legal |
+| 15 | `/granite-exporter-telangana` | Granite Exporter in Telangana | Main |
+| 16 | `/granite-manufacturers-warangal` | Granite Manufacturers near Warangal | Main |
+| 17 | `/terms` | Terms & Conditions | Legal |
+| 18 | `/privacy` | Privacy Policy | Legal |
+| 19 | `/site-map` | Site Map | Legal |

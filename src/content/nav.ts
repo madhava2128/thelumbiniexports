@@ -1,4 +1,5 @@
 import { stones } from "./stones";
+import { getPublishableCertificates } from "@/lib/certificates";
 
 /**
  * Navigation structure for The Lumbini Exports.
@@ -27,7 +28,12 @@ export const footerNav = {
     { label: "Our Granite Unit", href: "/company" },
     { label: "Stone Varieties", href: "/collection" },
     { label: "Plant & Machinery", href: "/infrastructure" },
+    { label: "Granite Exporter Telangana", href: "/granite-exporter-telangana" },
+    { label: "Granite Manufacturers Warangal", href: "/granite-manufacturers-warangal" },
     { label: "Granite Blog Guides", href: "/blog" },
+    ...(getPublishableCertificates().length > 0
+      ? [{ label: "Certifications", href: "/certifications" }]
+      : []),
     { label: "Request a granite quote", href: "/get-quote" },
   ],
   collectionLinks: stones.map((stone) => ({

@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { Container, Section, Heading, Eyebrow, Button, SiteImage, StrongText } from "@/components/ui";
 import { homeContent } from "@/content/home";
+import { WARANGAL_PROXIMITY_LABEL } from "@/content/landing-pages";
 
 export function HomeAboutTeaser() {
   const { aboutTeaser } = homeContent;
@@ -24,6 +26,17 @@ export function HomeAboutTeaser() {
                   <StrongText text={paragraph} />
                 </p>
               ))}
+              <p className="text-sm sm:text-base text-ivory/80">
+                Learn more on our{" "}
+                <Link href="/granite-exporter-telangana" className="link-inline-dark">
+                  Granite Exporter in Telangana
+                </Link>{" "}
+                and{" "}
+                <Link href="/granite-manufacturers-warangal" className="link-inline-dark">
+                  Granite Manufacturers {WARANGAL_PROXIMITY_LABEL}
+                </Link>{" "}
+                pages.
+              </p>
             </div>
 
             <div className="pt-2">

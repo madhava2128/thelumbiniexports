@@ -76,3 +76,7 @@ export function loadRobotsModule() {
 export function loadBlogModule() {
   return loadTsModule(path.join(projectRoot, "src", "lib", "blog.ts"));
 }
+
+export function loadCertificatesModule() {
+  return loadTsModule(path.join(projectRoot, "src", "lib", "certificates.ts"));
+}

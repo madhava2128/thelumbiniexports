@@ -1,4 +1,5 @@
 import { stones } from "./stones";
+import { WARANGAL_PROXIMITY_LABEL } from "./landing-pages";
 
 export const SITE_BRAND_NAME = "The Lumbini Exports";
 export const TITLE_TEMPLATE = `%s | ${SITE_BRAND_NAME}`;
@@ -10,7 +11,10 @@ export type StaticSeoPageKey =
   | "granite-comparison"
   | "infrastructure"
   | "infrastructure/quality-inspection"
+  | "granite-exporter-telangana"
+  | "granite-manufacturers-warangal"
   | "blog"
+  | "certifications"
   | "get-quote"
   | "terms"
   | "privacy"
@@ -80,11 +84,33 @@ const staticSeoPages: Record<StaticSeoPageKey, SeoPageEntry> = {
       "See how The Lumbini Exports stages blocks, calibrates thicknesses on 14-blade cutters, polishes slabs, and checks quality before dispatch.",
     path: "/infrastructure/quality-inspection",
   },
+  "granite-exporter-telangana": {
+    title: "Granite Exporter Telangana Unit | The Lumbini Exports",
+    description:
+      "The Lumbini Exports cuts, polishes and exports granite from Elkathurthy, Hanamkonda district, Telangana. Explore 7 varieties and request a quote.",
+    path: "/granite-exporter-telangana",
+    isAbsoluteTitle: true,
+    ogImageAlt: "Granite Exporter in Telangana - The Lumbini Exports",
+  },
+  "granite-manufacturers-warangal": {
+    title: "Granite Manufacturers Warangal | The Lumbini Exports",
+    description:
+      `Granite cutting and polishing unit at Elkathurthy, Hanamkonda district, ${WARANGAL_PROXIMITY_LABEL}. See our finishes and infrastructure, then request a quote.`,
+    path: "/granite-manufacturers-warangal",
+    isAbsoluteTitle: true,
+    ogImageAlt: `Granite Manufacturers ${WARANGAL_PROXIMITY_LABEL} - The Lumbini Exports`,
+  },
   blog: {
     title: "Granite Blog & Technical Guides",
     description:
       "Technical granite guides from The Lumbini Exports in Hanamkonda, Telangana covering stone finishes, slab formats, and export quote preparation.",
     path: "/blog",
+  },
+  certifications: {
+    title: "Certifications and Registrations",
+    description:
+      "View the company registrations and certificates of The Lumbini Exports, including issuing authority and document details.",
+    path: "/certifications",
   },
   "get-quote": {
     title: "Request a Granite Quote",
