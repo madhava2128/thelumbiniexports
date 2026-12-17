@@ -80,3 +80,7 @@ export function loadBlogModule() {
 export function loadCertificatesModule() {
   return loadTsModule(path.join(projectRoot, "src", "lib", "certificates.ts"));
 }
+
+export function loadSiteModule() {
+  return loadTsModule(path.join(projectRoot, "src", "content", "site.ts"));
+}

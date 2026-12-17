@@ -13,6 +13,7 @@ import {
   toAbsoluteUrl,
 } from "@/lib/routes";
 import type { BlogPost } from "@/lib/blog";
+import { socials } from "@/content/site";
 
 export interface ShareImageSpec {
   url: string;
@@ -31,10 +32,10 @@ export const DEFAULT_OG_IMAGE: ShareImageSpec = {
 };
 
 /**
- * Returns the configured `@handle` from `NEXT_PUBLIC_TWITTER_HANDLE` or `undefined` when unset.
+ * Returns the configured company X `@handle` from `socials` in `src/content/site.ts`.
  */
 export function getTwitterHandle(): string | undefined {
-  const raw = process.env.NEXT_PUBLIC_TWITTER_HANDLE?.trim();
+  const raw = socials.find((item) => item.id === "x")?.handle?.trim();
   if (!raw) return undefined;
   return raw.startsWith("@") ? raw : `@${raw}`;
 }
@@ -173,9 +174,7 @@ export function buildSocialMetadata({
           alt: image.alt,
         },
       ],
-      ...(twitterHandle
-        ? { site: twitterHandle, creator: twitterHandle }
-        : {}),
+      ...(twitterHandle ? { site: twitterHandle } : {}),
     },
   };
 }

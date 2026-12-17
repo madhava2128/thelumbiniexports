@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { siteConfig } from "@/content/site";
+import { siteConfig, socials } from "@/content/site";
+import { XIcon, LinkedInIcon } from "@/components/icons";
 
 export function QuoteContactCard() {
   const directionsUrl =
@@ -141,6 +142,43 @@ export function QuoteContactCard() {
             <p className="font-sans text-stone-grey-text text-xs leading-relaxed mt-1">
               {siteConfig.addresses.registeredOffice.fullAddress}
             </p>
+          </div>
+
+          {/* Social & Business Profiles */}
+          <div className="pt-2 border-t border-stone/15">
+            <span className="block text-[11px] font-sans font-semibold text-stone-grey-text uppercase tracking-wider mb-2">
+              Follow us
+            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              {socials.map((item) =>
+                item.id === "justdial" ? (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="inline-flex min-h-11 items-center font-sans text-xs sm:text-sm font-medium text-obsidian hover:text-gold-hover underline decoration-gold/50 underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian"
+                  >
+                    The Lumbini Exports on Justdial
+                  </a>
+                ) : (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    aria-label={`The Lumbini Exports on ${item.label}`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xs border border-gold/50 bg-obsidian text-gold hover:border-gold hover:text-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian"
+                  >
+                    {item.id === "x" ? (
+                      <XIcon className="h-5 w-5" />
+                    ) : (
+                      <LinkedInIcon className="h-5 w-5" />
+                    )}
+                  </a>
+                )
+              )}
+            </div>
           </div>
         </div>
       </div>

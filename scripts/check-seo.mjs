@@ -5,7 +5,7 @@ import http from "node:http";
 import https from "node:https";
 import os from "node:os";
 import path from "node:path";
-import { loadRoutesModule } from "./load-routes.mjs";
+import { loadRoutesModule, loadSiteModule } from "./load-routes.mjs";
 
 const TEST_HOST = (process.env.TEST_HOST || "http://localhost:3000").replace(/\/+$/, "");
 
@@ -2061,17 +2061,14 @@ async function runSocialSection() {
     { path: "/verify/TLE-INT-2026-005", is404: false, skipCanonicalCheck: false },
   ];
 
-  const envTwitterRaw = process.env.NEXT_PUBLIC_TWITTER_HANDLE?.trim() || "";
-  const expectedTwitterHandle = envTwitterRaw
-    ? envTwitterRaw.startsWith("@")
-      ? envTwitterRaw
-      : `@${envTwitterRaw}`
-    : "";
+  const { socials = [] } = loadSiteModule();
+  const rawXHandle = socials.find((s) => s.id === "x")?.handle?.trim() || "@tle143";
+  const expectedTwitterHandle = rawXHandle.startsWith("@") ? rawXHandle : `@${rawXHandle}`;
 
   console.log("======================================================");
   console.log("SOCIAL METADATA VERIFICATION (Twitter Card + Complete Open Graph + Image JPEG 200)");
   console.log(`Server: ${TEST_HOST} | Canonical Host: ${baseUrl}`);
-  console.log(`Routes: ${routes.length} | NEXT_PUBLIC_TWITTER_HANDLE: ${expectedTwitterHandle || "(unset — twitter:site & twitter:creator omitted)"}`);
+  console.log(`Routes: ${routes.length} | Expected twitter:site: ${expectedTwitterHandle}`);
   console.log("======================================================\n");
 
   const imageCheckCache = new Map();
@@ -2211,16 +2208,8 @@ async function runSocialSection() {
     }
 
     const twitterSiteList = extractAllMetaValues(html, "twitter:site");
-    const twitterCreatorList = extractAllMetaValues(html, "twitter:creator");
-    if (expectedTwitterHandle) {
-      if (twitterSiteList[0] !== expectedTwitterHandle) {
-        routeFailures.push(`twitter:site="${twitterSiteList[0] || ""}" !== "${expectedTwitterHandle}"`);
-      }
-      if (twitterCreatorList[0] !== expectedTwitterHandle) {
-        routeFailures.push(`twitter:creator="${twitterCreatorList[0] || ""}" !== "${expectedTwitterHandle}"`);
-      }
-    } else if (twitterSiteList.length > 0 || twitterCreatorList.length > 0) {
-      routeFailures.push("twitter:site or twitter:creator emitted while NEXT_PUBLIC_TWITTER_HANDLE is unset");
+    if (twitterSiteList[0] !== expectedTwitterHandle) {
+      routeFailures.push(`twitter:site="${twitterSiteList[0] || ""}" !== "${expectedTwitterHandle}"`);
     }
 
     if (routeFailures.length > 0) {
@@ -2241,6 +2230,10 @@ async function runSocialSection() {
 }
 
 async function runSocialLinksSection() {
+  const { socials = [] } = loadSiteModule();
+  const expectedSocialUrls = socials.map((s) => s.url);
+  const expectedSameAsUrls = socials.filter((s) => s.includeInSameAs).map((s) => s.url);
+
   const knownSocialDomains = [
     "instagram.com",
     "linkedin.com",
@@ -2248,6 +2241,8 @@ async function runSocialLinksSection() {
     "x.com",
     "twitter.com",
     "youtube.com",
+    "jsdl.in",
+    "justdial.com",
     "maps.app.goo.gl",
     "google.com/maps",
     "g.page",
@@ -2257,18 +2252,36 @@ async function runSocialLinksSection() {
     knownSocialDomains.some((domain) => url.toLowerCase().includes(domain));
 
   console.log("======================================================");
-  console.log("SOCIAL LINKS & ORGANIZATION sameAs VERIFICATION (Home Page /)");
+  console.log("SOCIAL LINKS & ORGANIZATION sameAs VERIFICATION (/ and /get-quote)");
   console.log(`Server: ${TEST_HOST}`);
   console.log("======================================================\n");
 
-  const res = await fetch(`${TEST_HOST}/`, {
-    headers: { Accept: "text/html" },
-    redirect: "manual",
-  });
-  const rawHtml = await res.text();
+  const [homeRes, contactRes] = await Promise.all([
+    fetch(`${TEST_HOST}/`, { headers: { Accept: "text/html" }, redirect: "manual" }),
+    fetch(`${TEST_HOST}/get-quote`, { headers: { Accept: "text/html" }, redirect: "manual" }),
+  ]);
+  const rawHtml = await homeRes.text();
+  const contactHtml = await contactRes.text();
   const failuresList = [];
 
-  // 1. Check all anchors pointing to known social / Google Maps domains on /
+  // 0. Verify every social URL in site.ts is absolute https:// without tracking params
+  for (const s of socials) {
+    try {
+      const parsed = new URL(s.url);
+      if (parsed.protocol !== "https:") {
+        failuresList.push(`Social "${s.id}" URL "${s.url}" is not https://`);
+      }
+      for (const k of parsed.searchParams.keys()) {
+        if (/^(?:utm_|fbclid$|gclid$|mc_|avpt$|ref$|source$)/i.test(k)) {
+          failuresList.push(`Social "${s.id}" URL "${s.url}" contains tracking param "${k}"`);
+        }
+      }
+    } catch {
+      failuresList.push(`Social "${s.id}" URL "${s.url}" is not a valid absolute URL`);
+    }
+  }
+
+  // 1. Check all anchors pointing to known social domains on /
   const socialDomainAnchors = [];
   for (const m of rawHtml.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
     const attrs = m[1];
@@ -2298,7 +2311,7 @@ async function runSocialLinksSection() {
     failuresList.push("Home page raw HTML has zero links to known social domains");
   }
 
-  // 2. Check dedicated footer social links nav matches Organization.sameAs 1:1
+  // 2. Check dedicated footer social links nav contains all 3 socials with rel="me noopener noreferrer"
   const socialNavMatch = rawHtml.match(
     /<nav\b[^>]*aria-label=["']Social and business profiles["'][^>]*>([\s\S]*?)<\/nav>/i
   );
@@ -2308,24 +2321,59 @@ async function runSocialLinksSection() {
   } else {
     for (const m of socialNavMatch[1].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
       const attrs = m[1];
+      const inner = m[2];
       const hrefMatch = attrs.match(/\bhref=["']([^"']*)["']/i);
       const targetMatch = attrs.match(/\btarget=["']([^"']*)["']/i);
+      const relMatch = attrs.match(/\brel=["']([^"']*)["']/i);
+      const relTokens = (relMatch ? relMatch[1] : "").toLowerCase().split(/\s+/).filter(Boolean);
+      const ariaMatch = attrs.match(/\baria-label=["']([^"']*)["']/i);
+      const accessibleName = (ariaMatch ? decodeHtml(ariaMatch[1].trim()) : "") || normalizeText(stripTags(inner));
       if (!hrefMatch) continue;
       const href = decodeHtml(hrefMatch[1].trim());
-      if (!isKnownSocialUrl(href)) {
-        failuresList.push(`Unexpected non-social href in social nav: "${href}"`);
+      if (!expectedSocialUrls.includes(href)) {
+        failuresList.push(`Unexpected href in footer social nav: "${href}"`);
+      }
+      if (!accessibleName) {
+        failuresList.push(`Footer social link "${href}" lacks an accessible name`);
+      }
+      if (!relTokens.includes("me") || !relTokens.includes("noopener") || !relTokens.includes("noreferrer")) {
+        failuresList.push(`Footer social link "${href}" missing rel="me noopener noreferrer" (got "${relTokens.join(" ")}")`);
       }
       if ((targetMatch?.[1] || "") !== "_blank") {
-        failuresList.push(`Social link "${href}" missing target="_blank"`);
+        failuresList.push(`Footer social link "${href}" missing target="_blank"`);
       }
       visibleSocialUrls.push(href);
     }
-    if (visibleSocialUrls.length === 0) {
-      failuresList.push("Social links nav on / contains 0 links");
+    for (const expectedUrl of expectedSocialUrls) {
+      if (!visibleSocialUrls.includes(expectedUrl)) {
+        failuresList.push(`Footer social nav missing "${expectedUrl}"`);
+      }
     }
   }
 
-  // 3. Extract Organization sameAs from JSON-LD on /
+  // 3. Check Contact page (/get-quote) contains all 3 social links with accessible names and rel="me noopener noreferrer"
+  for (const expectedUrl of expectedSocialUrls) {
+    const escapedUrl = expectedUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const anchorMatch = contactHtml.match(new RegExp(`<a\\b([^>]*href=["']${escapedUrl}["'][^>]*)>([\\s\\S]*?)<\\/a>`, "i"));
+    if (!anchorMatch) {
+      failuresList.push(`Contact page (/get-quote) missing social link "${expectedUrl}"`);
+    } else {
+      const attrs = anchorMatch[1];
+      const inner = anchorMatch[2];
+      const relMatch = attrs.match(/\brel=["']([^"']*)["']/i);
+      const relTokens = (relMatch ? relMatch[1] : "").toLowerCase().split(/\s+/).filter(Boolean);
+      const ariaMatch = attrs.match(/\baria-label=["']([^"']*)["']/i);
+      const accessibleName = (ariaMatch ? decodeHtml(ariaMatch[1].trim()) : "") || normalizeText(stripTags(inner));
+      if (!accessibleName) {
+        failuresList.push(`Contact page social link "${expectedUrl}" lacks an accessible name`);
+      }
+      if (!relTokens.includes("me") || !relTokens.includes("noopener") || !relTokens.includes("noreferrer")) {
+        failuresList.push(`Contact page social link "${expectedUrl}" missing rel="me noopener noreferrer"`);
+      }
+    }
+  }
+
+  // 4. Extract Organization sameAs from JSON-LD on / and verify it matches includeInSameAs entries
   const sameAsUrls = [];
   for (const sm of rawHtml.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
@@ -2342,11 +2390,11 @@ async function runSocialLinksSection() {
     }
   }
 
-  const sortedVisible = [...visibleSocialUrls].sort();
+  const sortedExpectedSameAs = [...expectedSameAsUrls].sort();
   const sortedSameAs = [...sameAsUrls].sort();
-  if (JSON.stringify(sortedVisible) !== JSON.stringify(sortedSameAs)) {
+  if (JSON.stringify(sortedExpectedSameAs) !== JSON.stringify(sortedSameAs)) {
     failuresList.push(
-      `Organization JSON-LD sameAs [${sortedSameAs.join(", ")}] !== visible social links [${sortedVisible.join(", ")}]`
+      `Organization JSON-LD sameAs [${sortedSameAs.join(", ")}] !== includeInSameAs [${sortedExpectedSameAs.join(", ")}]`
     );
   }
 
@@ -2358,7 +2406,7 @@ async function runSocialLinksSection() {
   if (failuresList.length > 0) {
     for (const f of failuresList) console.log(`❌ FAIL ${f}`);
   } else {
-    console.log(`✅ PASS / | visible social nav (${visibleSocialUrls.length}) == Organization.sameAs (${sameAsUrls.length})`);
+    console.log(`✅ PASS / & /get-quote | footer socials (${visibleSocialUrls.length}) | Organization.sameAs (${sameAsUrls.length})`);
   }
 
   console.log("\n======================================================");

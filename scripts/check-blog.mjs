@@ -316,6 +316,8 @@ async function main() {
   );
 
   const robotsMeta = (extractMeta(blogHtml, "robots") || "").toLowerCase();
+  const blogXRobots = (blogRes.headers.get("x-robots-tag") || "").toLowerCase();
+  const blogHasNoindex = robotsMeta.includes("noindex") || blogXRobots.includes("noindex");
   if (published.length === 0) {
     assert.ok(
       robotsMeta.includes("noindex"),
@@ -329,6 +331,10 @@ async function main() {
     assert.ok(
       !robotsMeta.includes("noindex"),
       `/blog must be indexable once published posts exist; got robots="${robotsMeta}"`
+    );
+    assert.ok(
+      !blogXRobots.includes("noindex"),
+      `/blog must not send X-Robots-Tag: noindex once published posts exist; got X-Robots-Tag="${blogXRobots}"`
     );
   }
 
@@ -345,14 +351,19 @@ async function main() {
   const sitemapRes = await fetch(`${TEST_HOST}/sitemap.xml`, { redirect: "manual" });
   assert.equal(sitemapRes.status, 200, `/sitemap.xml returned HTTP ${sitemapRes.status}`);
   const sitemapXml = await sitemapRes.text();
+  const blogInSitemap = sitemapXml.includes(`<loc>${toAbsoluteUrl("/blog", baseUrl)}</loc>`);
+  assert.ok(
+    !(blogHasNoindex && blogInSitemap),
+    `/blog has noindex (meta="${robotsMeta}", header="${blogXRobots}") while appearing in /sitemap.xml`
+  );
   if (published.length === 0) {
     assert.ok(
-      !sitemapXml.includes(`<loc>${toAbsoluteUrl("/blog", baseUrl)}</loc>`),
+      !blogInSitemap,
       "/sitemap.xml must exclude /blog while empty & noindex"
     );
   } else {
     assert.ok(
-      sitemapXml.includes(`<loc>${toAbsoluteUrl("/blog", baseUrl)}</loc>`),
+      blogInSitemap,
       "/sitemap.xml missing /blog entry"
     );
   }
@@ -396,6 +407,17 @@ async function main() {
 
     const postRes = await fetch(`${TEST_HOST}${postPath}`, { headers: { Accept: "text/html" }, redirect: "manual" });
     assert.equal(postRes.status, 200, `${postPath} returned HTTP ${postRes.status}`);
+    const livePostHtml = await postRes.text();
+    const postRobotsMeta = (extractMeta(livePostHtml, "robots") || "").toLowerCase();
+    const postXRobots = (postRes.headers.get("x-robots-tag") || "").toLowerCase();
+    assert.ok(
+      !postRobotsMeta.includes("noindex"),
+      `${postPath} must not emit robots noindex; got robots="${postRobotsMeta}"`
+    );
+    assert.ok(
+      !postXRobots.includes("noindex"),
+      `${postPath} must not send X-Robots-Tag: noindex; got X-Robots-Tag="${postXRobots}"`
+    );
     assert.equal(extractMeta(postHtml, "og:type"), "article", `${postPath} missing og:type=article`);
     verifyBuiltHtmlJsonLdParity(postHtml, postPath, baseUrl);
   }

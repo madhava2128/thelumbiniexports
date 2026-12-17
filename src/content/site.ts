@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 /**
  * Site-wide configuration and official company details for The Lumbini Exports.
  */
@@ -14,33 +16,71 @@ export interface CompanyAddress {
   googleMapsUrl?: string;
 }
 
-export type SocialPlatform = "instagram" | "google-business";
+export type SocialPlatform = "x" | "linkedin" | "justdial";
 
-export interface SocialLinkItem {
-  platform: SocialPlatform;
+export interface SocialProfile {
+  id: SocialPlatform;
   label: string;
-  href: string;
-  ariaLabel: string;
+  url: string;
+  handle?: string;
+  includeInSameAs: boolean;
 }
 
+const TRACKING_PARAM_RE = /^(?:utm_|fbclid$|gclid$|mc_|avpt$|ref$|source$)/i;
+
+const socialProfileSchema = z.object({
+  id: z.enum(["x", "linkedin", "justdial"]),
+  label: z.string().min(1),
+  url: z
+    .string()
+    .url()
+    .refine(
+      (val) => {
+        try {
+          const parsed = new URL(val);
+          if (parsed.protocol !== "https:") return false;
+          for (const key of parsed.searchParams.keys()) {
+            if (TRACKING_PARAM_RE.test(key)) return false;
+          }
+          return true;
+        } catch {
+          return false;
+        }
+      },
+      {
+        message:
+          "Social profile URL must be an absolute https:// URL without tracking parameters",
+      }
+    ),
+  handle: z.string().min(1).optional(),
+  includeInSameAs: z.boolean(),
+});
+
 /**
- * Verified social media and business profiles for The Lumbini Exports.
- * Used in Footer icon links and matched 1:1 in Organization JSON-LD `sameAs`.
+ * Verified social media and business listing profiles for The Lumbini Exports.
+ * Single source of truth used in Footer, Contact page, Twitter metadata, and Organization JSON-LD `sameAs`.
  */
-export const socialLinks: SocialLinkItem[] = [
+export const socials: SocialProfile[] = z.array(socialProfileSchema).parse([
   {
-    platform: "instagram",
-    label: "Instagram",
-    href: "https://www.instagram.com/thelumbiniexports?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==",
-    ariaLabel: "The Lumbini Exports on Instagram (opens in a new tab)",
+    id: "x",
+    label: "X",
+    url: "https://x.com/tle143",
+    handle: "@tle143",
+    includeInSameAs: true,
   },
   {
-    platform: "google-business",
-    label: "Google Business Profile",
-    href: "https://maps.app.goo.gl/qTx1ihVKGhwQbgqU9",
-    ariaLabel: "The Lumbini Exports on Google Maps (opens in a new tab)",
+    id: "linkedin",
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/company/thelumbiniexports",
+    includeInSameAs: true,
   },
-];
+  {
+    id: "justdial",
+    label: "Justdial",
+    url: "https://jsdl.in/DT-99I64NDMHB8",
+    includeInSameAs: false,
+  },
+]);
 
 export interface SiteConfig {
   name: string;

@@ -1,5 +1,5 @@
 import React from "react";
-import { siteConfig, socialLinks } from "@/content/site";
+import { siteConfig, socials } from "@/content/site";
 import { imageSlots } from "@/content/images";
 import { type StoneItem } from "@/content/stones";
 import type { BlogPost } from "@/lib/blog";
@@ -30,7 +30,7 @@ export function getHomeJsonLd() {
   const heroImage = imageSlots.hero_primary.src
     ? toAbsoluteUrl(imageSlots.hero_primary.src, baseUrl)
     : undefined;
-  const sameAs = socialLinks.map((item) => item.href);
+  const sameAs = socials.filter((item) => item.includeInSameAs).map((item) => item.url);
 
   const organization = {
     "@context": "https://schema.org",
@@ -98,7 +98,7 @@ export function getCompanyLocalBusinessJsonLd() {
   const unitImage = imageSlots.company_unit_exterior.src
     ? toAbsoluteUrl(imageSlots.company_unit_exterior.src, baseUrl)
     : undefined;
-  const sameAs = socialLinks.map((item) => item.href);
+  const sameAs = socials.filter((item) => item.includeInSameAs).map((item) => item.url);
 
   return {
     "@context": "https://schema.org",

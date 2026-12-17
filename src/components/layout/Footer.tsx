@@ -1,16 +1,18 @@
 import React from "react";
 import Link from "next/link";
 import { Container, Logo, Divider } from "@/components/ui";
-import { InstagramIcon, MapPinIcon } from "@/components/icons";
-import { siteConfig, socialLinks, type SocialPlatform } from "@/content/site";
+import { XIcon, LinkedInIcon } from "@/components/icons";
+import { siteConfig, socials, type SocialPlatform } from "@/content/site";
 import { footerNav } from "@/content/nav";
 
 function renderSocialIcon(platform: SocialPlatform) {
   switch (platform) {
-    case "instagram":
-      return <InstagramIcon className="h-5 w-5" />;
-    case "google-business":
-      return <MapPinIcon className="h-5 w-5" />;
+    case "x":
+      return <XIcon className="h-5 w-5" />;
+    case "linkedin":
+      return <LinkedInIcon className="h-5 w-5" />;
+    case "justdial":
+      return null;
   }
 }
 
@@ -42,24 +44,41 @@ export function Footer() {
                 India.
               </p>
 
-              {socialLinks.length > 0 && (
-                <nav
-                  aria-label="Social and business profiles"
-                  className="mt-5 flex flex-wrap items-center gap-3"
-                >
-                  {socialLinks.map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={item.ariaLabel}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-xs border border-gold/35 bg-white/5 text-gold hover:bg-gold/15 hover:border-gold hover:text-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                    >
-                      {renderSocialIcon(item.platform)}
-                    </a>
-                  ))}
-                </nav>
+              {socials.length > 0 && (
+                <div className="mt-5">
+                  <p className="text-[11px] text-stone uppercase tracking-wider mb-2">
+                    Follow us
+                  </p>
+                  <nav
+                    aria-label="Social and business profiles"
+                    className="flex flex-wrap items-center gap-3"
+                  >
+                    {socials.map((item) =>
+                      item.id === "justdial" ? (
+                        <a
+                          key={item.id}
+                          href={item.url}
+                          target="_blank"
+                          rel="me noopener noreferrer"
+                          className="inline-flex min-h-11 items-center text-xs sm:text-sm text-ivory/85 hover:text-gold underline underline-offset-4 decoration-gold/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                        >
+                          The Lumbini Exports on Justdial
+                        </a>
+                      ) : (
+                        <a
+                          key={item.id}
+                          href={item.url}
+                          target="_blank"
+                          rel="me noopener noreferrer"
+                          aria-label={`The Lumbini Exports on ${item.label}`}
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-xs border border-gold/35 bg-white/5 text-gold hover:bg-gold/15 hover:border-gold hover:text-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                        >
+                          {renderSocialIcon(item.id)}
+                        </a>
+                      )
+                    )}
+                  </nav>
+                </div>
               )}
             </div>
 
