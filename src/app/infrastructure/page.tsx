@@ -57,6 +57,10 @@ export default function InfrastructurePage() {
               <Link href="/collection" className="link-inline-dark">
                 Granite Collection
               </Link>
+              , view our{" "}
+              <Link href="/granite-manufacturers-warangal" className="link-inline-dark">
+                granite processing unit near Warangal
+              </Link>
               , or{" "}
               <Link href="/get-quote" className="link-inline-dark">
                 Request a Quote

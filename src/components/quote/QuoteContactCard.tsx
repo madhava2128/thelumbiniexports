@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { siteConfig, socials } from "@/content/site";
-import { XIcon, LinkedInIcon } from "@/components/icons";
+import { SocialIcon } from "@/components/icons";
 
 export function QuoteContactCard() {
   const directionsUrl =
@@ -170,11 +170,7 @@ export function QuoteContactCard() {
                     aria-label={`The Lumbini Exports on ${item.label}`}
                     className="inline-flex h-11 w-11 items-center justify-center rounded-xs border border-gold/50 bg-obsidian text-gold hover:border-gold hover:text-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian"
                   >
-                    {item.id === "x" ? (
-                      <XIcon className="h-5 w-5" />
-                    ) : (
-                      <LinkedInIcon className="h-5 w-5" />
-                    )}
+                    <SocialIcon platform={item.id} />
                   </a>
                 )
               )}

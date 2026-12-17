@@ -64,9 +64,10 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
   const otherStones = stones.filter((s) => s.slug !== stone.slug);
   const relatedBlogPosts = getRelatedPublishedPostsForStone(stone.slug);
   const stoneHeading =
-    stone.category === "Finish"
+    stone.h1 ||
+    (stone.category === "Finish"
       ? `${stone.name} Granite Finish`
-      : `${stone.name} Granite`;
+      : `${stone.name} Granite`);
   const galleryItems = [
     { key: stone.imageKeys.main, label: "Primary Slab" },
     { key: stone.imageKeys.texture, label: "Texture Detail" },
@@ -132,6 +133,28 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                   <p>
                     <StrongText text={stone.longDescription} />
                   </p>
+                  {stone.detailSections && stone.detailSections.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                      {stone.detailSections.map((sec) => (
+                        <div
+                          key={sec.heading}
+                          className="rounded-xs border border-stone/20 bg-ivory-surface p-4 space-y-1.5"
+                        >
+                          <h3 className="font-serif text-base font-semibold text-obsidian">
+                            {sec.heading}
+                          </h3>
+                          <p className="text-sm text-stone-grey-text leading-relaxed">
+                            {sec.body}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {stone.detailNote && (
+                    <p className="text-sm sm:text-base text-stone-grey-text italic border-l-2 border-gold/60 pl-4">
+                      {stone.detailNote}
+                    </p>
+                  )}
                   {stone.category === "Colour" ? (
                     <p className="text-sm sm:text-base text-stone-grey-text">
                       See our finishes:{" "}
@@ -160,6 +183,15 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                     </p>
                   ) : (
                     <p className="text-sm sm:text-base text-stone-grey-text">
+                      {stone.slug === "flaming" ? (
+                        <>
+                          Compare with our{" "}
+                          <Link href="/collection/lapotra" className="link-inline">
+                            Lapotra anti-skid finish
+                          </Link>{" "}
+                          or{" "}
+                        </>
+                      ) : null}
                       <Link href="/collection" className="link-inline">
                         See our granite colours
                       </Link>

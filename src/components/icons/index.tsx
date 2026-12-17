@@ -218,6 +218,28 @@ export function LinkedInIcon(props: IconProps) {
   );
 }
 
+/** Renders the appropriate icon for a social platform, or null for text-only listings. */
+export function SocialIcon({
+  platform,
+  className = "h-5 w-5",
+}: {
+  platform: "x" | "linkedin" | "instagram" | "google-business" | "justdial";
+  className?: string;
+}) {
+  switch (platform) {
+    case "x":
+      return <XIcon className={className} />;
+    case "linkedin":
+      return <LinkedInIcon className={className} />;
+    case "instagram":
+      return <InstagramIcon className={className} />;
+    case "google-business":
+      return <MapPinIcon className={className} />;
+    case "justdial":
+      return null;
+  }
+}
+
 export function XCircle(props: IconProps) {
   return (
     <IconBase {...props}>

@@ -389,6 +389,7 @@ function getRouteExpectations(publicRoutes) {
     "/": "Granite cutting and polishing",
     "/company": "About The Lumbini Exports",
     "/collection": "Our Granite Collection",
+    "/collection/flaming": "Flamed Finish Granite",
     "/infrastructure": "Our Infrastructure and Facilities",
     "/get-quote": "Request a Quote",
     "/terms": "Terms and Conditions",
@@ -2737,6 +2738,132 @@ async function runStrongSection(strongAuditMap) {
   return failures;
 }
 
+async function runZeroImpressionsTargetsSection() {
+  const { siteMapIndexable } = loadSiteModule();
+  const { PRODUCTION_WWW_HOST } = loadRoutesModule();
+  const targets = [
+    "/blog",
+    "/collection/flaming",
+    "/collection/royal-blue",
+    "/granite-manufacturers-warangal",
+    "/site-map",
+  ];
+
+  console.log("======================================================");
+  console.log("TARGET URLS VERIFICATION (5 zero-impression pages)");
+  console.log(`Server: ${TEST_HOST} | siteMapIndexable=${Boolean(siteMapIndexable)}`);
+  console.log("======================================================\n");
+
+  const smRes = await fetch(`${TEST_HOST}/sitemap.xml`, { headers: { Accept: "application/xml" } });
+  const smXml = await smRes.text();
+  const smPaths = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => {
+    try {
+      return new URL(m[1]).pathname.replace(/\/+$/, "") || "/";
+    } catch {
+      return m[1];
+    }
+  });
+
+  const inboundCounts = Object.fromEntries(targets.map((t) => [t, 0]));
+  const seenTitles = new Map();
+  const seenDescs = new Map();
+  const allCrawlPaths = Array.from(new Set(["/", ...smPaths, ...targets]));
+
+  for (const p of allCrawlPaths) {
+    const res = await fetch(`${TEST_HOST}${p}`, { headers: { Accept: "text/html" } });
+    if (!res.ok) continue;
+    const html = await res.text();
+    const title = decodeHtml(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "");
+    const desc = decodeHtml(
+      html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i)?.[1] ||
+        html.match(/<meta[^>]*content=["']([^"']*)["'][^>]*name=["']description["']/i)?.[1] ||
+        ""
+    );
+    if (title) {
+      if (!seenTitles.has(title)) seenTitles.set(title, []);
+      seenTitles.get(title).push(p);
+    }
+    if (desc) {
+      if (!seenDescs.has(desc)) seenDescs.set(desc, []);
+      seenDescs.get(desc).push(p);
+    }
+    for (const m of html.matchAll(/<a\b([^>]*)>/gi)) {
+      const hrefM = m[1].match(/\bhref=["']([^"']+)["']/i);
+      if (!hrefM) continue;
+      let href = decodeHtml(hrefM[1].trim());
+      try {
+        const u = new URL(href, TEST_HOST);
+        if (u.host !== new URL(TEST_HOST).host) continue;
+        href = u.pathname.replace(/\/+$/, "") || "/";
+      } catch {
+        continue;
+      }
+      if (href !== p && inboundCounts[href] !== undefined) {
+        inboundCounts[href] += 1;
+      }
+    }
+  }
+
+  let failures = 0;
+  for (const t of targets) {
+    const res = await fetch(`${TEST_HOST}${t}`, { headers: { Accept: "text/html" }, redirect: "manual" });
+    const html = await res.text();
+    const title = decodeHtml(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "");
+    const desc = decodeHtml(
+      html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i)?.[1] ||
+        html.match(/<meta[^>]*content=["']([^"']*)["'][^>]*name=["']description["']/i)?.[1] ||
+        ""
+    );
+    const canonical =
+      html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["']/i)?.[1] || "";
+    const robotsMeta =
+      html.match(/<meta[^>]*name=["']robots["'][^>]*content=["']([^"']*)["']/i)?.[1] ||
+      html.match(/<meta[^>]*content=["']([^"']*)["'][^>]*name=["']robots["']/i)?.[1] ||
+      "";
+    const xRobots = res.headers.get("x-robots-tag") || "";
+    const h1Count = [...html.matchAll(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi)].length;
+    const inSitemap = smPaths.includes(t);
+    const expectsNoindex = t === "/site-map" && !siteMapIndexable;
+
+    const issues = [];
+    if (res.status !== 200) issues.push(`HTTP ${res.status}`);
+    if (!title || (seenTitles.get(title)?.length || 0) > 1) issues.push(`title not unique ("${title}")`);
+    if (!desc || (seenDescs.get(desc)?.length || 0) > 1) issues.push(`description not unique`);
+    if (h1Count !== 1) issues.push(`expected 1 H1, got ${h1Count}`);
+    if (!canonical.startsWith(`${PRODUCTION_WWW_HOST}/`)) issues.push(`canonical not on www host (${canonical})`);
+    if (expectsNoindex) {
+      if (!/noindex/i.test(robotsMeta) || !/follow/i.test(robotsMeta)) {
+        issues.push(`expected robots "noindex, follow", got "${robotsMeta}"`);
+      }
+      if (inSitemap) issues.push(`must be excluded from sitemap.xml when siteMapIndexable=false`);
+    } else {
+      if (/noindex/i.test(robotsMeta) || /noindex/i.test(xRobots)) {
+        issues.push(`unexpected noindex (meta="${robotsMeta}", x-robots="${xRobots}")`);
+      }
+      if (!inSitemap) issues.push(`missing from sitemap.xml`);
+    }
+    if ((inboundCounts[t] || 0) < 3) {
+      issues.push(`fewer than 3 inbound internal links (${inboundCounts[t] || 0})`);
+    }
+
+    if (issues.length > 0) {
+      failures += 1;
+      console.log(`❌ FAIL ${t}: ${issues.join("; ")}`);
+    } else {
+      console.log(
+        `✅ PASS ${t} | H1=1 | canonical=www | inSitemap=${inSitemap} | inbound=${inboundCounts[t]}`
+      );
+    }
+  }
+
+  console.log("\n======================================================");
+  console.log(
+    `Target URLs Summary: ${targets.length - failures}/${targets.length} PASSED, ${failures} FAILED`
+  );
+  console.log("======================================================\n");
+  return failures;
+}
+
 async function main() {
   const styleAuditMap = new Map();
   const httpAuditMap = new Map();
@@ -2763,6 +2890,7 @@ async function main() {
   const httpFailures = await runHttpUrlsSection(httpAuditMap);
   const socialFailures = await runSocialSection();
   const socialLinkFailures = await runSocialLinksSection();
+  const targetUrlFailures = await runZeroImpressionsTargetsSection();
   const tagFailures = await runTagsSection(tagsAuditMap);
   const strongFailures = await runStrongSection(strongAuditMap);
   const totalFailures =
@@ -2779,6 +2907,7 @@ async function main() {
     httpFailures +
     socialFailures +
     socialLinkFailures +
+    targetUrlFailures +
     tagFailures +
     strongFailures;
   assert.equal(totalFailures, 0, `${totalFailures} SEO check failure(s)`);

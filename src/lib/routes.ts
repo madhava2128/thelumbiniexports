@@ -1,5 +1,6 @@
 import { getPublishedBlogPosts } from "@/lib/blog";
 import { getPublishableCertificates } from "@/lib/certificates";
+import { siteMapIndexable } from "@/content/site";
 import { imageSlots } from "@/content/images";
 import {
   getCorePublicRoutes,
@@ -76,6 +77,10 @@ export function getPublicRoutes(): PublicRoute[] {
     } else if (route.path === "/certifications") {
       // Keep `/certifications` out of `sitemap.xml` while noindex (0 publishable certificates)
       if (publishableCertificates.length > 0) {
+        orderedRoutes.push(route);
+      }
+    } else if (route.path === "/site-map") {
+      if (siteMapIndexable) {
         orderedRoutes.push(route);
       }
     } else {

@@ -1,20 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import { Container, Logo, Divider } from "@/components/ui";
-import { XIcon, LinkedInIcon } from "@/components/icons";
-import { siteConfig, socials, type SocialPlatform } from "@/content/site";
+import { SocialIcon } from "@/components/icons";
+import { siteConfig, socials } from "@/content/site";
 import { footerNav } from "@/content/nav";
-
-function renderSocialIcon(platform: SocialPlatform) {
-  switch (platform) {
-    case "x":
-      return <XIcon className="h-5 w-5" />;
-    case "linkedin":
-      return <LinkedInIcon className="h-5 w-5" />;
-    case "justdial":
-      return null;
-  }
-}
 
 /**
  * Global Footer Component for The Lumbini Exports.
@@ -73,7 +62,7 @@ export function Footer() {
                           aria-label={`The Lumbini Exports on ${item.label}`}
                           className="inline-flex h-11 w-11 items-center justify-center rounded-xs border border-gold/35 bg-white/5 text-gold hover:bg-gold/15 hover:border-gold hover:text-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                         >
-                          {renderSocialIcon(item.id)}
+                          <SocialIcon platform={item.id} />
                         </a>
                       )
                     )}

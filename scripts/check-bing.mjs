@@ -547,7 +547,12 @@ async function main() {
         assert.ok(firstPara.includes(baseStoneName), `${routePath} first paragraph missing stone name "${baseStoneName}"`);
         const title = extractTagText(data.html, "title")[0] || "";
         const h1 = extractTagText(data.html, "h1")[0] || "";
-        assert.ok(title.includes(stoneTitle) && h1 === stoneTitle, `${routePath} entity naming mismatch: title="${title}", h1="${h1}"`);
+        const expectedH1 =
+          routePath === "/collection/flaming" ? "Flamed Finish Granite" : stoneTitle;
+        assert.ok(
+          title.includes(expectedH1) && h1 === expectedH1,
+          `${routePath} entity naming mismatch: title="${title}", h1="${h1}"`
+        );
         const aboutPara = extractTagText(mainHtml, "p")[1] || "";
         stoneTexts.push({ routePath, text: `${firstPara} ${aboutPara}` });
       }
@@ -622,6 +627,10 @@ async function main() {
     if (!routes.some((r) => r.path === "/blog")) {
       // /blog stays noindex and out of sitemap.xml until >= 1 published post exists
       allowedExtra.add("/blog");
+    }
+    if (!routes.some((r) => r.path === "/site-map")) {
+      // /site-map stays noindex and out of sitemap.xml when siteMapIndexable=false
+      allowedExtra.add("/site-map");
     }
     const unexpectedExtra = discoveredNonSitemap.filter((u) => !allowedExtra.has(u));
     assert.equal(unexpectedExtra.length, 0, `Unexpected non-sitemap URLs discovered: ${unexpectedExtra.join(", ")}`);

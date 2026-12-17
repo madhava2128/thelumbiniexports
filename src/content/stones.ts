@@ -15,15 +15,23 @@ export interface StoneSpecification {
   bulkDensity?: string;
 }
 
+export interface StoneDetailSection {
+  heading: string;
+  body: string;
+}
+
 export interface StoneItem {
   slug: string;
   name: string;
+  h1?: string;
   category: StoneCategory;
   lastUpdated?: string;
   metaTitle: string;
   metaDescription: string;
   shortDescription: string;
   longDescription: string;
+  detailSections?: StoneDetailSection[];
+  detailNote?: string;
   specifications: StoneSpecification;
   imageKeys: {
     main: ImageSlotKey;
@@ -104,14 +112,30 @@ export const stones: StoneItem[] = [
     slug: "royal-blue",
     name: "Royal Blue",
     category: "Colour",
-    lastUpdated: "2026-12-03",
-    metaTitle: "Royal Blue Granite",
+    lastUpdated: "2026-12-17",
+    metaTitle: "Royal Blue Granite Slabs",
     metaDescription:
-      "Royal Blue is a deep-toned granite pairing dark blue crystals with subtle charcoal grey. View specifications and request a quote today.",
+      "Royal Blue granite from The Lumbini Exports: deep dark blue with charcoal grey, cut and polished in Hanamkonda, Telangana. Request a quote.",
     shortDescription:
-      "Royal Blue is a deep-toned natural granite supplied by The Lumbini Exports in Hanamkonda, Telangana, combining dark blue crystals with subtle grey charcoal.",
+      "Royal Blue is a deep-toned natural granite supplied by The Lumbini Exports in Hanamkonda, Telangana, combining dark blue crystals with subtle charcoal grey.",
     longDescription:
-      "**Royal Blue** offers a **dark, solid visual presence** suited to architectural focal points. Finished on a **20-head continuous line polisher** in Hanamkonda district, Royal Blue takes a crisp reflective polish for reception counters, high-traffic commercial floors, and feature wall cladding.",
+      "**Royal Blue** offers a **dark, solid visual presence** suited to architectural focal points. Cut and finished at our Elkathurthy unit in Hanamkonda, Telangana, Royal Blue takes a crisp polish for reception counters, high-traffic commercial floors, and feature wall cladding.",
+    detailSections: [
+      {
+        heading: "Appearance",
+        body: "Royal Blue pairs deep dark blue with charcoal grey across its natural crystalline surface.",
+      },
+      {
+        heading: "Suitable Uses",
+        body: "Suited to feature walls, counters, and commercial floors.",
+      },
+      {
+        heading: "Available Finishes",
+        body: "Supplied in polished, Lapotra, and flamed finishes.",
+      },
+    ],
+    detailNote:
+      "Natural granite shade and pattern vary between blocks, so the slab should be viewed in natural light before selection.",
     specifications: {
       primaryColor: "Deep blue and charcoal with grey crystalline accents",
       surfaceFinish: "Polished, Flamed, or Lapotra",
@@ -231,15 +255,30 @@ export const stones: StoneItem[] = [
   {
     slug: "flaming",
     name: "Flaming",
+    h1: "Flamed Finish Granite",
     category: "Finish",
-    lastUpdated: "2026-12-03",
-    metaTitle: "Flaming Granite Finish",
+    lastUpdated: "2026-12-17",
+    metaTitle: "Flamed Finish Granite (Flaming)",
     metaDescription:
-      "Flaming granite has a flame-torched upper surface for outdoor grip. See our flamed finish at The Lumbini Exports and request a quote.",
+      "Flamed finish granite, where the upper surface is flame-torched for a rough, high-grip texture. From The Lumbini Exports, Telangana. Request a quote.",
     shortDescription:
-      "Flaming is a thermal flame-torched granite finish processed by The Lumbini Exports in Hanamkonda, Telangana, creating a rough, high-grip upper surface.",
+      "Flaming is a flamed finish granite processed by The Lumbini Exports in Hanamkonda, Telangana, where the upper layer is flame-torched to give a rough, high-grip texture.",
     longDescription:
-      "Applying controlled **high-temperature flame torching** across a sawn granite slab causes the topmost mineral crystals to micro-exfoliate evenly. This **Flaming** finish yields a **rugged matte profile without chemical coatings**, built in 20 mm to 40 mm profiles for vehicular driveways, civic plazas, and steep exterior ramps.",
+      "Applying controlled **high-temperature flame torching** across a sawn granite slab causes the topmost mineral crystals to exfoliate evenly. This **Flaming** finish yields a **rough, high-grip surface** without chemical coatings.",
+    detailSections: [
+      {
+        heading: "What the Finish Is",
+        body: "The upper layer of the granite slab is flame-torched, giving a rough, high-grip texture.",
+      },
+      {
+        heading: "Suitable Uses",
+        body: "Built for outdoor plazas, walkways, ramps, and exterior stairs where reliable underfoot grip is needed.",
+      },
+      {
+        heading: "How It Differs from Polished",
+        body: "A polished finish is smooth and glossy, and a mirror polish can be slippery when wet. Flaming keeps the upper surface rough for traction.",
+      },
+    ],
     specifications: {
       primaryColor: "Flame-textured matte surface with exposed natural crystals",
       surfaceFinish: "Flamed (thermal torch treated)",

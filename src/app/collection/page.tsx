@@ -92,6 +92,10 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
                   {idx < finishStones.length - 1 ? " and " : ""}
                 </span>
               ))}
+              . For application notes and finish comparisons, read our{" "}
+              <Link href="/blog" className="link-inline">
+                Granite Blog
+              </Link>
               .
             </p>
           </div>

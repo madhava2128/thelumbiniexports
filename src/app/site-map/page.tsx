@@ -4,9 +4,12 @@ import { Container, Section, Heading, Eyebrow, Breadcrumbs } from "@/components/
 import { FaqSection } from "@/components/sections";
 import { siteMapFaqs } from "@/content/faqs";
 import { getPublicRoutes, type PublicRoute } from "@/lib/routes";
+import { siteMapIndexable } from "@/content/site";
 import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildMetadata("site-map");
+export const metadata: Metadata = siteMapIndexable
+  ? buildMetadata("site-map")
+  : buildMetadata("site-map", { index: false, follow: true });
 
 function RouteList({ items }: { items: PublicRoute[] }) {
   return (

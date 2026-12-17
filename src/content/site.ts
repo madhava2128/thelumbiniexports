@@ -16,7 +16,7 @@ export interface CompanyAddress {
   googleMapsUrl?: string;
 }
 
-export type SocialPlatform = "x" | "linkedin" | "justdial";
+export type SocialPlatform = "x" | "linkedin" | "instagram" | "google-business" | "justdial";
 
 export interface SocialProfile {
   id: SocialPlatform;
@@ -29,7 +29,7 @@ export interface SocialProfile {
 const TRACKING_PARAM_RE = /^(?:utm_|fbclid$|gclid$|mc_|avpt$|ref$|source$)/i;
 
 const socialProfileSchema = z.object({
-  id: z.enum(["x", "linkedin", "justdial"]),
+  id: z.enum(["x", "linkedin", "instagram", "google-business", "justdial"]),
   label: z.string().min(1),
   url: z
     .string()
@@ -72,6 +72,18 @@ export const socials: SocialProfile[] = z.array(socialProfileSchema).parse([
     id: "linkedin",
     label: "LinkedIn",
     url: "https://www.linkedin.com/company/thelumbiniexports",
+    includeInSameAs: true,
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    url: "https://www.instagram.com/thelumbiniexports",
+    includeInSameAs: true,
+  },
+  {
+    id: "google-business",
+    label: "Google Business Profile",
+    url: "https://maps.app.goo.gl/qTx1ihVKGhwQbgqU9",
     includeInSameAs: true,
   },
   {
@@ -158,6 +170,12 @@ export const siteConfig: SiteConfig = {
  * Fallback last-updated date (YYYY-MM-DD) for routes that do not declare a specific date.
  */
 export const DEFAULT_LAST_UPDATED = "2026-12-03";
+
+/**
+ * Owner decision flag: when false, `/site-map` emits `noindex, follow` and is
+ * excluded from `sitemap.xml` while remaining linked in the footer for visitors.
+ */
+export const siteMapIndexable = false;
 
 /**
  * Authoritative last-updated dates (YYYY-MM-DD) for core website pages.
