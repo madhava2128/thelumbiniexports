@@ -118,6 +118,14 @@ export default function GraniteComparisonPage() {
                 </tbody>
               </table>
             </div>
+
+            <p className="text-sm text-stone-grey-text leading-relaxed">
+              Comparing large worktops against modular floor runs? See our{" "}
+              <Link href="/blog/granite-slabs-or-tiles-difference" className="link-inline">
+                granite slabs vs. granite tiles decision guide
+              </Link>{" "}
+              for sizing, joints, and fabrication planning.
+            </p>
           </div>
         </Container>
       </Section>

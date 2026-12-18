@@ -177,6 +177,17 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                           >
                             Indian granite colours and finishes guide
                           </Link>
+                          {stone.slug === "tan-brown" && (
+                            <>
+                              {" "}or our{" "}
+                              <Link
+                                href="/blog/granite-slabs-or-tiles-difference"
+                                className="link-inline"
+                              >
+                                granite slabs vs. granite tiles decision guide
+                              </Link>
+                            </>
+                          )}
                           .
                         </>
                       )}
