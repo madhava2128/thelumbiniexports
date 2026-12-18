@@ -161,7 +161,7 @@ function buildFrontmatterSchema(expectedSlug: string, fileName: string) {
         .string()
         .trim()
         .min(18, "must be at least 18 characters")
-        .max(45, 'must be <= 45 characters so "<title> | The Lumbini Exports" stays within ~60 chars'),
+        .max(70, "must be <= 70 characters"),
       seoTitle: z
         .string()
         .trim()
@@ -239,6 +239,13 @@ function buildFrontmatterSchema(expectedSlug: string, fileName: string) {
       reviewNotes: z.string().trim().optional(),
     })
     .superRefine((data, ctx) => {
+      if (!data.seoTitle && data.title.length > 45) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["title"],
+          message: `(${fileName}) must be <= 45 characters when seoTitle is omitted so "<title> | The Lumbini Exports" stays within ~60 chars`,
+        });
+      }
       if (data.updatedAt && data.updatedAt < data.publishedAt) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
