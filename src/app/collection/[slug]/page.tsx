@@ -327,6 +327,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                     <div className="overflow-hidden bg-obsidian aspect-[3/2]">
                       <SiteImage
                         imageKey={item.imageKeys.main}
+                        alt={imageSlots[item.imageKeys.main].alt}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="stone-card-img"
                       />

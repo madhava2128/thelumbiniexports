@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container, Button, SiteImage, StrongText } from "@/components/ui";
 import { homeContent } from "@/content/home";
+import { imageSlots } from "@/content/images";
 
 /**
  * Handcrafted Hero Section for The Lumbini Exports Home Page.
@@ -34,6 +35,7 @@ export function HomeHero() {
 
           <SiteImage
             imageKey={hero.backgroundImageKey}
+            alt={imageSlots[hero.backgroundImageKey].alt}
             priority
             sizes="100vw"
             className="absolute inset-0 w-full h-full aspect-auto object-cover object-right md:object-center"

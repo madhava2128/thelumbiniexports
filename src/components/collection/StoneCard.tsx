@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Heading } from "@/components/ui/Heading";
 import { SiteImage } from "@/components/ui/SiteImage";
 import { type StoneCategory } from "@/content/stones";
-import { type ImageSlotKey } from "@/content/images";
+import { imageSlots, type ImageSlotKey } from "@/content/images";
 
 export interface StoneCardItem {
   slug: string;
@@ -31,6 +31,7 @@ export function StoneCard({ stone, priority = false }: StoneCardProps) {
         <div className="overflow-hidden bg-obsidian aspect-[3/2]">
           <SiteImage
             imageKey={stone.mainImageKey}
+            alt={imageSlots[stone.mainImageKey].alt}
             priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
             className="stone-card-img"

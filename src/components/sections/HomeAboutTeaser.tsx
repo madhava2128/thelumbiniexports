@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container, Section, Heading, Eyebrow, Button, SiteImage, StrongText } from "@/components/ui";
 import { homeContent } from "@/content/home";
+import { imageSlots } from "@/content/images";
 import { WARANGAL_PROXIMITY_LABEL } from "@/content/landing-pages";
 
 export function HomeAboutTeaser() {
@@ -51,6 +52,7 @@ export function HomeAboutTeaser() {
             <figure className="relative p-2 border border-gold/30 rounded-xs bg-obsidian shadow-xl sm:after:content-[''] sm:after:block sm:after:absolute sm:after:-bottom-3 sm:after:-right-3 sm:after:h-16 sm:after:w-16 sm:after:border-r-2 sm:after:border-b-2 sm:after:border-gold/50 sm:after:pointer-events-none">
               <SiteImage
                 imageKey={aboutTeaser.imageKey}
+                alt={imageSlots[aboutTeaser.imageKey].alt}
                 className="w-full aspect-[4/3] rounded-xs object-cover"
               />
               <figcaption className="sr-only">

@@ -1828,7 +1828,7 @@ async function runAltSection() {
     }
 
     const imgs = extractImagesFromHtml(rawHtml);
-    const altToFiles = new Map();
+    const altCounts = new Map();
 
     console.log(`\nRoute: ${route.path} (${imgs.length} images)`);
     for (const img of imgs) {
@@ -1837,28 +1837,25 @@ async function runAltSection() {
 
       if (!img.hasAlt) {
         routeFailures.push(`<img> missing alt attribute (${fileKey})`);
-      } else if (trimmedAlt === "" && !img.isDecorative) {
-        routeFailures.push(`Meaningful image has empty alt (${fileKey})`);
+      } else if (trimmedAlt === "") {
+        routeFailures.push(`<img> has empty alt="" (${fileKey})`);
+      } else {
+        altCounts.set(trimmedAlt, (altCounts.get(trimmedAlt) || 0) + 1);
+        if (trimmedAlt.length > 125) {
+          routeFailures.push(`<img> alt exceeds 125 chars (${trimmedAlt.length}) (${fileKey})`);
+        }
+        if (/^(image|picture|photo)\s+of\b/i.test(trimmedAlt)) {
+          routeFailures.push(`<img> alt starts with forbidden phrase ("${trimmedAlt}") (${fileKey})`);
+        }
       }
 
-      if (trimmedAlt.length > 0) {
-        if (!altToFiles.has(trimmedAlt)) altToFiles.set(trimmedAlt, new Set());
-        altToFiles.get(trimmedAlt).add(fileKey);
-      }
-
-      const tagNote =
-        trimmedAlt === ""
-          ? img.buttonAriaLabel
-            ? `[thumbnail alt="" | button aria-label="${img.buttonAriaLabel}"]`
-            : `[decorative alt=""]`
-          : `"${trimmedAlt}"`;
-      console.log(`  - ${fileKey} -> ${tagNote}`);
+      console.log(`  - ${fileKey} -> "${trimmedAlt}"`);
     }
 
-    for (const [altText, files] of altToFiles.entries()) {
-      if (files.size > 1) {
+    for (const [altText, count] of altCounts.entries()) {
+      if (count > 1) {
         routeFailures.push(
-          `${files.size} different image files share identical alt "${altText}": ${[...files].join(", ")}`
+          `Duplicate non-empty alt (${count}x): "${altText}"`
         );
       }
     }
@@ -1867,7 +1864,7 @@ async function runAltSection() {
       failures++;
       console.log(`❌ FAIL ${route.path} -> ${routeFailures.join(" | ")}`);
     } else {
-      console.log(`✅ PASS ${route.path} | imgs=${imgs.length} | unique non-empty alts=${altToFiles.size}`);
+      console.log(`✅ PASS ${route.path} | imgs=${imgs.length} | unique non-empty alts=${altCounts.size}`);
     }
   }
 

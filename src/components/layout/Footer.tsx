@@ -26,7 +26,12 @@ export function Footer() {
           {/* Column 1: Brand & Factory Details (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="flex flex-col items-start">
-              <Logo size="footer" href="/" className="mb-2" />
+              <Logo
+                size="footer"
+                href="/"
+                alt="The Lumbini Exports footer logo"
+                className="mb-2"
+              />
               <p className="text-sm text-ivory/75 max-w-md leading-relaxed mt-2">
                 Suppliers and global exporters of architectural-grade Indian
                 granite. Precision cutting and polishing unit in Telangana,

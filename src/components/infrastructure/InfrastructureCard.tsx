@@ -2,6 +2,7 @@ import React from "react";
 import { SiteImage } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { type InfrastructurePhotoCard } from "@/content/infrastructure";
+import { imageSlots } from "@/content/images";
 
 export interface InfrastructureCardProps {
   card: InfrastructurePhotoCard;
@@ -29,6 +30,7 @@ export function InfrastructureCard({
       <div className="w-full lg:w-1/2 overflow-hidden bg-obsidian shrink-0 aspect-[3/2]">
         <SiteImage
           imageKey={card.imageKey}
+          alt={imageSlots[card.imageKey].alt}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
         />
       </div>

@@ -7,6 +7,7 @@ export interface LogoProps {
   variant?: "onDark" | "onLight";
   size?: "sm" | "md" | "lg" | "header" | "footer" | "showcase";
   href?: string;
+  alt?: string;
   className?: string;
   priority?: boolean;
 }
@@ -25,6 +26,7 @@ export default function Logo({
   variant = "onDark",
   size,
   href,
+  alt = "The Lumbini Exports logo",
   className,
   priority = false,
 }: LogoProps = {}) {
@@ -66,7 +68,7 @@ export default function Logo({
     >
       <Image
         src={logoSrc}
-        alt="The Lumbini Exports home page"
+        alt={alt.trim() || "The Lumbini Exports logo"}
         width={738}
         height={338}
         preload={priority}

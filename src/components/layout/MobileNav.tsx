@@ -4,7 +4,6 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { headerNav } from "@/content/nav";
 import { siteConfig } from "@/content/site";
-import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -118,7 +117,13 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between pb-6 border-b border-gold/20">
-          <Logo size="sm" href="/" />
+          <Link
+            href="/"
+            onClick={onClose}
+            className="font-serif text-lg tracking-wide text-ivory hover:text-gold transition-colors focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs"
+          >
+            {siteConfig.name}
+          </Link>
 
           <button
             ref={closeButtonRef}

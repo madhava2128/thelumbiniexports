@@ -5,6 +5,7 @@ import { Check, Info, Lock } from "@/components/icons";
 import { SiteImage } from "@/components/ui/SiteImage";
 import { StrongText } from "@/components/ui/StrongText";
 import { stones, type StoneItem } from "@/content/stones";
+import { imageSlots } from "@/content/images";
 import {
   finishOptions,
   quantityUnits,
@@ -130,6 +131,7 @@ export function QuoteStepRequirement({
                   <span className="block relative w-full aspect-[3/2] rounded-[2px] overflow-hidden bg-obsidian/10">
                     <SiteImage
                       imageKey={stone.imageKeys.main}
+                      alt={imageSlots[stone.imageKeys.main].alt}
                       sizes="(max-width: 640px) 44vw, 150px"
                       className="w-full h-full object-cover"
                     />

@@ -22,6 +22,10 @@ export function StoneGallery({ items, stoneName }: StoneGalleryProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const galleryItems = items;
+  const selectedItem =
+    galleryItems.find((item) => item.key === selectedKey) ?? galleryItems[0];
+  const selectedAlt =
+    selectedItem?.photoAlt?.trim() || `${stoneName} granite photograph`;
 
   // Handle lightbox keyboard shortcuts & body scroll lock
   useEffect(() => {
@@ -56,6 +60,7 @@ export function StoneGallery({ items, stoneName }: StoneGalleryProps) {
         >
           <SiteImage
             imageKey={selectedKey}
+            alt={selectedAlt}
             priority
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 60vw, 650px"
             className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-[1.01]"
@@ -108,8 +113,7 @@ export function StoneGallery({ items, stoneName }: StoneGalleryProps) {
             >
               <SiteImage
                 imageKey={item.key}
-                alt=""
-                showDetailsInPlaceholder={false}
+                alt={`${stoneName} ${item.label.toLowerCase()} thumbnail`}
                 sizes="(max-width: 640px) 25vw, 150px"
                 className="w-full aspect-[3/2] object-cover"
               />
@@ -155,6 +159,7 @@ export function StoneGallery({ items, stoneName }: StoneGalleryProps) {
             <div className="w-full rounded-xs overflow-hidden border border-gold/30 bg-obsidian shadow-2xl">
               <SiteImage
                 imageKey={selectedKey}
+                alt={`${stoneName} — ${selectedItem.label.toLowerCase()} enlarged view`}
                 priority
                 className="w-full h-auto max-h-[80vh] object-contain"
               />

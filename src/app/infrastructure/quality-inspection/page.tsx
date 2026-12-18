@@ -13,6 +13,7 @@ import {
 import { FaqSection } from "@/components/sections";
 import { qualityInspectionFaqs } from "@/content/faqs";
 import { qualityInspectionContent } from "@/content/infrastructure";
+import { imageSlots } from "@/content/images";
 import { siteConfig } from "@/content/site";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -85,6 +86,7 @@ export default function QualityInspectionPage() {
               <article className="rounded-xs border border-stone/25 bg-ivory-surface overflow-hidden shadow-xs">
                 <SiteImage
                   imageKey="infra_raw_yard"
+                  alt={imageSlots.infra_raw_yard.alt}
                   className="w-full aspect-[3/2] object-cover"
                 />
                 <div className="p-6 space-y-2.5">
@@ -103,6 +105,7 @@ export default function QualityInspectionPage() {
               <article className="rounded-xs border border-stone/25 bg-ivory-surface overflow-hidden shadow-xs">
                 <SiteImage
                   imageKey="infra_multi_cutter"
+                  alt={imageSlots.infra_multi_cutter.alt}
                   className="w-full aspect-[3/2] object-cover"
                 />
                 <div className="p-6 space-y-2.5">
@@ -129,6 +132,7 @@ export default function QualityInspectionPage() {
               <article className="rounded-xs border border-stone/25 bg-ivory-surface overflow-hidden shadow-xs">
                 <SiteImage
                   imageKey="infra_inspection_area"
+                  alt={imageSlots.infra_inspection_area.alt}
                   className="w-full aspect-[3/2] object-cover"
                 />
                 <div className="p-6 space-y-2.5">
@@ -147,6 +151,7 @@ export default function QualityInspectionPage() {
               <article className="rounded-xs border border-stone/25 bg-ivory-surface overflow-hidden shadow-xs">
                 <SiteImage
                   imageKey="infra_delivery_packaging"
+                  alt={imageSlots.infra_delivery_packaging.alt}
                   className="w-full aspect-[3/2] object-cover"
                 />
                 <div className="p-6 space-y-2.5">

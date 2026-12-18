@@ -57,7 +57,12 @@ export function Header() {
           <div className="flex h-20 sm:h-24 items-center justify-between gap-4">
             {/* Big textless logo on the top-left */}
             <div className="flex shrink-0 items-center">
-              <Logo size="header" href="/" priority />
+              <Logo
+                size="header"
+                href="/"
+                alt="The Lumbini Exports logo"
+                priority
+              />
             </div>
 
             {/* Desktop Navigation Links */}

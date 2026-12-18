@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container, Section, Heading, Eyebrow, SiteImage } from "@/components/ui";
 import { homeContent } from "@/content/home";
+import { imageSlots } from "@/content/images";
 
 export function HomeHowWeWork() {
   const { howWeWork } = homeContent;
@@ -33,6 +34,7 @@ export function HomeHowWeWork() {
                 <div className="relative overflow-hidden bg-obsidian">
                   <SiteImage
                     imageKey={block.imageKey}
+                    alt={imageSlots[block.imageKey].alt}
                     className="w-full aspect-[3/2] object-cover group-hover:scale-103 transition-transform duration-500"
                   />
                   {/* Step Number Tag */}

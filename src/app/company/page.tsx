@@ -15,6 +15,7 @@ import { companyFaqs } from "@/content/faqs";
 import { FaqSection } from "@/components/sections";
 import { siteConfig } from "@/content/site";
 import { stones } from "@/content/stones";
+import { imageSlots } from "@/content/images";
 import { getPublishableCertificates } from "@/lib/certificates";
 import { JsonLd, getCompanyLocalBusinessJsonLd } from "@/components/seo/JsonLd";
 
@@ -129,6 +130,7 @@ export default function CompanyPage() {
               <figure className="relative p-2 border border-stone/30 rounded-xs bg-ivory-surface shadow-sm sm:after:content-[''] sm:after:block sm:after:absolute sm:after:-bottom-2.5 sm:after:-right-2.5 sm:after:h-12 sm:after:w-12 sm:after:border-r-2 sm:after:border-b-2 sm:after:border-gold/60 sm:after:pointer-events-none">
                 <SiteImage
                   imageKey={story.imageKey}
+                  alt={imageSlots[story.imageKey].alt}
                   className="w-full aspect-[4/3] rounded-xs object-cover"
                 />
                 <figcaption className="mt-2 px-1 text-xs font-sans text-stone-grey-text">
@@ -234,6 +236,7 @@ export default function CompanyPage() {
               <div className="w-56 sm:w-64 overflow-hidden rounded-xs bg-obsidian aspect-[4/3]">
                 <SiteImage
                   imageKey={solarFeature.imageKey}
+                  alt={imageSlots[solarFeature.imageKey].alt}
                   className="w-full h-full object-cover"
                 />
               </div>
