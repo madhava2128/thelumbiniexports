@@ -62,13 +62,9 @@ export function FaqSection({
                       <React.Fragment key={idx}>{part}</React.Fragment>
                     ) : (
                       <Link key={idx} href={part.href} className={linkClass}>
-                        {part.href === "/" && part.label === "Home" ? (
-                          <>
-                            Home<span className="sr-only"> page of The Lumbini Exports</span>
-                          </>
-                        ) : (
-                          part.label
-                        )}
+                        {part.href === "/" && part.label === "Home"
+                          ? "Home Page"
+                          : part.label}
                       </Link>
                     )
                   )}

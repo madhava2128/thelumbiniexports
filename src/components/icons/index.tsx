@@ -199,22 +199,19 @@ export function MapPinIcon({ className }: IconProps) {
   );
 }
 
-export function XIcon(props: IconProps) {
+export function XIcon({ className }: IconProps) {
   return (
-    <IconBase {...props}>
-      <path d="M4 4l16 16" />
-      <path d="M20 4L4 20" />
-    </IconBase>
+    <svg className={className} aria-hidden="true">
+      <use href="/icons/sprite.svg#x" />
+    </svg>
   );
 }
 
-export function LinkedInIcon(props: IconProps) {
+export function LinkedInIcon({ className }: IconProps) {
   return (
-    <IconBase {...props}>
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </IconBase>
+    <svg className={className} aria-hidden="true">
+      <use href="/icons/sprite.svg#linkedin" />
+    </svg>
   );
 }
 

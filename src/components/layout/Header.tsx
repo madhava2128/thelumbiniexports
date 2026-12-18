@@ -82,15 +82,7 @@ export function Header() {
                         : "text-ivory/85 hover:text-gold"
                     )}
                   >
-                    <span>
-                      {item.href === "/" ? (
-                        <>
-                          Home<span className="sr-only"> page of The Lumbini Exports</span>
-                        </>
-                      ) : (
-                        item.label
-                      )}
-                    </span>
+                    <span>{item.label}</span>
                     {isActive && (
                       <span
                         className="absolute bottom-0 left-0 right-0 h-[2px] bg-gold rounded-full transition-all duration-200"

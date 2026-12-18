@@ -372,6 +372,7 @@ function getRouteExpectations(publicRoutes) {
     "/terms": 350,
     "/privacy": 300,
     "/site-map": 50,
+    "/blog": 90,
   };
 
   const minImgsByPath = {
@@ -1412,7 +1413,7 @@ async function runBreadcrumbsSection() {
             const expected = expectedItems[i];
             const itemText = normalizeText(stripTags(liHtml));
             const expectedHtmlName =
-              expected.path === "/" ? "Home page of The Lumbini Exports" : expected.name;
+              expected.path === "/" ? "The Lumbini Exports" : expected.name;
 
             if (itemText !== expectedHtmlName) {
               routeFailures.push(

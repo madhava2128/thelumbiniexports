@@ -161,15 +161,7 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
                       : "text-ivory/85 hover:text-gold hover:bg-white/5"
                   )}
                 >
-                  <span>
-                    {item.href === "/" ? (
-                      <>
-                        Home<span className="sr-only"> page of The Lumbini Exports</span>
-                      </>
-                    ) : (
-                      item.label
-                    )}
-                  </span>
+                  <span>{item.label}</span>
                   {isActive && (
                     <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
                   )}

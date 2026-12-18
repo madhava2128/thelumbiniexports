@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Container, Section, Heading, Eyebrow, Breadcrumbs } from "@/components/ui";
+import { Container, Section, Heading, Eyebrow, Breadcrumbs, StrongText } from "@/components/ui";
 import { FaqSection } from "@/components/sections";
 import { type PageFaqConfig } from "@/content/faqs";
 import { type LegalDocument, LEGAL_LAST_UPDATED } from "@/content/legal";
@@ -125,7 +125,7 @@ export function LegalPageLayout({ document, routePath, faq }: LegalPageLayoutPro
                     <div className="type-body text-stone-grey-text space-y-3 text-sm sm:text-base leading-relaxed">
                       {section.paragraphs.map((p, pIdx) => (
                         <p key={pIdx} className="whitespace-pre-line">
-                          {p}
+                          <StrongText text={p} />
                         </p>
                       ))}
                     </div>

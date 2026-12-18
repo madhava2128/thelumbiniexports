@@ -52,14 +52,14 @@ export const termsContent: LegalDocument = {
       title: "3. Product Information & Natural Stone Variations",
       paragraphs: [
         "All descriptions, photographs, digital textures, dimensions, and specifications presented on this website are provided for illustrative and indicative purposes only.",
-        "Natural stone—including our quarried granite varieties—is an inherent product of geological formation. Consequently, every slab and block exhibits natural variations in veining, colour tone, crystalline distribution, fissure patterns, and surface texture. Physical samples, digital photographs, and catalog entries provide a general representation of color and grain structure, but do not guarantee exact uniformity across shipments.",
+        "Natural stone—including our quarried granite varieties—is an inherent product of geological formation. Consequently, every slab and block exhibits natural variations in veining, colour tone, crystalline distribution, fissure patterns, and surface texture. Physical samples, digital photographs, and catalog entries provide a general representation of color and grain structure, but **do not guarantee exact uniformity across shipments**.",
       ],
     },
     {
       id: "quotations",
       title: "4. Quotations & Non-Binding Inquiries",
       paragraphs: [
-        "Submitting an inquiry through our 'Request a Quote' form or receiving preliminary estimates via email does not constitute a legally binding sales contract or an irrevocable offer.",
+        "Submitting an inquiry through our 'Request a Quote' form or receiving preliminary estimates via email **does not constitute a legally binding sales contract** or an irrevocable offer.",
         "A binding commercial supply agreement is formed only upon the issuance and mutual written acceptance of an official proforma invoice or written sales contract signed by authorized representatives of The Lumbini Exports, subject to confirmed payment terms, dimensional cutting schedules, and shipping schedules.",
       ],
     },
@@ -76,7 +76,7 @@ export const termsContent: LegalDocument = {
       title: "6. Limitation of Liability",
       paragraphs: [
         "While we endeavor to keep the information on this website accurate and up to date, The Lumbini Exports makes no warranties or representations of any kind, express or implied, regarding the completeness, accuracy, reliability, or suitability of the website content.",
-        "To the maximum extent permitted by applicable law, The Lumbini Exports shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising out of your access to, use of, or inability to use this website or any reliance placed on its content.",
+        "To the maximum extent permitted by applicable law, The Lumbini Exports **shall not be liable for any direct, indirect, incidental, consequential, or punitive damages** arising out of your access to, use of, or inability to use this website or any reliance placed on its content.",
       ],
     },
     {
@@ -92,7 +92,7 @@ export const termsContent: LegalDocument = {
       title: "8. Governing Law & Jurisdiction",
       paragraphs: [
         "These Terms & Conditions and any dispute or claim arising out of or in connection with them or your use of this website shall be governed by and construed in accordance with the laws of India.",
-        "The competent courts located in the State of Telangana, India, shall have exclusive jurisdiction to settle any dispute or legal claim arising under or related to these Terms.",
+        "The **competent courts located in the State of Telangana, India, shall have exclusive jurisdiction** to settle any dispute or legal claim arising under or related to these Terms.",
       ],
     },
     {
@@ -126,7 +126,7 @@ export const privacyContent: LegalDocument = {
       paragraphs: [
         "The Lumbini Exports collects and processes your information solely for legitimate commercial business purposes, specifically to:",
         "• Evaluate your stone cutting, slab calibration, and architectural specifications.\n• Calculate itemized wholesale price estimates and freight logistics (FOB or CIF).\n• Communicate directly with you regarding your request and provide technical product data.\n• Manage our commercial relationship and fulfill subsequent stone supply agreements.",
-        "We do not sell, rent, lease, or trade your personal or business contact information to third parties for marketing purposes.",
+        "**We do not sell, rent, lease, or trade your personal or business contact information** to third parties for marketing purposes.",
       ],
     },
     {
@@ -134,14 +134,14 @@ export const privacyContent: LegalDocument = {
       title: "3. Data Transmission & Email Delivery",
       paragraphs: [
         "All data submitted through our quotation forms is encrypted in transit using standard Transport Layer Security (TLS/HTTPS).",
-        "Quote inquiries are transmitted directly to our sales and technical estimation team via a specialized transactional email delivery service provider (Resend). Inquiries are held in secure email systems accessed only by authorized personnel responsible for quoting and order execution.",
+        "Quote inquiries are transmitted directly to our sales and technical estimation team via a specialized **transactional email delivery service provider (Resend)**. Inquiries are held in secure email systems accessed only by authorized personnel responsible for quoting and order execution.",
       ],
     },
     {
       id: "retention",
       title: "4. Data Retention",
       paragraphs: [
-        "We retain your inquiry details and contact information for as long as necessary to fulfill the commercial purpose for which it was gathered, including responding to quote requests, maintaining commercial records, and satisfying applicable tax, accounting, or legal requirements under Indian law.",
+        "We retain your inquiry details and contact information **for as long as necessary to fulfill the commercial purpose** for which it was gathered, including responding to quote requests, maintaining commercial records, and satisfying applicable tax, accounting, or legal requirements under Indian law.",
       ],
     },
     {
@@ -149,7 +149,7 @@ export const privacyContent: LegalDocument = {
       title: "5. Your Rights & Contact Route",
       paragraphs: [
         "You have the right to request access to the personal data we hold about you, request corrections to any inaccurate information, or request the deletion of your contact records from our active communications list.",
-        "To exercise any of these rights, or if you have questions regarding our data practices, please email our administrative team at thelumbiniexports@gmail.com. We will respond promptly to verified requests.",
+        "To exercise any of these rights, or if you have questions regarding our data practices, please email our administrative team at **thelumbiniexports@gmail.com**. We will respond promptly to verified requests.",
       ],
     },
     {

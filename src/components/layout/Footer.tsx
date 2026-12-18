@@ -60,7 +60,7 @@ export function Footer() {
                           target="_blank"
                           rel="me noopener noreferrer"
                           aria-label={`The Lumbini Exports on ${item.label}`}
-                          className="inline-flex h-11 w-11 items-center justify-center rounded-xs border border-gold/35 bg-white/5 text-gold hover:bg-gold/15 hover:border-gold hover:text-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                          className="footer-social-btn"
                         >
                           <SocialIcon platform={item.id} />
                         </a>
@@ -74,8 +74,8 @@ export function Footer() {
             {/* Address Cards & Registration */}
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-ivory/70">
               {/* Factory & Processing Unit */}
-              <div className="bg-white/5 border border-gold/15 rounded-sm p-3.5 space-y-1.5 hover:border-gold/30 transition-colors">
-                <span className="text-gold font-medium block uppercase tracking-wider text-[11px]">
+              <div className="footer-address-card space-y-1.5">
+                <span className="footer-address-label">
                   {siteConfig.addresses.physicalUnit.label}
                 </span>
                 <p className="leading-relaxed text-ivory/80 text-[11px]">
@@ -97,8 +97,8 @@ export function Footer() {
               </div>
 
               {/* Registered Corporate Office */}
-              <div className="bg-white/5 border border-gold/15 rounded-sm p-3.5 space-y-1.5 hover:border-gold/30 transition-colors">
-                <span className="text-gold font-medium block uppercase tracking-wider text-[11px]">
+              <div className="footer-address-card space-y-1.5">
+                <span className="footer-address-label">
                   {siteConfig.addresses.registeredOffice.label}
                 </span>
                 <p className="leading-relaxed text-ivory/80 text-[11px]">
@@ -120,7 +120,7 @@ export function Footer() {
 
           {/* Column 2: Quick Links (2 cols) */}
           <nav aria-label="Footer navigation" className="lg:col-span-2 space-y-4">
-            <p className="type-label text-gold tracking-widest text-xs uppercase border-b border-gold/20 pb-2">
+            <p className="footer-heading">
               Navigation
             </p>
             <ul className="space-y-2.5">
@@ -136,7 +136,7 @@ export function Footer() {
 
           {/* Column 3: Granite (2 cols) */}
           <nav aria-label="Granite collection links" className="lg:col-span-2 space-y-4">
-            <p className="type-label text-gold tracking-widest text-xs uppercase border-b border-gold/20 pb-2">
+            <p className="footer-heading">
               Granite
             </p>
             <ul className="space-y-2.5">
@@ -152,14 +152,14 @@ export function Footer() {
 
           {/* Column 4: Direct Export Desk & Inquiries (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <p className="type-label text-gold tracking-widest text-xs uppercase border-b border-gold/20 pb-2">
+            <p className="footer-heading">
               Export Desk
             </p>
             <div className="space-y-3.5 text-sm text-ivory/85">
               {/* Contact Person */}
               {siteConfig.contactPerson && (
                 <div>
-                  <span className="text-[11px] text-stone block uppercase tracking-wider">
+                  <span className="footer-desk-label">
                     Contact Person
                   </span>
                   <span className="text-ivory font-semibold text-sm block">
@@ -170,7 +170,7 @@ export function Footer() {
 
               {/* Email */}
               <div>
-                <span className="text-[11px] text-stone block uppercase tracking-wider">
+                <span className="footer-desk-label">
                   Official Email
                 </span>
                 <a
@@ -185,7 +185,7 @@ export function Footer() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                 {siteConfig.phone && (
                   <div>
-                    <span className="text-[11px] text-stone block uppercase tracking-wider">
+                    <span className="footer-desk-label">
                       Primary
                     </span>
                     <a
@@ -199,7 +199,7 @@ export function Footer() {
 
                 {siteConfig.secondaryPhone && (
                   <div>
-                    <span className="text-[11px] text-stone block uppercase tracking-wider">
+                    <span className="footer-desk-label">
                       Secondary
                     </span>
                     <a

@@ -68,13 +68,7 @@ export function Breadcrumbs({
                         : "text-ivory/85 hover:text-ivory focus-visible:text-ivory"
                     )}
                   >
-                    {item.path === "/" ? (
-                      <>
-                        Home<span className="sr-only"> page of The Lumbini Exports</span>
-                      </>
-                    ) : (
-                      item.name
-                    )}
+                    {item.path === "/" ? "The Lumbini Exports" : item.name}
                   </Link>
                 )}
               </li>

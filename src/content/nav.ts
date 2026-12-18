@@ -14,7 +14,7 @@ export interface NavItem {
 }
 
 export const headerNav: NavItem[] = [
-  { label: "Home", href: "/" },
+  { label: "Home Page", href: "/" },
   { label: "About Us", href: "/company" },
   { label: "Granite Collection", href: "/collection" },
   { label: "Our Infrastructure", href: "/infrastructure" },

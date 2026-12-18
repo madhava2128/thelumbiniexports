@@ -93,6 +93,62 @@ body {
   .footer-link {
     @apply text-sm text-ivory/80 hover:text-gold transition-colors inline-block py-0.5;
   }
+  .footer-heading {
+    font-family: var(--font-dm-sans), sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid rgb(184 147 90 / 0.2);
+    padding-bottom: 0.5rem;
+  }
+  .footer-social-btn {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    border: 1px solid rgb(184 147 90 / 0.35);
+    background-color: rgb(255 255 255 / 0.05);
+    color: var(--gold);
+    transition: color 150ms, background-color 150ms, border-color 150ms;
+  }
+  .footer-social-btn:hover {
+    background-color: rgb(184 147 90 / 0.15);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+  .footer-social-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .footer-address-card {
+    background-color: rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(184 147 90 / 0.15);
+    border-radius: 2px;
+    padding: 0.875rem;
+    transition: border-color 150ms;
+  }
+  .footer-address-card:hover {
+    border-color: rgb(184 147 90 / 0.3);
+  }
+  .footer-address-label {
+    color: var(--gold);
+    font-weight: 500;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+  }
+  .footer-desk-label {
+    font-size: 11px;
+    color: var(--stone);
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
   .stone-card {
     @apply relative h-full flex flex-col justify-between overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/50 hover:-translate-y-1 transition-all duration-300;
   }

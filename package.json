@@ -10,6 +10,7 @@
     "test": "node --test scripts/test-credential-verification.mjs",
     "test:verify": "node --test scripts/test-credential-verification.mjs",
     "check-pages": "node scripts/check-pages.mjs",
+    "check-anchors": "node scripts/check-anchors.mjs",
     "check-seo": "node scripts/check-seo.mjs",
     "check-bing": "node scripts/check-bing.mjs",
     "check-blog": "node scripts/check-blog.mjs",
