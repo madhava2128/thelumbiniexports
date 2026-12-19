@@ -10,13 +10,13 @@ Measured against raw SSR HTML from production server (`http://localhost:3000`).
 | `/company` | 115.0 KB | 7.3 KB | **6.33%** | 66.4 KB (57.8%) | 23.3 KB (20.2%) | 0.7 KB (8) | 1.2 KB | 1.1 KB | 0.0 KB |
 | `/collection` | 92.8 KB | 6.0 KB | **6.45%** | 46.2 KB (49.8%) | 17.3 KB (18.6%) | 0.7 KB (8) | 1.3 KB | 1.1 KB | 0.0 KB |
 | `/granite-comparison` | 83.5 KB | 5.9 KB | **7.02%** | 49.2 KB (58.9%) | 14.9 KB (17.8%) | 0.7 KB (8) | 0.4 KB | 1.1 KB | 0.0 KB |
-| `/collection/tan-brown` | 120.9 KB | 7.2 KB | **5.96%** | 61.3 KB (50.7%) | 22.7 KB (18.7%) | 0.8 KB (9) | 1.3 KB | 1.1 KB | 0.0 KB |
-| `/collection/peacock-brown` | 118.3 KB | 6.8 KB | **5.77%** | 59.6 KB (50.4%) | 22.1 KB (18.7%) | 0.8 KB (9) | 1.4 KB | 1.1 KB | 0.0 KB |
-| `/collection/royal-blue` | 120.5 KB | 7.1 KB | **5.90%** | 61.0 KB (50.7%) | 22.8 KB (18.9%) | 0.8 KB (9) | 1.3 KB | 1.1 KB | 0.0 KB |
-| `/collection/safari-blue` | 116.5 KB | 6.5 KB | **5.61%** | 58.7 KB (50.4%) | 21.8 KB (18.7%) | 0.8 KB (9) | 1.3 KB | 1.1 KB | 0.0 KB |
-| `/collection/honey-blue` | 116.8 KB | 6.6 KB | **5.66%** | 58.9 KB (50.4%) | 21.8 KB (18.7%) | 0.8 KB (9) | 1.3 KB | 1.1 KB | 0.0 KB |
-| `/collection/lapotra` | 120.7 KB | 6.9 KB | **5.72%** | 61.5 KB (50.9%) | 22.8 KB (18.9%) | 0.8 KB (9) | 1.3 KB | 1.1 KB | 0.0 KB |
-| `/collection/flaming` | 121.7 KB | 7.0 KB | **5.79%** | 62.2 KB (51.2%) | 23.2 KB (19.0%) | 0.8 KB (9) | 1.2 KB | 1.1 KB | 0.0 KB |
+| `/collection/tan-brown` | 118.9 KB | 7.2 KB | **6.06%** | 60.2 KB (50.6%) | 22.7 KB (19.1%) | 0.8 KB (9) | 0.4 KB | 1.1 KB | 0.0 KB |
+| `/collection/peacock-brown` | 116.2 KB | 6.8 KB | **5.88%** | 58.5 KB (50.3%) | 22.1 KB (19.0%) | 0.8 KB (9) | 0.5 KB | 1.1 KB | 0.0 KB |
+| `/collection/royal-blue` | 118.6 KB | 7.1 KB | **5.99%** | 60.0 KB (50.6%) | 22.8 KB (19.2%) | 0.8 KB (9) | 0.4 KB | 1.1 KB | 0.0 KB |
+| `/collection/safari-blue` | 114.5 KB | 6.5 KB | **5.71%** | 57.6 KB (50.3%) | 21.8 KB (19.0%) | 0.8 KB (9) | 0.4 KB | 1.1 KB | 0.0 KB |
+| `/collection/honey-blue` | 114.8 KB | 6.6 KB | **5.76%** | 57.8 KB (50.3%) | 21.8 KB (19.0%) | 0.8 KB (9) | 0.4 KB | 1.1 KB | 0.0 KB |
+| `/collection/lapotra` | 118.7 KB | 6.9 KB | **5.82%** | 60.3 KB (50.8%) | 22.8 KB (19.2%) | 0.8 KB (9) | 0.4 KB | 1.1 KB | 0.0 KB |
+| `/collection/flaming` | 119.9 KB | 7.0 KB | **5.88%** | 61.2 KB (51.1%) | 23.2 KB (19.3%) | 0.8 KB (9) | 0.4 KB | 1.1 KB | 0.0 KB |
 | `/infrastructure` | 116.5 KB | 5.9 KB | **5.10%** | 64.1 KB (55.0%) | 20.8 KB (17.9%) | 0.7 KB (8) | 0.3 KB | 1.1 KB | 0.0 KB |
 | `/infrastructure/quality-inspection` | 79.0 KB | 4.2 KB | **5.38%** | 44.7 KB (56.6%) | 13.0 KB (16.5%) | 0.7 KB (8) | 0.5 KB | 1.1 KB | 0.0 KB |
 | `/blog` | 96.1 KB | 2.8 KB | **2.92%** | 54.9 KB (57.1%) | 15.1 KB (15.7%) | 6.1 KB (23) | 1.4 KB | 1.1 KB | 0.0 KB |
@@ -39,13 +39,13 @@ In Next.js App Router SSR responses, the `self.__next_f` React Server Component 
 - `/company` (**6.33%**, 7.3 KB visible text / 115.0 KB HTML): Next.js `__next_f` payload (66.4 KB, 57.8%) + framework scripts (1.1 KB) + class attributes (23.3 KB, 20.2%) account for the majority of non-text bytes.
 - `/collection` (**6.45%**, 6.0 KB visible text / 92.8 KB HTML): Next.js `__next_f` payload (46.2 KB, 49.8%) + framework scripts (1.1 KB) + class attributes (17.3 KB, 18.6%) account for the majority of non-text bytes.
 - `/granite-comparison` (**7.02%**, 5.9 KB visible text / 83.5 KB HTML): Next.js `__next_f` payload (49.2 KB, 58.9%) + framework scripts (1.1 KB) + class attributes (14.9 KB, 17.8%) account for the majority of non-text bytes.
-- `/collection/tan-brown` (**5.96%**, 7.2 KB visible text / 120.9 KB HTML): Next.js `__next_f` payload (61.3 KB, 50.7%) + framework scripts (1.1 KB) + class attributes (22.7 KB, 18.7%) account for the majority of non-text bytes.
-- `/collection/peacock-brown` (**5.77%**, 6.8 KB visible text / 118.3 KB HTML): Next.js `__next_f` payload (59.6 KB, 50.4%) + framework scripts (1.1 KB) + class attributes (22.1 KB, 18.7%) account for the majority of non-text bytes.
-- `/collection/royal-blue` (**5.90%**, 7.1 KB visible text / 120.5 KB HTML): Next.js `__next_f` payload (61.0 KB, 50.7%) + framework scripts (1.1 KB) + class attributes (22.8 KB, 18.9%) account for the majority of non-text bytes.
-- `/collection/safari-blue` (**5.61%**, 6.5 KB visible text / 116.5 KB HTML): Next.js `__next_f` payload (58.7 KB, 50.4%) + framework scripts (1.1 KB) + class attributes (21.8 KB, 18.7%) account for the majority of non-text bytes.
-- `/collection/honey-blue` (**5.66%**, 6.6 KB visible text / 116.8 KB HTML): Next.js `__next_f` payload (58.9 KB, 50.4%) + framework scripts (1.1 KB) + class attributes (21.8 KB, 18.7%) account for the majority of non-text bytes.
-- `/collection/lapotra` (**5.72%**, 6.9 KB visible text / 120.7 KB HTML): Next.js `__next_f` payload (61.5 KB, 50.9%) + framework scripts (1.1 KB) + class attributes (22.8 KB, 18.9%) account for the majority of non-text bytes.
-- `/collection/flaming` (**5.79%**, 7.0 KB visible text / 121.7 KB HTML): Next.js `__next_f` payload (62.2 KB, 51.2%) + framework scripts (1.1 KB) + class attributes (23.2 KB, 19.0%) account for the majority of non-text bytes.
+- `/collection/tan-brown` (**6.06%**, 7.2 KB visible text / 118.9 KB HTML): Next.js `__next_f` payload (60.2 KB, 50.6%) + framework scripts (1.1 KB) + class attributes (22.7 KB, 19.1%) account for the majority of non-text bytes.
+- `/collection/peacock-brown` (**5.88%**, 6.8 KB visible text / 116.2 KB HTML): Next.js `__next_f` payload (58.5 KB, 50.3%) + framework scripts (1.1 KB) + class attributes (22.1 KB, 19.0%) account for the majority of non-text bytes.
+- `/collection/royal-blue` (**5.99%**, 7.1 KB visible text / 118.6 KB HTML): Next.js `__next_f` payload (60.0 KB, 50.6%) + framework scripts (1.1 KB) + class attributes (22.8 KB, 19.2%) account for the majority of non-text bytes.
+- `/collection/safari-blue` (**5.71%**, 6.5 KB visible text / 114.5 KB HTML): Next.js `__next_f` payload (57.6 KB, 50.3%) + framework scripts (1.1 KB) + class attributes (21.8 KB, 19.0%) account for the majority of non-text bytes.
+- `/collection/honey-blue` (**5.76%**, 6.6 KB visible text / 114.8 KB HTML): Next.js `__next_f` payload (57.8 KB, 50.3%) + framework scripts (1.1 KB) + class attributes (21.8 KB, 19.0%) account for the majority of non-text bytes.
+- `/collection/lapotra` (**5.82%**, 6.9 KB visible text / 118.7 KB HTML): Next.js `__next_f` payload (60.3 KB, 50.8%) + framework scripts (1.1 KB) + class attributes (22.8 KB, 19.2%) account for the majority of non-text bytes.
+- `/collection/flaming` (**5.88%**, 7.0 KB visible text / 119.9 KB HTML): Next.js `__next_f` payload (61.2 KB, 51.1%) + framework scripts (1.1 KB) + class attributes (23.2 KB, 19.3%) account for the majority of non-text bytes.
 - `/infrastructure` (**5.10%**, 5.9 KB visible text / 116.5 KB HTML): Next.js `__next_f` payload (64.1 KB, 55.0%) + framework scripts (1.1 KB) + class attributes (20.8 KB, 17.9%) account for the majority of non-text bytes.
 - `/infrastructure/quality-inspection` (**5.38%**, 4.2 KB visible text / 79.0 KB HTML): Next.js `__next_f` payload (44.7 KB, 56.6%) + framework scripts (1.1 KB) + class attributes (13.0 KB, 16.5%) account for the majority of non-text bytes.
 - `/blog` (**2.92%**, 2.8 KB visible text / 96.1 KB HTML): Next.js `__next_f` payload (54.9 KB, 57.1%) + framework scripts (1.1 KB) + class attributes (15.1 KB, 15.7%) account for the majority of non-text bytes.

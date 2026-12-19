@@ -2862,6 +2862,153 @@ async function runZeroImpressionsTargetsSection() {
   return failures;
 }
 
+const SITE_JSONLD_URL_KEYS = new Set([
+  "@id",
+  "url",
+  "item",
+  "image",
+  "logo",
+  "mainEntityOfPage",
+]);
+
+function walkJsonLdNodes(node, visit) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    for (const item of node) walkJsonLdNodes(item, visit);
+    return;
+  }
+  visit(node);
+  for (const val of Object.values(node)) {
+    if (val && typeof val === "object") {
+      walkJsonLdNodes(val, visit);
+    }
+  }
+}
+
+async function runStructuredDataSection() {
+  const { getPublicRoutes, getProductionWwwHost } = loadRoutesModule();
+  const baseUrl = getProductionWwwHost();
+  const expectedHost = new URL(baseUrl).host;
+  const publicRoutes = getPublicRoutes();
+  const testPaths = Array.from(
+    new Set([...publicRoutes.map((r) => r.path), "/site-map", "/non-existent-404"])
+  );
+
+  console.log("======================================================");
+  console.log("STRUCTURED DATA AUDIT (No Stone Product Schema, Valid JSON-LD, Absolute WWW URLs)");
+  console.log(`Server: ${TEST_HOST}`);
+  console.log(`Expected JSON-LD Origin: https://${expectedHost}`);
+  console.log("======================================================\n");
+
+  let failures = 0;
+
+  for (const routePath of testPaths) {
+    const res = await fetch(`${TEST_HOST}${routePath}`, {
+      headers: { Accept: "text/html" },
+      redirect: "manual",
+    });
+    const html = await res.text();
+    const isStonePage = routePath.startsWith("/collection/");
+    const routeFailures = [];
+    const foundTypes = [];
+
+    // Check Microdata / RDFa for Product on stone pages
+    if (isStonePage) {
+      if (/\bitemtype\s*=\s*["'][^"']*Product\b/i.test(html) || /\btypeof\s*=\s*["'][^"']*Product\b/i.test(html)) {
+        routeFailures.push("Stone page contains Microdata/RDFa Product markup");
+      }
+      if (/\b(itemtype|itemprop|itemscope|typeof|vocab)\s*=/i.test(html)) {
+        // Also guard against any unexpected schema attributes claiming Product
+        for (const m of html.matchAll(/\b(?:itemtype|typeof)\s*=\s*["']([^"']*)["']/gi)) {
+          if (/product/i.test(m[1])) {
+            routeFailures.push(`Stone page contains prohibited Product attribute: ${m[1]}`);
+          }
+        }
+      }
+    }
+
+    const scriptMatches = [
+      ...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi),
+    ];
+
+    for (const [idx, m] of scriptMatches.entries()) {
+      const rawJson = m[1].trim();
+      if (!rawJson) {
+        routeFailures.push(`JSON-LD block #${idx + 1} is empty`);
+        continue;
+      }
+
+      let parsed;
+      try {
+        parsed = JSON.parse(rawJson);
+      } catch (err) {
+        routeFailures.push(`JSON-LD block #${idx + 1} failed to parse: ${err.message}`);
+        continue;
+      }
+
+      const topNodes = Array.isArray(parsed) ? parsed : [parsed];
+      for (const topNode of topNodes) {
+        if (topNode && typeof topNode === "object") {
+          const topTypes = Array.isArray(topNode["@type"])
+            ? topNode["@type"]
+            : [topNode["@type"]];
+          for (const t of topTypes) {
+            if (t) foundTypes.push(t);
+          }
+        }
+      }
+
+      walkJsonLdNodes(parsed, (node) => {
+        const types = Array.isArray(node["@type"])
+          ? node["@type"]
+          : node["@type"]
+          ? [node["@type"]]
+          : [];
+
+        if (types.includes("Product")) {
+          if (isStonePage) {
+            routeFailures.push(`Stone page must not contain Product schema (@type=Product)`);
+          } else if (!node.offers && !node.review && !node.aggregateRating) {
+            routeFailures.push(`Product JSON-LD missing offers, review, and aggregateRating`);
+          }
+        }
+
+        for (const [key, val] of Object.entries(node)) {
+          if (!SITE_JSONLD_URL_KEYS.has(key) || typeof val !== "string") continue;
+          let urlObj;
+          try {
+            urlObj = new URL(val);
+          } catch {
+            routeFailures.push(`JSON-LD "${key}" is not an absolute URL: "${val}"`);
+            continue;
+          }
+          if (urlObj.protocol !== "https:" || urlObj.host !== expectedHost) {
+            routeFailures.push(
+              `JSON-LD "${key}" must use https://${expectedHost}, got "${val}"`
+            );
+          }
+        }
+      });
+    }
+
+    if (routeFailures.length > 0) {
+      failures++;
+      console.log(`❌ FAIL ${routePath} -> ${routeFailures.join(" | ")}`);
+    } else {
+      console.log(
+        `✅ PASS ${routePath} | blocks=${scriptMatches.length} | @types=[${foundTypes.join(", ")}]`
+      );
+    }
+  }
+
+  console.log("\n======================================================");
+  console.log(
+    `Structured Data Checks Summary: ${testPaths.length - failures}/${testPaths.length} PASSED, ${failures} FAILED`
+  );
+  console.log("======================================================\n");
+  return failures;
+}
+
 async function main() {
   const styleAuditMap = new Map();
   const httpAuditMap = new Map();
@@ -2891,6 +3038,7 @@ async function main() {
   const targetUrlFailures = await runZeroImpressionsTargetsSection();
   const tagFailures = await runTagsSection(tagsAuditMap);
   const strongFailures = await runStrongSection(strongAuditMap);
+  const structuredDataFailures = await runStructuredDataSection();
   const totalFailures =
     renderingFailures +
     headingFailures +
@@ -2907,7 +3055,8 @@ async function main() {
     socialLinkFailures +
     targetUrlFailures +
     tagFailures +
-    strongFailures;
+    strongFailures +
+    structuredDataFailures;
   assert.equal(totalFailures, 0, `${totalFailures} SEO check failure(s)`);
 }
 

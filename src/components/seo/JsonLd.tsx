@@ -1,10 +1,8 @@
 import React from "react";
 import { siteConfig, socials } from "@/content/site";
 import { imageSlots } from "@/content/images";
-import { type StoneItem } from "@/content/stones";
 import type { BlogPost } from "@/lib/blog";
 import { getProductionWwwHost, toAbsoluteUrl, type BreadcrumbItem } from "@/lib/routes";
-import { stripStrongMarkers } from "@/lib/text";
 
 export function JsonLd({
   data,
@@ -152,7 +150,7 @@ export function getBreadcrumbJsonLd(
 /**
  * Generates ItemList structured data for Collection page.
  */
-export function getCollectionJsonLd(stones: StoneItem[]) {
+export function getCollectionJsonLd(stones: { slug: string; name: string }[]) {
   const baseUrl = getProductionWwwHost();
   return {
     "@context": "https://schema.org",
@@ -164,36 +162,6 @@ export function getCollectionJsonLd(stones: StoneItem[]) {
       name: stone.name,
       url: toAbsoluteUrl(`/collection/${stone.slug}`, baseUrl),
     })),
-  };
-}
-
-/**
- * Generates Product structured data for a Stone page.
- * Every field matches visible page content. Strictly NO offers, prices, ratings or reviews.
- */
-export function getStoneProductJsonLd(stone: StoneItem) {
-  const baseUrl = getProductionWwwHost();
-  const mainSlot = imageSlots[stone.imageKeys.main];
-  const imageUrl = mainSlot?.src
-    ? toAbsoluteUrl(mainSlot.src, baseUrl)
-    : undefined;
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: stone.name,
-    description: stripStrongMarkers(`${stone.shortDescription} ${stone.longDescription}`),
-    ...(imageUrl ? { image: imageUrl } : {}),
-    category: `Natural Granite - ${stone.category}`,
-    brand: {
-      "@type": "Brand",
-      name: siteConfig.name,
-    },
-    manufacturer: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: baseUrl,
-    },
   };
 }
 

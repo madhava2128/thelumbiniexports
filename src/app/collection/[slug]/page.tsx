@@ -22,10 +22,6 @@ import { stones, getStoneBySlug } from "@/content/stones";
 import { imageSlots } from "@/content/images";
 import { getStoneFaqs } from "@/content/faqs";
 import { FaqSection } from "@/components/sections";
-import {
-  JsonLd,
-  getStoneProductJsonLd,
-} from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { getRelatedPublishedPostsForStone } from "@/lib/blog";
 
@@ -80,9 +76,6 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
 
   return (
     <div className="flex-1">
-      {/* Structured data: Product */}
-      <JsonLd data={getStoneProductJsonLd(stone)} />
-
       {/* 1. Main Detail Section on Ivory Stone */}
       <Section background="ivory" spacing="default" className="pt-6 sm:pt-8 pb-16">
         <Container>
