@@ -106,10 +106,12 @@ export default async function BlogArchivePage({ params }: BlogArchivePageProps) 
 
       <Section background="ivory" spacing="spacious">
         <Container>
-          <div className="space-y-6">
-            {posts.map((post) => (
-              <PostCard key={post.slug} post={post} variant="list" />
-            ))}
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {posts.map((post, index) => (
+                <PostCard key={post.slug} post={post} priority={index === 0} />
+              ))}
+            </div>
 
             <nav
               aria-label="Blog archive pagination"

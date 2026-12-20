@@ -30,7 +30,6 @@ export default function BlogIndexPage() {
   const allPublished = getPublishedBlogPosts();
   const totalPages = getBlogTotalPages(allPublished.length);
   const posts = allPublished.slice(0, BLOG_PAGE_SIZE);
-  const [featuredPost, ...otherPosts] = posts;
 
   return (
     <div className="flex-1">
@@ -90,23 +89,11 @@ export default function BlogIndexPage() {
             </div>
           ) : (
             <div className="space-y-10">
-              {featuredPost && <PostCard post={featuredPost} variant="featured" />}
-
-              {otherPosts.length > 0 && (
-                <div className="space-y-5">
-                  <div className="border-b border-stone/20 pb-3">
-                    <Heading variant="section" as="h2" className="text-obsidian text-2xl sm:text-3xl">
-                      Recent Granite Articles
-                    </Heading>
-                  </div>
-
-                  <div className="space-y-5">
-                    {otherPosts.map((post) => (
-                      <PostCard key={post.slug} post={post} variant="list" />
-                    ))}
-                  </div>
-                </div>
-              )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {posts.map((post, index) => (
+                  <PostCard key={post.slug} post={post} priority={index === 0} />
+                ))}
+              </div>
 
               {totalPages > 1 && (
                 <nav

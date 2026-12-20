@@ -2,101 +2,50 @@ import React from "react";
 import Link from "next/link";
 import { SiteImage } from "@/components/ui";
 import type { BlogPost } from "@/lib/blog";
-import { PostMeta } from "./PostMeta";
+import { formatBlogDate } from "./PostMeta";
 
 export interface PostCardProps {
   post: BlogPost;
-  variant?: "featured" | "list";
+  priority?: boolean;
 }
 
 /**
- * Editorial post preview card defined once for `/blog`:
- * - `featured`: large asymmetric card with cover image on the left.
- * - `list`: clean horizontal editorial row for subsequent articles.
- * Each card exposes a single anchor link whose visible text is the article title.
+ * Uniform editorial grid card for `/blog` and `/blog/page/[page]`:
+ * - 16:9 image on top using `SiteImage` (`width`, `height`, responsive `sizes`)
+ * - `<time datetime="YYYY-MM-DD">` publication date
+ * - Plain-text `<h2>` wrapped in a single stretched `<Link>` covering the card
+ * - 3-line clamped description; zero shadows, scale transforms, gradients, or icons
  */
-export function PostCard({ post, variant = "list" }: PostCardProps) {
-  if (variant === "featured") {
-    return (
-      <article className="blog-card overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-6 overflow-hidden bg-obsidian aspect-[3/2] lg:aspect-auto lg:min-h-[320px]">
-            <SiteImage
-              imageKey={post.coverImage}
-              alt={post.coverAlt}
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="w-full h-full object-cover"
-            />
-          </div>
-
-          <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5">
-            <div className="space-y-3">
-              <span className="inline-flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-wider text-sage">
-                <span className="w-4 h-px bg-gold shrink-0" aria-hidden="true" />
-                Featured Guide
-              </span>
-
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-obsidian leading-tight tracking-tight">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="hover:text-gold-hover underline decoration-gold/40 underline-offset-4 hover:decoration-gold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-xs"
-                >
-                  {post.title}
-                </Link>
-              </h2>
-
-              <p className="text-base text-stone-grey-text leading-relaxed">
-                {post.description}
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-stone/15">
-              <PostMeta
-                publishedAt={post.publishedAt}
-                updatedAt={post.updatedAt}
-                readingTimeText={post.readingTimeText}
-              />
-            </div>
-          </div>
-        </div>
-      </article>
-    );
-  }
-
+export function PostCard({ post, priority = false }: PostCardProps) {
   return (
-    <article className="blog-card p-5 sm:p-6">
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-        <div className="sm:col-span-4 lg:col-span-3 overflow-hidden rounded-xs bg-obsidian aspect-[3/2]">
-          <SiteImage
-            imageKey={post.coverImage}
-            alt={post.coverAlt}
-            sizes="(max-width: 640px) 100vw, 240px"
-            className="w-full h-full object-cover"
-          />
-        </div>
+    <article className="relative h-full flex flex-col overflow-hidden rounded-xs bg-ivory-surface border border-stone/20 transition-colors duration-200 hover:border-gold/60 has-[a:focus-visible]:border-gold">
+      <div className="aspect-video w-full overflow-hidden bg-obsidian">
+        <SiteImage
+          imageKey={post.coverImage}
+          alt={post.coverAlt}
+          priority={priority}
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          className="aspect-video w-full h-full object-cover"
+        />
+      </div>
 
-        <div className="sm:col-span-8 lg:col-span-9 space-y-2.5 text-left">
-          <h2 className="font-serif text-2xl font-semibold text-obsidian leading-snug tracking-tight">
-            <Link
-              href={`/blog/${post.slug}`}
-              className="hover:text-gold-hover underline decoration-gold/35 underline-offset-4 hover:decoration-gold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-xs"
-            >
-              {post.title}
-            </Link>
+      <div className="flex flex-1 flex-col gap-2.5 p-5 sm:p-6">
+        <time dateTime={post.publishedAt} className="blog-meta-label">
+          {formatBlogDate(post.publishedAt)}
+        </time>
+
+        <Link
+          href={`/blog/${post.slug}`}
+          className="text-obsidian hover:text-gold-hover transition-colors after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-xs"
+        >
+          <h2 className="font-serif text-xl sm:text-2xl font-semibold leading-snug tracking-tight line-clamp-3">
+            {post.title}
           </h2>
+        </Link>
 
-          <p className="text-base text-stone-grey-text leading-relaxed max-w-2xl">
-            {post.description}
-          </p>
-
-          <PostMeta
-            publishedAt={post.publishedAt}
-            updatedAt={post.updatedAt}
-            readingTimeText={post.readingTimeText}
-            className="pt-1"
-          />
-        </div>
+        <p className="text-sm sm:text-base text-stone-grey-text leading-relaxed line-clamp-3">
+          {post.description}
+        </p>
       </div>
     </article>
   );
