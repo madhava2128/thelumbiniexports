@@ -387,11 +387,11 @@ function getRouteExpectations(publicRoutes) {
   };
 
   const expectedH1ByPath = {
-    "/": "Granite cutting and polishing",
-    "/company": "About The Lumbini Exports",
-    "/collection": "Our Granite Collection",
+    "/": "Indian Granite Slabs and Tiles Exporter",
+    "/company": "Granite Company in Telangana",
+    "/collection": "Granite Slabs Supplier: 7 Varieties",
     "/collection/flaming": "Flamed Finish Granite",
-    "/infrastructure": "Our Infrastructure and Facilities",
+    "/infrastructure": "Granite Factory and Infrastructure",
     "/get-quote": "Request a Quote",
     "/terms": "Terms and Conditions",
     "/privacy": "Privacy Policy",
@@ -688,8 +688,37 @@ async function runTitlesSection() {
       routeFailures.push(`Multiple <title> tags found (${titleMatches.length})`);
     }
 
-    if (rawTitle.length < 30 || rawTitle.length > 62) {
-      routeFailures.push(`Title length ${rawTitle.length} outside [30, 62] range`);
+    if (rawTitle.length < 30 || rawTitle.length > 60) {
+      routeFailures.push(`Title length ${rawTitle.length} outside [30, 60] range`);
+    }
+
+    const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+    const rawH1Inner = h1Matches[0] ? h1Matches[0][1] : "";
+    const h1Text = decodeHtml(rawH1Inner.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+    if (/<[a-z][\s\S]*?>/i.test(rawH1Inner)) {
+      routeFailures.push(`<h1> contains nested child HTML elements`);
+    }
+    if (/^(?:About|Our|Welcome|Home)\b/i.test(h1Text)) {
+      routeFailures.push(`<h1> starts with generic prefix ("${h1Text}")`);
+    }
+    const stopwords = new Set(["a", "an", "the", "and", "or", "in", "on", "of", "for", "to", "is", "what", "how", "vs"]);
+    const meaningfulWords = h1Text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]+/g, " ")
+      .split(/\s+/)
+      .filter((w) => w && !stopwords.has(w))
+      .slice(0, 2);
+    const titleWords = new Set(
+      rawTitle
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]+/g, " ")
+        .split(/\s+/)
+        .filter(Boolean)
+    );
+    for (const mw of meaningfulWords) {
+      if (!titleWords.has(mw)) {
+        routeFailures.push(`Title "${rawTitle}" missing meaningful H1 word "${mw}" from "${h1Text}"`);
+      }
     }
 
     if (rawTitle) {
@@ -2545,8 +2574,15 @@ async function runTagsSection(tagsAuditMap) {
     const relFile = path.relative(rootDir, absFile);
     if (relFile === allowedRelPath) continue;
     const content = fs.readFileSync(absFile, "utf8");
+    const contentToScan =
+      relFile === "next.config.ts"
+        ? content
+            .split(/\r?\n/)
+            .filter((line) => !line.includes("script-src") && !line.includes("frame-src"))
+            .join("\n")
+        : content;
     for (const pat of forbiddenPatterns) {
-      if (pat.regex.test(content)) {
+      if (pat.regex.test(contentToScan)) {
         outsideHits++;
         failures++;
         console.log(`❌ FAIL GTM/analytics code outside ${allowedRelPath} in ${relFile} (matched ${pat.label})`);

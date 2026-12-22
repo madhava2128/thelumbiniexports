@@ -9,7 +9,7 @@ export interface StoneCardItem {
   slug: string;
   name: string;
   category: StoneCategory;
-  shortDescription: string;
+  cardSummary: string;
   mainImageKey: ImageSlotKey;
 }
 
@@ -58,9 +58,9 @@ export function StoneCard({ stone, priority = false }: StoneCardProps) {
             {stone.name}
           </Heading>
 
-          {/* Two-Line Plain-English Description */}
+          {/* Unique Card Summary (12-25 words) */}
           <p className="type-body text-stone-grey-text text-sm sm:text-base line-clamp-2 leading-relaxed">
-            {stone.shortDescription}
+            {stone.cardSummary}
           </p>
         </div>
       </div>

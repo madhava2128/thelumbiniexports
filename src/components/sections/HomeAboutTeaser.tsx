@@ -28,15 +28,15 @@ export function HomeAboutTeaser() {
                 </p>
               ))}
               <p className="text-sm sm:text-base text-ivory/80">
-                Learn more on our{" "}
+                The Lumbini Exports operates as a{" "}
                 <Link href="/granite-exporter-telangana" className="link-inline-dark">
-                  Granite Exporter in Telangana
+                  granite exporter in Telangana
                 </Link>{" "}
-                and{" "}
+                from Elkathurthy, Hanamkonda district, alongside our{" "}
                 <Link href="/granite-manufacturers-warangal" className="link-inline-dark">
                   Granite Manufacturers {WARANGAL_PROXIMITY_LABEL}
                 </Link>{" "}
-                pages.
+                overview.
               </p>
             </div>
 

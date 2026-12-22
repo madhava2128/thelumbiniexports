@@ -16,6 +16,18 @@ export interface CompanyAddress {
   googleMapsUrl?: string;
 }
 
+export interface SiteCoordinates {
+  latitude: number;
+  longitude: number;
+}
+
+export interface OpeningHoursEntry {
+  days: string[];
+  opens: string;
+  closes: string;
+  label: string;
+}
+
 export type SocialPlatform = "x" | "linkedin" | "instagram" | "google-business" | "justdial";
 
 export interface SocialProfile {
@@ -111,21 +123,75 @@ export interface SiteConfig {
     physicalUnit: CompanyAddress;
     registeredOffice: CompanyAddress;
   };
+  includeRegisteredOfficeInSchema: boolean;
+  coordinates?: SiteCoordinates;
+  openingHours?: OpeningHoursEntry[];
+  exportCountries: string[];
   // Compliance & Environmental
   // TODO(client): Enable only after client provides the Telangana State Pollution Control Board GREEN category consent records
   showGreenClassification: boolean;
 }
 
+const addressSchema = z.object({
+  label: z.string().min(1),
+  line1: z.string().min(1),
+  line2: z.string().min(1).optional(),
+  villageMandal: z.string().min(1).optional(),
+  districtState: z.string().min(1),
+  postalCode: z.string().min(1).optional(),
+  country: z.string().min(1),
+  fullAddress: z.string().min(1),
+  googleMapsUrl: z.string().url().optional(),
+});
+
+const siteConfigSchema = z.object({
+  name: z.string().min(1),
+  legalName: z.string().min(1),
+  tagline: z.string().min(1),
+  description: z.string().min(10),
+  establishedYear: z.number().int().min(1900).max(2100),
+  contactPerson: z.string().min(1).optional(),
+  email: z.string().email(),
+  phone: z.string().min(5).optional(),
+  secondaryPhone: z.string().min(5).optional(),
+  whatsApp: z.string().min(5).optional(),
+  gstNumber: z.string().min(1).optional(),
+  iecNumber: z.string().min(1).optional(),
+  addresses: z.object({
+    physicalUnit: addressSchema,
+    registeredOffice: addressSchema,
+  }),
+  includeRegisteredOfficeInSchema: z.boolean(),
+  coordinates: z
+    .object({
+      latitude: z.number().min(-90).max(90),
+      longitude: z.number().min(-180).max(180),
+    })
+    .optional(),
+  openingHours: z
+    .array(
+      z.object({
+        days: z.array(z.string().min(1)).min(1),
+        opens: z.string().regex(/^\d{2}:\d{2}$/),
+        closes: z.string().regex(/^\d{2}:\d{2}$/),
+        label: z.string().min(1),
+      })
+    )
+    .optional(),
+  exportCountries: z.array(z.string().min(1)).min(1),
+  showGreenClassification: z.boolean(),
+});
+
 const rawPhone = process.env.NEXT_PUBLIC_PHONE?.trim();
 const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP?.trim();
 const isValidPhone = (val?: string) => Boolean(val && val.length > 5 && !val.includes("["));
 
-export const siteConfig: SiteConfig = {
+const rawSiteConfig: SiteConfig = {
   name: "The Lumbini Exports",
   legalName: "The Lumbini Exports",
   tagline: "Natural Granite Exporters & Processors",
   description:
-    "Precision cutting, polishing, and global export of architectural-grade Indian granite.",
+    "Suppliers and global exporters of architectural-grade Indian granite. Precision cutting and polishing unit in Telangana, India.",
   establishedYear: 2023,
   contactPerson: "Kommaraju Srinadh",
   email: "thelumbiniexports@gmail.com",
@@ -164,7 +230,30 @@ export const siteConfig: SiteConfig = {
       fullAddress: "H.No. 2-8-14/301, Waddepally, Hanamkonda, Telangana, India",
     },
   },
+  // Populate only when owner confirms coordinates, opening hours, additional export countries,
+  // and whether the registered office should appear as a second Place in schema.
+  includeRegisteredOfficeInSchema: false,
+  coordinates: undefined,
+  openingHours: [
+    {
+      days: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "00:00",
+      closes: "23:59",
+      label: "Monday – Sunday: Open 24 hours",
+    },
+  ],
+  exportCountries: ["India"],
 };
+
+export const siteConfig: SiteConfig = siteConfigSchema.parse(rawSiteConfig);
 
 /**
  * Fallback last-updated date (YYYY-MM-DD) for routes that do not declare a specific date.

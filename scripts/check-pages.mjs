@@ -16,9 +16,9 @@
 const BASE_URL = process.env.TEST_HOST || "http://localhost:3000";
 
 const ROUTES_TO_TEST = [
-  { path: "/", type: "home", minWords: 200, expectedH1: "Granite cutting and polishing in Hanamkonda." },
-  { path: "/company", type: "company", minWords: 350, expectedH1: "About The Lumbini Exports" },
-  { path: "/collection", type: "collection", minWords: 200, expectedH1: "Granite Collection" },
+  { path: "/", type: "home", minWords: 200, expectedH1: "Indian Granite Slabs and Tiles Exporter" },
+  { path: "/company", type: "company", minWords: 350, expectedH1: "Granite Company in Telangana" },
+  { path: "/collection", type: "collection", minWords: 200, expectedH1: "Granite Slabs Supplier: 7 Varieties" },
   { path: "/collection?category=colour", type: "collection-filter", minWords: 150, expectedCanonical: "https://www.thelumbiniexports.in/collection" },
   { path: "/collection?category=finish", type: "collection-filter", minWords: 150, expectedCanonical: "https://www.thelumbiniexports.in/collection" },
   { path: "/collection/tan-brown", type: "stone", minWords: 250, expectedH1: "Tan Brown" },
@@ -28,7 +28,7 @@ const ROUTES_TO_TEST = [
   { path: "/collection/honey-blue", type: "stone", minWords: 250, expectedH1: "Honey Blue" },
   { path: "/collection/lapotra", type: "stone", minWords: 250, expectedH1: "Lapotra" },
   { path: "/collection/flaming", type: "stone", minWords: 250, expectedH1: "Flaming" },
-  { path: "/infrastructure", type: "infrastructure", minWords: 300, expectedH1: "Granite Processing Unit & Facilities" },
+  { path: "/infrastructure", type: "infrastructure", minWords: 300, expectedH1: "Granite Factory and Infrastructure" },
   { path: "/get-quote", type: "quote", minWords: 150, expectedH1: "Request a Quote", expectedCanonical: "https://www.thelumbiniexports.in/get-quote" },
   { path: "/get-quote?stone=tan-brown&finish=Polished", type: "quote-params", minWords: 150, expectedCanonical: "https://www.thelumbiniexports.in/get-quote" },
   { path: "/terms", type: "legal", minWords: 400, expectedH1: "Terms & Conditions" },

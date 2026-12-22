@@ -91,8 +91,8 @@ export interface CompanyPageContent {
 export const companyContent: CompanyPageContent = {
   // 1. Page Header Band
   header: {
-    badge: "Company Profile",
-    title: "About The Lumbini Exports",
+    badge: "About The Lumbini Exports",
+    title: "Granite Company in Telangana",
     intro:
       "Company profile of The Lumbini Exports, a **natural granite cutting and polishing unit** in **Elkathurthy, Hanamkonda, Telangana**, established in 2023.",
   },

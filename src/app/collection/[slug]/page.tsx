@@ -64,6 +64,55 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
     (stone.category === "Finish"
       ? `${stone.name} Granite Finish`
       : `${stone.name} Granite`);
+  const whereUsedHeading =
+    stone.slug === "flaming"
+      ? "Where flamed finish granite is used"
+      : `Where ${stone.name} granite is used`;
+
+  const buyerRows: { label: string; value: string }[] = [];
+  if (stone.tradeDetails.thicknessesMm && stone.tradeDetails.thicknessesMm.length > 0) {
+    buyerRows.push({
+      label: "Slab thicknesses",
+      value: stone.tradeDetails.thicknessesMm.map((mm) => `${mm} mm`).join(", "),
+    });
+  }
+  if (stone.tradeDetails.finishes && stone.tradeDetails.finishes.length > 0) {
+    buyerRows.push({
+      label: "Available finishes",
+      value: stone.tradeDetails.finishes.join(", "),
+    });
+  }
+  if (stone.tradeDetails.slabSizes) {
+    buyerRows.push({
+      label: "Slab sizes",
+      value: stone.tradeDetails.slabSizes,
+    });
+  }
+  if (stone.tradeDetails.containerLoad20ft) {
+    buyerRows.push({
+      label: "20 ft container load",
+      value: stone.tradeDetails.containerLoad20ft,
+    });
+  }
+  if (stone.tradeDetails.containerLoad40ft) {
+    buyerRows.push({
+      label: "40 ft container load",
+      value: stone.tradeDetails.containerLoad40ft,
+    });
+  }
+  if (stone.tradeDetails.loadingPort) {
+    buyerRows.push({
+      label: "Loading port",
+      value: stone.tradeDetails.loadingPort,
+    });
+  }
+  if (stone.tradeDetails.incoterms) {
+    buyerRows.push({
+      label: "Delivery terms (Incoterms)",
+      value: stone.tradeDetails.incoterms,
+    });
+  }
+  const testReports = stone.tradeDetails.testReports ?? [];
   const galleryItems = [
     { key: stone.imageKeys.main, label: "Primary Slab" },
     { key: stone.imageKeys.texture, label: "Texture Detail" },
@@ -149,30 +198,32 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                     </p>
                   )}
                   {stone.category === "Colour" ? (
-                    <p className="text-sm sm:text-base text-stone-grey-text">
-                      See our finishes:{" "}
-                      <Link href="/collection/lapotra" className="link-inline">
-                        Lapotra Granite Finish
-                      </Link>{" "}
-                      and{" "}
-                      <Link href="/collection/flaming" className="link-inline">
-                        Flaming Granite Finish
-                      </Link>
-                      .
+                    <div className="space-y-1.5 text-sm sm:text-base text-stone-grey-text">
+                      <p>
+                        Finishes:{" "}
+                        <Link href="/collection/lapotra" className="link-inline">
+                          Lapotra Granite Finish
+                        </Link>
+                        ,{" "}
+                        <Link href="/collection/flaming" className="link-inline">
+                          Flaming Granite Finish
+                        </Link>
+                        .
+                      </p>
                       {(stone.slug === "tan-brown" ||
                         stone.slug === "royal-blue" ||
                         stone.slug === "honey-blue") && (
-                        <>
-                          {" "}Read our{" "}
+                        <p>
+                          Technical guide:{" "}
                           <Link
                             href="/blog/indian-granite-colours-finishes-applications"
                             className="link-inline"
                           >
-                            Indian granite colours and finishes guide
+                            Indian granite colours and finishes
                           </Link>
                           {stone.slug === "tan-brown" && (
                             <>
-                              {" "}or our{" "}
+                              {" "}and{" "}
                               <Link
                                 href="/blog/granite-slabs-or-tiles-difference"
                                 className="link-inline"
@@ -182,9 +233,9 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                             </>
                           )}
                           .
-                        </>
+                        </p>
                       )}
-                    </p>
+                    </div>
                   ) : (
                     <p className="text-sm sm:text-base text-stone-grey-text">
                       {stone.slug === "flaming" ? (
@@ -207,6 +258,101 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
 
               <Divider variant="solid" className="my-6 border-stone/20" />
 
+              {/* Buyer Usage Overview (unique per stone) */}
+              <div className="space-y-4">
+                <Heading variant="product" as="h2" className="text-obsidian">
+                  {whereUsedHeading}
+                </Heading>
+                <div className="type-body text-stone-grey-text space-y-3 text-base sm:text-lg leading-relaxed">
+                  {stone.whereUsedCopy.map((sentence, idx) => (
+                    <p key={idx}>{sentence}</p>
+                  ))}
+                </div>
+              </div>
+
+              <Divider variant="solid" className="my-6 border-stone/20" />
+
+              {/* Trade Buyer Details Table (renders only populated tradeDetails fields) */}
+              <div className="space-y-4">
+                <Heading variant="product" as="h2" className="text-obsidian">
+                  Details for buyers
+                </Heading>
+                {buyerRows.length >= 2 ? (
+                  <div className="overflow-x-auto rounded-xs border border-stone/20 bg-ivory-surface shadow-xs">
+                    <table className="w-full text-left border-collapse text-sm">
+                      <caption className="sr-only">
+                        {stone.name} trade details for buyers
+                      </caption>
+                      <thead className="border-b border-stone/20 bg-ivory text-xs font-mono uppercase tracking-wider text-stone-grey-text">
+                        <tr>
+                          <th scope="col" className="px-4 py-3 font-medium">
+                            Detail
+                          </th>
+                          <th scope="col" className="px-4 py-3 font-medium">
+                            Confirmed Specification
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-stone/15">
+                        {buyerRows.map((row) => (
+                          <tr key={row.label}>
+                            <th
+                              scope="row"
+                              className="px-4 py-3 font-sans font-semibold text-obsidian whitespace-nowrap"
+                            >
+                              {row.label}
+                            </th>
+                            <td className="px-4 py-3 font-sans text-stone-grey-text">
+                              {row.value}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : buyerRows.length === 1 ? (
+                  <p className="type-body text-stone-grey-text text-base">
+                    {buyerRows[0].label}: {buyerRows[0].value}.
+                  </p>
+                ) : null}
+
+                {testReports.length > 0 && (
+                  <ul className="space-y-2 pt-2">
+                    {testReports.map((report) => (
+                      <li key={report.pdf}>
+                        <Link href={report.pdf} className="link-inline text-sm">
+                          Download test report
+                        </Link>
+                        <span className="text-xs text-stone-grey-text ml-2">
+                          ({report.title})
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              {stone.slug === "royal-blue" && (
+                <>
+                  <Divider variant="solid" className="my-6 border-stone/20" />
+                  <div className="space-y-4">
+                    <Heading variant="product" as="h2" className="text-obsidian">
+                      Royal Blue granite for countertops and slabs
+                    </Heading>
+                    <div className="type-body text-stone-grey-text space-y-3 text-base sm:text-lg leading-relaxed">
+                      <p>
+                        Commercial designers choose Royal Blue granite for counters, architectural feature walls, and heavy-traffic commercial floors that demand consistent dark colour depth.
+                      </p>
+                      <p>
+                        The Lumbini Exports saws and finishes Royal Blue slabs at its Telangana facility for builders, distributors, and importers coordinating residential or commercial stone lots.
+                      </p>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              <Divider variant="solid" className="my-6 border-stone/20" />
+
               {/* Technical Characteristics Table */}
               <div className="space-y-4">
                 <Heading variant="product" as="h2" className="text-obsidian">
@@ -218,13 +364,15 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
 
             {/* Right Column: Sticky Quote Configuration Panel */}
             <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-              <StoneQuotePanel
-                stone={{
-                  slug: stone.slug,
-                  name: stone.name,
-                  category: stone.category,
-                }}
-              />
+              <div data-quote-panel="true">
+                <StoneQuotePanel
+                  stone={{
+                    slug: stone.slug,
+                    name: stone.name,
+                    category: stone.category,
+                  }}
+                />
+              </div>
 
               {/* In-house Processing Highlights */}
               <div className="p-6 rounded-xs bg-ivory-surface border border-stone/20 shadow-xs space-y-3 text-xs text-stone-grey-text">
@@ -232,29 +380,32 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                   Processing &amp; Export Standard
                 </span>
                 <ul className="space-y-2 list-disc list-inside leading-relaxed">
-                  <li>Direct raw block intake and gang-saw slab calibration in Elkathurthy</li>
-                  <li>Custom dimensional cutting to architectural project schedules</li>
-                  <li>Export packaging with protective wooden crating</li>
+                  <li>Block sawing in Elkathurthy</li>
+                  <li>Project dimensional cutting</li>
+                  <li>Export wooden crating</li>
                 </ul>
-                <p className="pt-2 border-t border-stone/15 leading-relaxed">
-                  Explore{" "}
-                  <Link href="/infrastructure" className="link-inline">
-                    Our Infrastructure
-                  </Link>
-                  ,{" "}
-                  <Link href="/infrastructure/quality-inspection" className="link-inline">
-                    Quality &amp; Inspection
-                  </Link>
-                  ,{" "}
-                  <Link href="/granite-comparison" className="link-inline">
-                    Granite Comparison
-                  </Link>
-                  , or{" "}
-                  <Link href="/get-quote" className="link-inline">
-                    Request a Quote
-                  </Link>
-                  .
-                </p>
+                <ul className="pt-2 border-t border-stone/15 flex flex-wrap gap-x-4 gap-y-1 leading-relaxed">
+                  <li>
+                    <Link href="/infrastructure" className="link-inline">
+                      Our Infrastructure
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/infrastructure/quality-inspection" className="link-inline">
+                      Quality &amp; Inspection
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/granite-comparison" className="link-inline">
+                      Granite Comparison
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/get-quote" className="link-inline">
+                      Request a Quote
+                    </Link>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -281,13 +432,17 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                     className="blog-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1">
-                      <Link
-                        href={`/blog/${article.slug}`}
-                        className="font-serif text-xl font-semibold text-obsidian hover:text-gold-hover underline decoration-gold/40 underline-offset-4 transition-colors"
-                      >
-                        {article.title}
-                      </Link>
-                      <p className="text-sm text-stone-grey-text">{article.description}</p>
+                      <h3 className="font-serif text-xl font-semibold text-obsidian">
+                        <Link
+                          href={`/blog/${article.slug}`}
+                          className="hover:text-gold-hover underline decoration-gold/40 underline-offset-4 transition-colors"
+                        >
+                          {article.title}
+                        </Link>
+                      </h3>
+                      <p className="text-xs font-mono text-stone-grey-text">
+                        {article.readingTimeMinutes} min read
+                      </p>
                     </div>
                   </li>
                 ))}
@@ -344,7 +499,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                         {item.name}
                       </h3>
                       <p className="type-body text-stone-grey-text text-xs line-clamp-2">
-                        {item.shortDescription}
+                        Uses: {item.typicalUses.slice(0, 2).join(", ")}.
                       </p>
                     </div>
                   </div>
@@ -386,7 +541,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
               Ready to Discuss Specifications for {stone.name}?
             </Heading>
             <p className="type-body text-ivory/80 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-              The Lumbini Exports in Hanamkonda, Telangana reviews project cutting schedules, quantities, and delivery terms to issue formal itemized quotations.
+              {stone.closingCtaCopy}
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <StoneQuoteNavButton

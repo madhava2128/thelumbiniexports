@@ -32,7 +32,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
     slug: s.slug,
     name: s.name,
     category: s.category,
-    shortDescription: s.shortDescription,
+    cardSummary: s.cardSummary,
     mainImageKey: s.imageKeys.main,
   }));
 
@@ -55,7 +55,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
               Granite Catalog
             </Eyebrow>
             <Heading variant="display" as="h1" className="text-ivory">
-              Our Granite Collection
+              Granite Slabs Supplier: {stones.length} Varieties
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
               <StrongText text={collectionPageContent.headerIntro} />

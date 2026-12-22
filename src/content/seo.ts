@@ -49,25 +49,25 @@ function buildCollectionDescription(): string {
 
 const staticSeoPages: Record<StaticSeoPageKey, SeoPageEntry> = {
   home: {
-    title: "Granite Exporter in Telangana | The Lumbini Exports",
+    title: "Indian Granite Slabs & Tiles Exporter | The Lumbini Exports",
     description:
-      "Granite cutting, polishing and export unit in Hanamkonda, Telangana. Tan Brown, Royal Blue, Safari Blue, Honey Blue, Lapotra. Request a quote.",
+      "The Lumbini Exports cuts, polishes and exports Indian granite slabs and tiles from Hanamkonda, Telangana. Explore 7 varieties and request a quote.",
     path: "/",
     isAbsoluteTitle: true,
   },
   company: {
-    title: "About Our Granite Unit in Hanamkonda",
+    title: "Granite Company in Telangana",
     description:
       "The Lumbini Exports, established 2023, cuts, polishes and exports granite from Elkathurthy, Hanamkonda, Telangana. Explore our unit and team.",
     path: "/company",
   },
   collection: {
-    title: "Granite Colours and Finishes",
+    title: `Granite Slabs Supplier: ${stones.length} Varieties`,
     description: buildCollectionDescription(),
     path: "/collection",
   },
   infrastructure: {
-    title: "Granite Processing Unit & Facilities",
+    title: "Granite Factory and Infrastructure",
     description:
       "See the machines, operations and delivery set-up at The Lumbini Exports' granite processing unit in Elkathurthy, Hanamkonda, and its rooftop solar.",
     path: "/infrastructure",
@@ -85,7 +85,7 @@ const staticSeoPages: Record<StaticSeoPageKey, SeoPageEntry> = {
     path: "/infrastructure/quality-inspection",
   },
   "granite-exporter-telangana": {
-    title: "Granite Exporter Telangana Unit | The Lumbini Exports",
+    title: "Granite Exporter in Telangana | The Lumbini Exports",
     description:
       "The Lumbini Exports cuts, polishes and exports granite from Elkathurthy, Hanamkonda district, Telangana. Explore 7 varieties and request a quote.",
     path: "/granite-exporter-telangana",

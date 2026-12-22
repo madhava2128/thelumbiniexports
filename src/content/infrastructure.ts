@@ -156,7 +156,7 @@ export const infrastructureSections: InfrastructureSection[] = [
 export const infrastructureContent: InfrastructurePageContent = {
   header: {
     eyebrow: "Processing Unit & Operations",
-    title: "Our Infrastructure and Facilities",
+    title: "Granite Factory and Infrastructure",
     intro:
       "Infrastructure overview of The Lumbini Exports **granite cutting and polishing unit** in **Elkathurthy, Hanamkonda, Telangana**.",
   },

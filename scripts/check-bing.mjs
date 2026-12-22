@@ -543,12 +543,11 @@ async function main() {
 
       if (routePath.startsWith("/collection/")) {
         const stoneTitle = data.route.title;
-        const baseStoneName = stoneTitle.replace(/\s+Granite(?:\s+Finish)?$/, "");
+        const baseStoneName = stoneTitle.replace(/\s+Granite(?:\s+(?:Slabs|Finish))?$/, "");
         assert.ok(firstPara.includes(baseStoneName), `${routePath} first paragraph missing stone name "${baseStoneName}"`);
         const title = extractTagText(data.html, "title")[0] || "";
         const h1 = extractTagText(data.html, "h1")[0] || "";
-        const expectedH1 =
-          routePath === "/collection/flaming" ? "Flamed Finish Granite" : stoneTitle;
+        const expectedH1 = stoneTitle;
         assert.ok(
           title.includes(expectedH1) && h1 === expectedH1,
           `${routePath} entity naming mismatch: title="${title}", h1="${h1}"`

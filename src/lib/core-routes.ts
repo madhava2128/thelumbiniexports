@@ -27,10 +27,7 @@ function stoneToRoute(stone: StoneItem, collectionBasePath: string): PublicRoute
 
   return {
     path: `${collectionBasePath}/${stone.slug}`,
-    title:
-      stone.category === "Finish"
-        ? `${stone.name} Granite Finish`
-        : `${stone.name} Granite`,
+    title: stone.h1,
     parent: collectionBasePath,
     group,
     lastModified: stone.lastUpdated || DEFAULT_LAST_UPDATED,
@@ -47,9 +44,15 @@ export function getCorePublicRoutes(): PublicRoute[] {
   const collectionNavItem = headerNav.find((item) => item.href === "/collection");
   const collectionBasePath = collectionNavItem?.href || "/collection";
 
+  const routeTitleOverrides: Record<string, string> = {
+    "/company": "Granite Company in Telangana",
+    "/collection": `Granite Slabs Supplier: ${stones.length} Varieties`,
+    "/infrastructure": "Granite Factory and Infrastructure",
+  };
+
   const mainRoutes: PublicRoute[] = headerNav.map((item) => ({
     path: item.href,
-    title: item.label,
+    title: routeTitleOverrides[item.href] || item.label,
     parent: item.href === "/" ? undefined : "/",
     group: "Main",
     lastModified: pageLastUpdated[item.href] || DEFAULT_LAST_UPDATED,

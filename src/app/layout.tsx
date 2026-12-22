@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { Header, Footer, FloatingWhatsApp } from "@/components/layout";
 import { Tags } from "@/components/analytics/Tags";
+import { JsonLd, getOrganizationJsonLd } from "@/components/seo/JsonLd";
 import { getProductionWwwHost, isProductionEnvironment } from "@/lib/site-url";
 import {
   buildSocialMetadata,
@@ -100,6 +101,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-ivory text-obsidian font-sans selection:bg-gold/25 selection:text-obsidian relative">
         <Tags />
+        <JsonLd data={getOrganizationJsonLd()} />
 
         {/* Accessible Skip to Content Link */}
         <a

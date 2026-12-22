@@ -83,7 +83,7 @@ export interface HomePageContent {
 export const homeContent: HomePageContent = {
   // 1. Hero Section
   hero: {
-    headline: "Granite cutting and polishing in Hanamkonda.",
+    headline: "Indian Granite Slabs and Tiles Exporter",
     supportingLine:
       "The Lumbini Exports cuts, polishes and supplies **natural granite** in **Hanamkonda, Telangana** for builders, distributors and importers.",
     primaryCta: {

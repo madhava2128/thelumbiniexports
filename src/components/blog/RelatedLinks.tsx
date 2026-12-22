@@ -125,7 +125,7 @@ export function RelatedLinks({
         className="blog-card border-t-[3px] border-t-gold p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <p className="text-base text-obsidian leading-relaxed max-w-lg">
-          Ready with stone selection, thickness, or delivery requirements for our Hanamkonda unit?
+          Send slab quantities and finish specifications.
         </p>
         <BlogQuoteCta
           prefillStoneSlug={prefill.prefillStoneSlug}

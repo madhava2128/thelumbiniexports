@@ -144,6 +144,20 @@ export function QuoteContactCard() {
             </p>
           </div>
 
+          {/* Opening Hours (shown when confirmed in siteConfig) */}
+          {siteConfig.openingHours && siteConfig.openingHours.length > 0 && (
+            <div className="pt-2 border-t border-stone/15">
+              <span className="block text-[11px] font-sans font-semibold text-stone-grey-text uppercase tracking-wider">
+                Opening hours
+              </span>
+              <ul className="font-sans text-obsidian text-xs leading-relaxed mt-1 space-y-0.5">
+                {siteConfig.openingHours.map((item) => (
+                  <li key={item.label}>{item.label}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Social & Business Profiles */}
           <div className="pt-2 border-t border-stone/15">
             <span className="block text-[11px] font-sans font-semibold text-stone-grey-text uppercase tracking-wider mb-2">

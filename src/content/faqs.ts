@@ -513,23 +513,75 @@ export function getStoneFaqs(stone: StoneItem): PageFaqConfig {
   const thicknesses =
     stone.specifications.standardThickness?.join(", ") || "18 mm, 20 mm, and 30 mm";
   const uses =
-    stone.specifications.recommendedUses?.slice(0, 3).join(", ") ||
+    stone.typicalUses.slice(0, 3).join(", ") ||
     "flooring, countertops, and architectural cladding";
+
+  const stoneLeadPhrases: Record<string, { finishes: string; thickness: string; uses: string; quote: string }> = {
+    "tan-brown": {
+      finishes: "Tan Brown pairs bold reddish-brown crystals with Polished, Honed,",
+      thickness: "Block sawing for Tan Brown spans",
+      uses: "Project teams select Tan Brown across",
+      quote: "Send your Tan Brown bill of quantities to",
+    },
+    "peacock-brown": {
+      finishes: "Peacock Brown accepts mirror-gloss Polished, matte Honed,",
+      thickness: "Calibration runs for Peacock Brown cover",
+      uses: "Builders install Peacock Brown grain throughout",
+      quote: "Provide your Peacock Brown slab schedule when you",
+    },
+    "royal-blue": {
+      finishes: "Royal Blue slabs are finished in high-gloss Polished, Honed,",
+      thickness: "Royal Blue blocks cut cleanly into",
+      uses: "Commercial fit-outs allocate Royal Blue toward",
+      quote: "Share your Royal Blue project metrics to",
+    },
+    "safari-blue": {
+      finishes: "Safari Blue supports smooth Polished, architectural Honed,",
+      thickness: "Safari Blue processing accommodates",
+      uses: "Paving and interior contractors specify Safari Blue across",
+      quote: "Outline your Safari Blue thickness needs and",
+    },
+    "honey-blue": {
+      finishes: "Honey Blue transitions smoothly across Polished, Honed,",
+      thickness: "Factory cutting for Honey Blue maintains",
+      uses: "Hospitality designs deploy Honey Blue for",
+      quote: "Forward your Honey Blue finish quantities to",
+    },
+    lapotra: {
+      finishes: "Mechanical brushing gives Lapotra an anti-skid texture across",
+      thickness: "Lapotra textured stone ships in",
+      uses: "Landscape architects schedule Lapotra for",
+      quote: "Include your exterior grip requirements as you",
+    },
+    flaming: {
+      finishes: "Thermal torching produces Flamed Finish grip across",
+      thickness: "Flamed Finish granite production supplies",
+      uses: "Civil and plaza tenders choose Flamed Finish in",
+      quote: "Send plaza dimensions and curb counts to",
+    },
+  };
+
+  const lead = stoneLeadPhrases[stone.slug] || {
+    finishes: `${stone.name} is processed in Polished, Honed,`,
+    thickness: `${stone.name} slabs are sawn in`,
+    uses: `Common ${stone.name} placements include`,
+    quote: `Share your ${stone.name} specification to`,
+  };
 
   const finishAnswer: FaqAnswerPart[] =
     stone.category === "Colour"
       ? [
-          `${stone.name} granite is processed in mirror-gloss Polished, Honed, brushed `,
+          `${lead.finishes} `,
           { label: "Lapotra anti-skid finish", href: "/collection/lapotra" },
-          ", and flame-torched ",
+          ", and ",
           { label: "Flaming torched finish", href: "/collection/flaming" },
-          " at our Elkathurthy unit.",
+          ".",
         ]
       : [
-          `The ${stone.name} finish can be applied across our `,
+          `${lead.finishes} our `,
           { label: "natural granite colours", href: "/collection" },
-          ", including ",
-          { label: "Tan Brown Granite", href: "/collection/tan-brown" },
+          " including ",
+          { label: "Tan Brown Granite Slabs", href: "/collection/tan-brown" },
           " and ",
           { label: "Royal Blue Granite", href: "/collection/royal-blue" },
           ".",
@@ -538,7 +590,7 @@ export function getStoneFaqs(stone: StoneItem): PageFaqConfig {
   return {
     eyebrow: `${stone.name} FAQs`,
     heading: `Frequently Asked Questions About ${stone.name}`,
-    description: `Specification, thickness, finish, and quotation details for ${stone.name} from The Lumbini Exports in Hanamkonda.`,
+    description: `${stone.name} thickness, finish, and quarry dispatch details from The Lumbini Exports, Hanamkonda.`,
     items: [
       {
         id: `stone-${stone.slug}-finishes`,
@@ -552,7 +604,7 @@ export function getStoneFaqs(stone: StoneItem): PageFaqConfig {
         id: `stone-${stone.slug}-thickness`,
         question: `What thicknesses and slab forms are cut for ${stone.name}?`,
         answer: [
-          `${stone.name} is cut on our 14-blade multi-cutter in ${thicknesses}, available as ${stone.specifications.availableForms || "gangsaw slabs, cutter slabs, and cut-to-size formats"}. Review our `,
+          `${lead.thickness} ${thicknesses} (${stone.specifications.availableForms || "gangsaw slabs, cutter slabs, and cut-to-size stone"}). Inspect our `,
           { label: "sawing and polishing setup", href: "/infrastructure" },
           ".",
         ],
@@ -561,9 +613,7 @@ export function getStoneFaqs(stone: StoneItem): PageFaqConfig {
         id: `stone-${stone.slug}-uses`,
         question: `Where is ${stone.name} typically used in construction and architecture?`,
         answer: [
-          `Common applications include ${uses}. Compare all seven varieties and finishes across `,
-          { label: "all stone specifications", href: "/collection" },
-          " or review unit standards on ",
+          `${lead.uses} ${uses}. Compare more varieties on `,
           { label: "About Us", href: "/company" },
           ".",
         ],
@@ -572,9 +622,9 @@ export function getStoneFaqs(stone: StoneItem): PageFaqConfig {
         id: `stone-${stone.slug}-quote`,
         question: `How do I request factory pricing for ${stone.name}?`,
         answer: [
-          "Submit your quantity, thickness, finish, and cutting dimensions to ",
+          `${lead.quote} `,
           { label: "Request a granite quote", href: "/get-quote" },
-          " directly from Hanamkonda.",
+          " from our Hanamkonda plant.",
         ],
       },
     ],

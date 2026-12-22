@@ -17,7 +17,7 @@ import { siteConfig } from "@/content/site";
 import { stones } from "@/content/stones";
 import { imageSlots } from "@/content/images";
 import { getPublishableCertificates } from "@/lib/certificates";
-import { JsonLd, getCompanyLocalBusinessJsonLd } from "@/components/seo/JsonLd";
+import { JsonLd, getCompanyWebPageJsonLd } from "@/components/seo/JsonLd";
 
 import { buildMetadata } from "@/lib/metadata";
 
@@ -44,7 +44,7 @@ export default function CompanyPage() {
 
   return (
     <div className="flex-1">
-      <JsonLd data={getCompanyLocalBusinessJsonLd()} />
+      <JsonLd data={getCompanyWebPageJsonLd()} />
       {/* 1. Page Header Band (Charcoal) */}
       <Section
         background="charcoal"
@@ -287,7 +287,7 @@ export default function CompanyPage() {
                       {stone.name}
                     </h3>
                     <p className="text-xs text-stone-grey-text line-clamp-2 mt-1.5 leading-relaxed">
-                      {stone.shortDescription}
+                      Uses: {stone.typicalUses.slice(0, 2).join(", ")}.
                     </p>
                   </div>
 

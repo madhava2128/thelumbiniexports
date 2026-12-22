@@ -20,106 +20,119 @@ export function JsonLd({
 }
 
 /**
- * Generates Organization + LocalBusiness and WebSite structured data for Home page.
- * Includes only facts visibly rendered on the page (name, addresses, phone, email, foundingDate, Google Maps URL).
+ * Generates the single sitewide Organization + LocalBusiness entity node (`#organization`),
+ * output once per page from the root layout.
+ * Every field comes strictly from verified entries in `src/content/site.ts`.
  */
-export function getHomeJsonLd() {
+export function getOrganizationJsonLd() {
   const baseUrl = getProductionWwwHost();
-  const heroImage = imageSlots.hero_primary.src
+  const unitImage = imageSlots.hero_primary.src
     ? toAbsoluteUrl(imageSlots.hero_primary.src, baseUrl)
     : undefined;
   const sameAs = socials.filter((item) => item.includeInSameAs).map((item) => item.url);
 
-  const organization = {
+  const unitAddress = {
+    "@type": "PostalAddress",
+    streetAddress: siteConfig.addresses.physicalUnit.line1,
+    addressLocality:
+      siteConfig.addresses.physicalUnit.villageMandal || "Elkathurthy Mandal",
+    addressRegion: "Telangana",
+    postalCode: siteConfig.addresses.physicalUnit.postalCode || "505476",
+    addressCountry: "IN",
+  };
+
+  const registeredOfficePlace =
+    siteConfig.includeRegisteredOfficeInSchema
+      ? [
+          {
+            "@type": "Place",
+            name: "Registered office",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: siteConfig.addresses.registeredOffice.line1,
+              addressLocality: "Waddepally, Hanamkonda",
+              addressRegion: "Telangana",
+              addressCountry: "IN",
+            },
+          },
+        ]
+      : undefined;
+
+  const geo =
+    siteConfig.coordinates
+      ? {
+          "@type": "GeoCoordinates",
+          latitude: siteConfig.coordinates.latitude,
+          longitude: siteConfig.coordinates.longitude,
+        }
+      : undefined;
+
+  const openingHoursSpecification =
+    siteConfig.openingHours && siteConfig.openingHours.length > 0
+      ? siteConfig.openingHours.map((entry) => ({
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: entry.days,
+          opens: entry.opens,
+          closes: entry.closes,
+        }))
+      : undefined;
+
+  const areaServed = siteConfig.exportCountries.map((countryName) => ({
+    "@type": "Country",
+    name: countryName,
+  }));
+
+  return {
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
     "@id": `${baseUrl}/#organization`,
     name: siteConfig.name,
-    legalName: siteConfig.legalName,
     url: baseUrl,
     logo: toAbsoluteUrl("/brand/logo-light.png", baseUrl),
-    ...(heroImage ? { image: heroImage } : {}),
-    foundingDate: String(siteConfig.establishedYear),
+    ...(unitImage ? { image: unitImage } : {}),
+    description: siteConfig.description,
+    ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
     email: siteConfig.email,
-    telephone: siteConfig.phone,
-    ...(siteConfig.addresses.physicalUnit.googleMapsUrl
-      ? { hasMap: siteConfig.addresses.physicalUnit.googleMapsUrl }
-      : {}),
+    foundingDate: String(siteConfig.establishedYear),
+    address: unitAddress,
     ...(sameAs.length > 0 ? { sameAs } : {}),
-    areaServed: {
-      "@type": "Country",
-      name: "India",
-    },
-    address: [
-      {
-        "@type": "PostalAddress",
-        streetAddress: siteConfig.addresses.physicalUnit.line1,
-        addressLocality: siteConfig.addresses.physicalUnit.villageMandal || "Elkathurthy Mandal",
-        addressRegion: "Telangana",
-        postalCode: siteConfig.addresses.physicalUnit.postalCode || "505476",
-        addressCountry: "IN",
-      },
-      {
-        "@type": "PostalAddress",
-        streetAddress: siteConfig.addresses.registeredOffice.line1,
-        addressLocality: "Waddepally, Hanamkonda",
-        addressRegion: "Telangana",
-        addressCountry: "IN",
-      },
-    ],
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        telephone: siteConfig.phone,
-        email: siteConfig.email,
-        contactType: "sales",
-      },
-    ],
+    ...(registeredOfficePlace ? { location: registeredOfficePlace } : {}),
+    ...(geo ? { geo } : {}),
+    ...(openingHoursSpecification ? { openingHoursSpecification } : {}),
+    areaServed,
   };
+}
 
-  const webSite = {
+/**
+ * Generates WebSite structured data for the Home page.
+ */
+export function getWebSiteJsonLd() {
+  const baseUrl = getProductionWwwHost();
+  return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.name,
     url: baseUrl,
+    publisher: {
+      "@id": `${baseUrl}/#organization`,
+    },
   };
-
-  return [organization, webSite];
 }
 
 /**
- * Generates LocalBusiness structured data for the Company / Unit page.
- * Strictly mirrors confirmed facility facts from `siteConfig` and `imageSlots`.
+ * Generates AboutPage structured data for `/company`, referencing the single `#organization` entity
+ * without repeating business details.
  */
-export function getCompanyLocalBusinessJsonLd() {
+export function getCompanyWebPageJsonLd() {
   const baseUrl = getProductionWwwHost();
-  const unitImage = imageSlots.company_unit_exterior.src
-    ? toAbsoluteUrl(imageSlots.company_unit_exterior.src, baseUrl)
-    : undefined;
-  const sameAs = socials.filter((item) => item.includeInSameAs).map((item) => item.url);
-
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: siteConfig.name,
+    "@type": "AboutPage",
+    "@id": `${toAbsoluteUrl("/company", baseUrl)}/#webpage`,
     url: toAbsoluteUrl("/company", baseUrl),
-    logo: toAbsoluteUrl("/brand/logo-light.png", baseUrl),
-    ...(unitImage ? { image: unitImage } : {}),
-    foundingDate: String(siteConfig.establishedYear),
-    email: siteConfig.email,
-    telephone: siteConfig.phone,
-    ...(siteConfig.addresses.physicalUnit.googleMapsUrl
-      ? { hasMap: siteConfig.addresses.physicalUnit.googleMapsUrl }
-      : {}),
-    ...(sameAs.length > 0 ? { sameAs } : {}),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.addresses.physicalUnit.line1,
-      addressLocality:
-        siteConfig.addresses.physicalUnit.villageMandal || "Elkathurthy Mandal",
-      addressRegion: "Telangana",
-      postalCode: siteConfig.addresses.physicalUnit.postalCode || "505476",
-      addressCountry: "IN",
+    name: "Granite Company in Telangana",
+    about: {
+      "@id": `${baseUrl}/#organization`,
     },
   };
 }

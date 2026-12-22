@@ -33,9 +33,7 @@ export function Footer() {
                 className="mb-2"
               />
               <p className="text-sm text-ivory/75 max-w-md leading-relaxed mt-2">
-                Suppliers and global exporters of architectural-grade Indian
-                granite. Precision cutting and polishing unit in Telangana,
-                India.
+                {siteConfig.description}
               </p>
 
               {socials.length > 0 && (
@@ -216,6 +214,20 @@ export function Footer() {
                   </div>
                 )}
               </div>
+
+              {/* Opening Hours (shown when confirmed in siteConfig) */}
+              {siteConfig.openingHours && siteConfig.openingHours.length > 0 && (
+                <div className="pt-1">
+                  <span className="footer-desk-label">
+                    Opening hours
+                  </span>
+                  <ul className="space-y-0.5 text-xs text-ivory/80">
+                    {siteConfig.openingHours.map((item) => (
+                      <li key={item.label}>{item.label}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* WhatsApp Direct Action */}
               {siteConfig.whatsApp && (

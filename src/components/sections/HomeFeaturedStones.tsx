@@ -45,7 +45,7 @@ export function HomeFeaturedStones() {
                 slug: stone.slug,
                 name: stone.name,
                 category: stone.category,
-                shortDescription: stone.shortDescription,
+                cardSummary: stone.cardSummary,
                 mainImageKey: stone.imageKeys.main,
               }}
             />

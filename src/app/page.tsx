@@ -10,7 +10,7 @@ import {
   FaqSection,
 } from "@/components/sections";
 import { homeFaqs } from "@/content/faqs";
-import { JsonLd, getHomeJsonLd } from "@/components/seo/JsonLd";
+import { JsonLd, getWebSiteJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata("home");
@@ -18,8 +18,8 @@ export const metadata: Metadata = buildMetadata("home");
 export default function HomePage() {
   return (
     <div className="flex-1">
-      {/* Structured data: Organization & WebSite */}
-      <JsonLd data={getHomeJsonLd()} />
+      {/* Structured data: WebSite (sitewide Organization is output once from RootLayout) */}
+      <JsonLd data={getWebSiteJsonLd()} />
 
       {/* 1. Hero Section (Charcoal-to-black gradient, single H1, persistent CTA) */}
       <HomeHero />
