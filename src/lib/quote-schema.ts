@@ -21,6 +21,7 @@ const quoteBaseSchema = z.object({
     .string()
     .trim()
     .min(1, "Please enter your email address")
+    .max(160, "Email address is too long")
     .email("Please enter a valid email address"),
 
   phone: z
@@ -39,7 +40,8 @@ const quoteBaseSchema = z.object({
   stone: z
     .string()
     .trim()
-    .min(1, "Please select a granite variety from our collection"),
+    .min(1, "Please select a granite variety from our collection")
+    .max(60, "Stone selection is invalid"),
 
   finish: z
     .string()
@@ -51,22 +53,26 @@ const quoteBaseSchema = z.object({
   quantity: z
     .string()
     .trim()
-    .min(1, "Please enter required quantity"),
+    .min(1, "Please enter required quantity")
+    .max(30, "Quantity value is too long"),
 
   unit: z
     .string()
     .trim()
-    .min(1, "Please select a quantity unit"),
+    .min(1, "Please select a quantity unit")
+    .max(30, "Quantity unit is invalid"),
 
   thickness: z
     .string()
     .trim()
-    .min(1, "Please select a thickness"),
+    .min(1, "Please select a thickness")
+    .max(30, "Thickness selection is invalid"),
 
   size: z
     .string()
     .trim()
-    .min(1, "Please select a size or format"),
+    .min(1, "Please select a size or format")
+    .max(30, "Size selection is invalid"),
 
   customSize: z
     .string()
@@ -78,7 +84,8 @@ const quoteBaseSchema = z.object({
   delivery: z
     .string()
     .trim()
-    .min(1, "Please select a delivery shipment term"),
+    .min(1, "Please select a delivery shipment term")
+    .max(30, "Delivery term is invalid"),
 
   destination: z
     .string()
@@ -106,8 +113,8 @@ const quoteBaseSchema = z.object({
 });
 
 const validatePositiveQuantity = (data: { quantity: string }) => {
-  const num = parseFloat(data.quantity);
-  return !isNaN(num) && num > 0;
+  const num = Number(data.quantity);
+  return Number.isFinite(num) && num > 0;
 };
 
 const validateCustomDimensions = (data: { size: string; customSize?: string }) => {

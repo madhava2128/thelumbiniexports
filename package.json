@@ -20,6 +20,7 @@
     "check-duplicates": "node scripts/check-duplicates.mjs",
     "check-schema": "node scripts/check-schema.mjs",
     "check-titles": "node scripts/check-titles.mjs",
+    "check-quote-form": "node scripts/check-quote-form.mjs",
     "process:certificates": "node scripts/process-certificates.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "audit:lighthouse": "node scripts/audit-lighthouse.mjs"

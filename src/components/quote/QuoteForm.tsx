@@ -23,6 +23,7 @@ import { QuoteStepRequirement } from "./QuoteStepRequirement";
 import { QuoteStepDetails } from "./QuoteStepDetails";
 import { QuoteStepReview } from "./QuoteStepReview";
 import { QuoteConfirmation } from "./QuoteConfirmation";
+import { QuoteErrorAlert } from "./QuoteErrorAlert";
 
 export interface QuoteFormProps {
   initialValues?: Partial<QuoteFormInput>;
@@ -421,11 +422,23 @@ export function QuoteForm({ initialValues }: QuoteFormProps) {
         body: JSON.stringify(validationResult.data),
       });
 
-      const result = await response.json();
+      const rawText = await response.text();
+      let result: {
+        success?: boolean;
+        error?: string;
+        fieldErrors?: Record<string, string[]>;
+      } = {};
+      if (rawText) {
+        try {
+          result = JSON.parse(rawText);
+        } catch {
+          result = {};
+        }
+      }
 
       if (!response.ok || !result.success) {
+        const serverFieldErrors: QuoteFormErrors = {};
         if (result.fieldErrors) {
-          const serverFieldErrors: QuoteFormErrors = {};
           for (const [key, errList] of Object.entries(result.fieldErrors)) {
             if (Array.isArray(errList) && errList.length > 0) {
               serverFieldErrors[key as keyof QuoteFormInput] = errList[0];
@@ -433,11 +446,44 @@ export function QuoteForm({ initialValues }: QuoteFormProps) {
           }
           setErrors(serverFieldErrors);
         }
+
         setSubmitError(
           result.error ||
             "We could not send your quote request right now. Please try again."
         );
-        requestAnimationFrame(() => errorAlertRef.current?.focus());
+
+        const step1Keys: (keyof QuoteFormInput)[] = [
+          "stone",
+          "finish",
+          "quantity",
+          "unit",
+          "thickness",
+          "size",
+          "customSize",
+          "delivery",
+          "destination",
+        ];
+        const step2Keys: (keyof QuoteFormInput)[] = [
+          "name",
+          "company",
+          "email",
+          "phone",
+          "country",
+        ];
+        const firstStep1Err = step1Keys.find((k) => serverFieldErrors[k]);
+        const firstStep2Err = step2Keys.find((k) => serverFieldErrors[k]);
+
+        if (firstStep1Err) {
+          pushStepHistory(1);
+          announceAndFocusStep(1);
+          requestAnimationFrame(() => focusFieldElement(firstStep1Err));
+        } else if (firstStep2Err) {
+          pushStepHistory(2);
+          announceAndFocusStep(2);
+          requestAnimationFrame(() => focusFieldElement(firstStep2Err));
+        } else {
+          requestAnimationFrame(() => errorAlertRef.current?.focus());
+        }
         return;
       }
 
@@ -493,6 +539,11 @@ export function QuoteForm({ initialValues }: QuoteFormProps) {
       {/* Top Progress Indicator */}
       <QuoteProgress currentStep={currentStep} onStepSelect={handleGoToStep} />
 
+      {/* Accessible Server / Submission Error Banner */}
+      {submitError && (
+        <QuoteErrorAlert message={submitError} alertRef={errorAlertRef} />
+      )}
+
       <form onSubmit={handleFormSubmit} noValidate>
         {/* Anti-spam honeypot field (hidden from real users) */}
         <div className="hidden" aria-hidden="true">
@@ -533,9 +584,7 @@ export function QuoteForm({ initialValues }: QuoteFormProps) {
           <QuoteStepReview
             formData={formData}
             errors={errors}
-            submitError={submitError}
             headingRef={stepHeadingRef}
-            errorAlertRef={errorAlertRef}
             onEditStep={handleGoToStep}
             onMessageChange={(val) => handleFieldChange("message", val)}
             onConsentChange={(checked) => {

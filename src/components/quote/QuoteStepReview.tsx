@@ -2,8 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { AlertCircle, Pencil } from "@/components/icons";
-import { siteConfig } from "@/content/site";
+import { Pencil } from "@/components/icons";
 import { type QuoteFormInput, type QuoteFormErrors } from "@/lib/quote-schema";
 import { cn } from "@/lib/utils";
 import { FieldError } from "./FieldError";
@@ -13,9 +12,7 @@ import { type QuoteStep } from "./QuoteProgress";
 interface QuoteStepReviewProps {
   formData: QuoteFormInput;
   errors: QuoteFormErrors;
-  submitError: string | null;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
-  errorAlertRef: React.RefObject<HTMLDivElement | null>;
   onEditStep: (step: QuoteStep) => void;
   onMessageChange: (value: string) => void;
   onConsentChange: (checked: boolean) => void;
@@ -38,9 +35,7 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 export function QuoteStepReview({
   formData,
   errors,
-  submitError,
   headingRef,
-  errorAlertRef,
   onEditStep,
   onMessageChange,
   onConsentChange,
@@ -61,32 +56,6 @@ export function QuoteStepReview({
           Check your requirement and contact details before sending your request.
         </p>
       </div>
-
-      {/* Server or Network Error Banner */}
-      {submitError && (
-        <div
-          ref={errorAlertRef}
-          tabIndex={-1}
-          role="alert"
-          className="p-4 rounded-xs border border-red-300 bg-red-50 text-red-900 text-sm space-y-2 focus:outline-none"
-        >
-          <div className="flex items-center gap-2 font-semibold">
-            <AlertCircle className="h-4 w-4 text-red-700 shrink-0" aria-hidden="true" />
-            <span>Could not send request</span>
-          </div>
-          <p className="leading-relaxed">{submitError}</p>
-          <p className="text-xs text-red-800">
-            You can also email your requirement directly to{" "}
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="font-semibold underline hover:text-red-950"
-            >
-              {siteConfig.email}
-            </a>
-            .
-          </p>
-        </div>
-      )}
 
       {/* Group 1: Your requirement */}
       <div className="rounded-xs border border-stone/20 bg-white/70 p-4 sm:p-5 space-y-3">
