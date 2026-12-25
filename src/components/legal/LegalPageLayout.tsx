@@ -48,7 +48,7 @@ export function LegalPageLayout({ document, routePath, faq }: LegalPageLayoutPro
             {/* Desktop Table of Contents (Sticky) */}
             <aside className="lg:col-span-4 lg:sticky lg:top-24 hidden lg:block">
               <div className="rounded-xs border border-stone/20 bg-ivory-surface p-6 shadow-xs space-y-4">
-                <span className="type-label text-[11px] text-sage font-semibold uppercase tracking-wider block">
+                <span className="type-label text-xs text-sage font-semibold uppercase tracking-wider block">
                   Table of Contents
                 </span>
                 <nav aria-label={`${document.title} contents`}>
@@ -66,7 +66,7 @@ export function LegalPageLayout({ document, routePath, faq }: LegalPageLayoutPro
                   </ul>
                 </nav>
 
-                <div className="pt-4 border-t border-stone/15 text-[11px] font-sans text-stone-grey-text space-y-1.5">
+                <div className="pt-4 border-t border-stone/15 text-xs font-sans text-stone-grey-text space-y-1.5">
                   <p>
                     Questions? Email{" "}
                     <a

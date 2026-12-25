@@ -86,7 +86,7 @@ export function StoneSpecTable({ stone }: StoneSpecTableProps) {
         <span className="type-label text-gold text-xs">
           Technical Specifications
         </span>
-        <span className="text-[11px] font-mono text-ivory/60 uppercase">
+        <span className="text-xs font-mono text-ivory/80 uppercase">
           Standard Properties
         </span>
       </div>
@@ -95,7 +95,7 @@ export function StoneSpecTable({ stone }: StoneSpecTableProps) {
         {activeRows.map((row) => (
           <div
             key={row.label}
-            className="grid grid-cols-1 sm:grid-cols-12 py-3.5 px-6 gap-2 text-sm"
+            className="grid grid-cols-1 sm:grid-cols-12 py-3.5 px-6 gap-2 text-base"
           >
             <div className="sm:col-span-4 font-sans font-medium text-stone-grey-text">
               {row.label}

@@ -144,7 +144,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                   <span className="type-label text-sage text-xs font-semibold uppercase tracking-wider">
                     {stone.category}
                   </span>
-                  <span className="text-stone/60 text-xs" aria-hidden="true">&bull;</span>
+                  <span className="text-stone-grey-text text-xs" aria-hidden="true">&bull;</span>
                   <span className="text-xs font-mono text-stone-grey-text uppercase">
                     Natural Granite
                   </span>
@@ -185,7 +185,7 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                           <h3 className="font-serif text-base font-semibold text-obsidian">
                             {sec.heading}
                           </h3>
-                          <p className="text-sm text-stone-grey-text leading-relaxed">
+                          <p className="text-base text-stone-grey-text leading-relaxed">
                             {sec.body}
                           </p>
                         </div>
@@ -375,8 +375,8 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
               </div>
 
               {/* In-house Processing Highlights */}
-              <div className="p-6 rounded-xs bg-ivory-surface border border-stone/20 shadow-xs space-y-3 text-xs text-stone-grey-text">
-                <span className="type-label text-sage text-[11px] font-semibold block uppercase tracking-wider">
+              <div className="p-6 rounded-xs bg-ivory-surface border border-stone/20 shadow-xs space-y-3 text-sm text-stone-grey-text">
+                <span className="type-label text-sage text-xs font-semibold block uppercase tracking-wider">
                   Processing &amp; Export Standard
                 </span>
                 <ul className="space-y-2 list-disc list-inside leading-relaxed">
@@ -429,21 +429,23 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                 {relatedBlogPosts.map((article) => (
                   <li
                     key={article.slug}
-                    className="blog-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="group blog-card relative p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1">
-                      <h3 className="font-serif text-xl font-semibold text-obsidian">
-                        <Link
-                          href={`/blog/${article.slug}`}
-                          className="hover:text-gold-hover underline decoration-gold/40 underline-offset-4 transition-colors"
-                        >
-                          {article.title}
-                        </Link>
+                      <h3 className="font-serif text-xl font-semibold text-obsidian group-hover:text-gold-hover transition-colors">
+                        {article.title}
                       </h3>
                       <p className="text-xs font-mono text-stone-grey-text">
                         {article.readingTimeMinutes} min read
                       </p>
                     </div>
+                    <Link
+                      href={`/blog/${article.slug}`}
+                      className="text-xs font-sans font-semibold uppercase tracking-wider text-obsidian group-hover:text-gold-hover transition-colors inline-flex items-center gap-1.5 shrink-0 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold rounded-xs"
+                    >
+                      <span>Read technical guide</span>
+                      <span className="text-gold" aria-hidden="true">&rarr;</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -492,13 +494,13 @@ export default async function StoneDetailPage({ params }: StoneDetailPageProps) 
                       />
                     </div>
                     <div className="p-5 space-y-2">
-                      <span className="type-label text-[10px] text-sage font-semibold uppercase">
+                      <span className="type-label text-xs text-sage font-semibold uppercase">
                         {item.category}
                       </span>
                       <h3 className="font-sans font-semibold text-obsidian group-hover:text-gold-hover transition-colors text-base line-clamp-1">
                         {item.name}
                       </h3>
-                      <p className="type-body text-stone-grey-text text-xs line-clamp-2">
+                      <p className="type-body text-stone-grey-text text-base line-clamp-2">
                         Uses: {item.typicalUses.slice(0, 2).join(", ")}.
                       </p>
                     </div>

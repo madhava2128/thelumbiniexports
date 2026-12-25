@@ -79,7 +79,7 @@ export default function CompanyPage() {
                   {story.eyebrow}
                 </Eyebrow>
                 {story.tagline && (
-                  <p className="mt-2 text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-hover">
+                  <p className="mt-2 text-xs font-sans font-semibold uppercase tracking-[0.2em] text-sage">
                     {story.tagline}
                   </p>
                 )}
@@ -95,6 +95,9 @@ export default function CompanyPage() {
                     <StrongText text={para} />
                   </p>
                 ))}
+                <p>
+                  Processed granite consignments leave our Elkathurthy facility for construction projects and stone yards {siteConfig.supplyArea}.
+                </p>
                 <p>
                   Learn more about{" "}
                   <Link href="/infrastructure" className="link-inline">
@@ -144,7 +147,7 @@ export default function CompanyPage() {
           {story.keyStrengths && story.keyStrengths.length > 0 && (
             <div className="mt-14 pt-12 border-t border-stone/20 space-y-8">
               <div className="max-w-xl">
-                <span className="type-label text-gold text-xs block mb-1 uppercase tracking-widest font-semibold">
+                <span className="type-label text-sage text-xs block mb-1 uppercase tracking-widest font-semibold">
                   Core Capabilities
                 </span>
                 <Heading variant="product" as="h3" className="text-obsidian text-xl sm:text-2xl">
@@ -164,7 +167,7 @@ export default function CompanyPage() {
                         {strength.title}
                       </h4>
                     </div>
-                    <p className="type-body text-stone-grey-text text-xs sm:text-sm leading-relaxed pl-4">
+                    <p className="type-body text-stone-grey-text text-base leading-relaxed pl-4">
                       {strength.description}
                     </p>
                   </div>
@@ -184,7 +187,7 @@ export default function CompanyPage() {
                   &ldquo;{story.commitmentStatement}&rdquo;
                 </p>
                 {story.motto && (
-                  <p className="pt-2 text-xs sm:text-sm font-sans tracking-wide text-ivory/70 border-t border-gold/20 inline-block">
+                  <p className="pt-2 text-xs sm:text-sm font-sans tracking-wide text-ivory/80 border-t border-gold/20 inline-block">
                     <span className="font-semibold text-gold">The Lumbini Exports</span> &bull; {story.motto}
                   </p>
                 )}
@@ -222,7 +225,7 @@ export default function CompanyPage() {
                   <Heading variant="product" as="h3" className="text-obsidian">
                     {item.title}
                   </Heading>
-                  <p className="type-body text-stone-grey-text text-sm sm:text-base leading-relaxed">
+                  <p className="type-body text-stone-grey-text text-base leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -280,13 +283,13 @@ export default function CompanyPage() {
               return (
                 <article key={stone.slug} className="group company-stone-card">
                   <div>
-                    <span className="type-label text-[10px] text-sage tracking-wider uppercase block">
+                    <span className="type-label text-xs text-sage tracking-wider uppercase block">
                       {stone.category}
                     </span>
                     <h3 className="font-sans font-semibold text-obsidian group-hover:text-gold-hover transition-colors text-base mt-1 line-clamp-1">
                       {stone.name}
                     </h3>
-                    <p className="text-xs text-stone-grey-text line-clamp-2 mt-1.5 leading-relaxed">
+                    <p className="text-base text-stone-grey-text line-clamp-2 mt-1.5 leading-relaxed">
                       Uses: {stone.typicalUses.slice(0, 2).join(", ")}.
                     </p>
                   </div>
@@ -366,19 +369,19 @@ export default function CompanyPage() {
                   <span className="type-label text-sage text-xs font-semibold block">
                     Manufacturing Facility
                   </span>
-                  <span className="text-[11px] font-mono bg-stone/10 px-2 py-0.5 rounded text-stone-grey-text">
+                  <span className="text-xs font-mono bg-stone/10 px-2 py-0.5 rounded text-stone-grey-text">
                     Unit
                   </span>
                 </div>
                 <Heading variant="product" as="h3" className="text-obsidian">
                   {siteConfig.addresses.physicalUnit.label}
                 </Heading>
-                <p className="type-body text-stone-grey-text text-sm sm:text-base leading-relaxed">
+                <p className="type-body text-stone-grey-text text-base leading-relaxed">
                   {siteConfig.addresses.physicalUnit.fullAddress}
                 </p>
                 {siteConfig.phone && (
-                  <div className="pt-2 text-xs text-stone-grey-text">
-                    <span className="font-mono uppercase tracking-wider text-[11px] text-stone block">
+                  <div className="pt-2 text-sm text-stone-grey-text space-y-2">
+                    <span className="font-mono uppercase tracking-wider text-xs text-stone-grey-text block">
                       Telephone
                     </span>
                     <a
@@ -388,7 +391,7 @@ export default function CompanyPage() {
                       {siteConfig.phone}
                     </a>
                     {siteConfig.secondaryPhone && (
-                      <span className="text-stone">
+                      <span className="text-stone-grey-text">
                         {" "}&bull;{" "}
                         <a
                           href={`tel:${siteConfig.secondaryPhone.replace(/\s+/g, "")}`}
@@ -424,32 +427,32 @@ export default function CompanyPage() {
                   <span className="type-label text-sage text-xs font-semibold block">
                     Administrative Office
                   </span>
-                  <span className="text-[11px] font-mono bg-stone/10 px-2 py-0.5 rounded text-stone-grey-text">
+                  <span className="text-xs font-mono bg-stone/10 px-2 py-0.5 rounded text-stone-grey-text">
                     Office
                   </span>
                 </div>
                 <Heading variant="product" as="h3" className="text-obsidian">
                   {siteConfig.addresses.registeredOffice.label}
                 </Heading>
-                <p className="type-body text-stone-grey-text text-sm sm:text-base leading-relaxed">
+                <p className="type-body text-stone-grey-text text-base leading-relaxed">
                   {siteConfig.addresses.registeredOffice.fullAddress}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-stone/15 text-xs text-stone-grey-text space-y-3">
+              <div className="pt-4 border-t border-stone/15 text-sm text-stone-grey-text space-y-3">
                 {siteConfig.contactPerson && (
                   <div>
-                    <p className="font-mono uppercase tracking-wider text-[11px] text-stone">
+                    <p className="font-mono uppercase tracking-wider text-xs text-stone-grey-text">
                       Representative
                     </p>
-                    <p className="text-obsidian font-medium text-xs mt-0.5">
+                    <p className="text-obsidian font-medium text-sm mt-0.5">
                       {siteConfig.contactPerson}
                     </p>
                   </div>
                 )}
 
                 <div>
-                  <p className="font-mono uppercase tracking-wider text-[11px] text-stone">
+                  <p className="font-mono uppercase tracking-wider text-xs text-stone-grey-text">
                     Official Communication
                   </p>
                   <a
@@ -462,10 +465,10 @@ export default function CompanyPage() {
 
                 {siteConfig.gstNumber && (
                   <div>
-                    <p className="font-mono uppercase tracking-wider text-[11px] text-stone">
+                    <p className="font-mono uppercase tracking-wider text-xs text-stone-grey-text">
                       GST Registration (GSTIN)
                     </p>
-                    <p className="font-mono text-obsidian text-xs mt-0.5">
+                    <p className="font-mono text-obsidian text-sm mt-0.5">
                       {siteConfig.gstNumber}
                     </p>
                   </div>
@@ -535,7 +538,7 @@ export default function CompanyPage() {
                 {closingCta.ctaLabel}
               </Button>
               <div className="flex items-center gap-2 text-sm text-ivory/80">
-                <span className="text-stone">Direct email:</span>
+                <span className="text-ivory/80">Direct email:</span>
                 <a
                   href={`mailto:${siteConfig.email}`}
                   className="text-gold font-medium hover:text-gold-light underline underline-offset-4 decoration-gold/50 transition-colors"

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -14,54 +14,29 @@ import { cn } from "@/lib/utils";
  * Global Header Component for The Lumbini Exports.
  *
  * Rules:
- * - Logo on the left.
+ * - Logo on the left (never placed over hero video).
  * - Navigation links: Home, About Us, Granite Collection, Our Infrastructure.
  * - Active page highlighted with a thin gold underline.
- * - Persistent gold "Get Quote" button on the right.
- * - Home route: Starts transparent over hero, becomes solid charcoal after scroll.
- * - Non-home routes: Always solid charcoal.
- * - Sticky on scroll with a slim, calm transition.
+ * - Persistent gold "Request a Quote" button on the right.
+ * - Always solid Obsidian Charcoal above page content.
  */
 export function Header() {
   const pathname = usePathname();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const isHome = pathname === "/";
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const isSolid = !isHome || isScrolled;
 
   const navLinks = headerNav.filter((item) => !item.isCta);
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ease-out",
-          isSolid
-            ? "bg-obsidian/95 backdrop-blur-xs border-b border-gold/20 shadow-lg py-0"
-            : "bg-transparent border-b border-transparent py-1 sm:py-2"
-        )}
-      >
+      <header className="fixed top-0 left-0 right-0 z-40 w-full bg-obsidian border-b border-gold/20 shadow-lg">
         <Container size="wide">
-          <div className="flex h-20 sm:h-24 items-center justify-between gap-4">
-            {/* Big textless logo on the top-left */}
+          <div className="flex h-[72px] md:h-24 items-center justify-between gap-4">
+            {/* Textless Buddha emblem logo on solid Obsidian background */}
             <div className="flex shrink-0 items-center">
               <Logo
                 size="header"
                 href="/"
                 alt="The Lumbini Exports logo"
-                priority
               />
             </div>
 
@@ -99,9 +74,8 @@ export function Header() {
               })}
             </nav>
 
-            {/* Right actions: Persistent Gold "Get Quote" button & Mobile Hamburger */}
+            {/* Right actions: Persistent Gold "Request a Quote" button & Mobile Hamburger */}
             <div className="flex items-center gap-4">
-              {/* Persistent Gold CTA button */}
               <div className="hidden sm:block">
                 <Button
                   href="/get-quote"
@@ -113,7 +87,6 @@ export function Header() {
                 </Button>
               </div>
 
-              {/* Mobile hamburger button */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
@@ -121,7 +94,6 @@ export function Header() {
                 aria-expanded={mobileMenuOpen}
                 aria-label="Open mobile navigation menu"
               >
-                {/* 3-bar hamburger icon */}
                 <svg className="h-6 w-6" aria-hidden="true">
                   <use href="/icons/sprite.svg#menu" />
                 </svg>
@@ -131,8 +103,8 @@ export function Header() {
         </Container>
       </header>
 
-      {/* Spacer to push content down on non-home pages where header is solid */}
-      {!isHome && <div className="h-20 w-full shrink-0" aria-hidden="true" />}
+      {/* Spacer so header always sits above page content and never overlaps the hero video */}
+      <div className="h-[72px] md:h-24 w-full shrink-0 bg-obsidian" aria-hidden="true" />
 
       {/* Mobile Drawer Navigation */}
       <MobileNav

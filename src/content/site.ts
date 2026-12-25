@@ -127,6 +127,7 @@ export interface SiteConfig {
   coordinates?: SiteCoordinates;
   openingHours?: OpeningHoursEntry[];
   exportCountries: string[];
+  supplyArea: string;
   // Compliance & Environmental
   // TODO(client): Enable only after client provides the Telangana State Pollution Control Board GREEN category consent records
   showGreenClassification: boolean;
@@ -179,6 +180,7 @@ const siteConfigSchema = z.object({
     )
     .optional(),
   exportCountries: z.array(z.string().min(1)).min(1),
+  supplyArea: z.string().min(1),
   showGreenClassification: z.boolean(),
 });
 
@@ -251,6 +253,7 @@ const rawSiteConfig: SiteConfig = {
     },
   ],
   exportCountries: ["India"],
+  supplyArea: "across India",
 };
 
 export const siteConfig: SiteConfig = siteConfigSchema.parse(rawSiteConfig);

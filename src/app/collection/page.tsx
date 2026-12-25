@@ -5,6 +5,7 @@ import { FaqSection } from "@/components/sections";
 import { CollectionCatalog, type CollectionCategoryFilter } from "@/components/collection";
 import { collectionFaqs } from "@/content/faqs";
 import { stones, collectionPageContent } from "@/content/stones";
+import { siteConfig } from "@/content/site";
 import { JsonLd, getCollectionJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -59,6 +60,9 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
               <StrongText text={collectionPageContent.headerIntro} />
+            </p>
+            <p className="type-body text-ivory/80 text-base sm:text-lg font-normal leading-relaxed">
+              Finished slabs and calibrated tiles from Hanamkonda are supplied {siteConfig.supplyArea} for residential and commercial buyers.
             </p>
           </div>
         </Container>

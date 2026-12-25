@@ -13,6 +13,11 @@ import {
 import { FaqSection } from "@/components/sections";
 import { qualityInspectionFaqs } from "@/content/faqs";
 import { qualityInspectionContent } from "@/content/infrastructure";
+import {
+  getQualityInspectionProcessStep,
+  getPublicTestReports,
+} from "@/content/process";
+import { QualityInspectionProcessSection } from "@/components/infrastructure/ProcessSections";
 import { imageSlots } from "@/content/images";
 import { siteConfig } from "@/content/site";
 import { buildMetadata } from "@/lib/metadata";
@@ -22,6 +27,9 @@ export const metadata: Metadata = buildMetadata(
 );
 
 export default function QualityInspectionPage() {
+  const qualityStep = getQualityInspectionProcessStep();
+  const testReports = getPublicTestReports();
+
   return (
     <div className="flex-1">
       {/* 1. Page Header Band (Charcoal) */}
@@ -66,6 +74,9 @@ export default function QualityInspectionPage() {
         </Container>
       </Section>
 
+      {/* 1b. Client-Supplied Inspection Process & Reports (omitted when none supplied) */}
+      <QualityInspectionProcessSection step={qualityStep} reports={testReports} />
+
       {/* 2. Four-Stage Inspection Workflow (Ivory) */}
       <Section background="ivory" spacing="spacious" className="border-b border-stone/20">
         <Container>
@@ -90,7 +101,7 @@ export default function QualityInspectionPage() {
                   className="w-full aspect-[3/2] object-cover"
                 />
                 <div className="p-6 space-y-2.5">
-                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-gold-hover">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-sage">
                     Stage 01
                   </span>
                   <h3 className="font-serif text-xl text-obsidian font-normal">
@@ -109,7 +120,7 @@ export default function QualityInspectionPage() {
                   className="w-full aspect-[3/2] object-cover"
                 />
                 <div className="p-6 space-y-2.5">
-                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-gold-hover">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-sage">
                     Stage 02
                   </span>
                   <h3 className="font-serif text-xl text-obsidian font-normal">
@@ -136,7 +147,7 @@ export default function QualityInspectionPage() {
                   className="w-full aspect-[3/2] object-cover"
                 />
                 <div className="p-6 space-y-2.5">
-                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-gold-hover">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-sage">
                     Stage 03
                   </span>
                   <h3 className="font-serif text-xl text-obsidian font-normal">
@@ -155,7 +166,7 @@ export default function QualityInspectionPage() {
                   className="w-full aspect-[3/2] object-cover"
                 />
                 <div className="p-6 space-y-2.5">
-                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-gold-hover">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-sage">
                     Stage 04
                   </span>
                   <h3 className="font-serif text-xl text-obsidian font-normal">
@@ -177,14 +188,14 @@ export default function QualityInspectionPage() {
                 Facility operations run at {siteConfig.addresses.physicalUnit.fullAddress} (GSTIN: {siteConfig.gstNumber}), supported by rooftop solar panels. Learn more on{" "}
                 <Link
                   href="/company"
-                  className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover"
+                  className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-sage"
                 >
                   About Us
                 </Link>{" "}
                 or browse stone options in{" "}
                 <Link
                   href="/collection"
-                  className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-gold-hover"
+                  className="text-obsidian font-medium underline decoration-gold/60 underline-offset-4 hover:text-sage"
                 >
                   Granite Collection
                 </Link>

@@ -140,11 +140,11 @@ body {
     display: block;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    font-size: 11px;
+    font-size: 0.75rem;
   }
   .footer-desk-label {
-    font-size: 11px;
-    color: var(--stone);
+    font-size: 0.75rem;
+    color: rgb(243 240 232 / 0.8);
     display: block;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -171,13 +171,13 @@ body {
     @apply px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-stone/10 text-xs text-obsidian group-hover:text-gold transition-colors font-medium;
   }
   .other-stone-link {
-    @apply uppercase tracking-wider text-[11px] leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs;
+    @apply uppercase tracking-wider text-xs leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs;
   }
   .company-stone-card {
     @apply relative h-full flex flex-col justify-between p-6 bg-ivory-surface border border-stone/20 rounded-xs hover:border-gold/50 hover:bg-white/60 transition-all duration-200;
   }
   .company-stone-link {
-    @apply uppercase tracking-wider text-[11px] font-medium leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs;
+    @apply uppercase tracking-wider text-xs font-medium leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 rounded-xs;
   }
   .infra-card {
     @apply flex flex-col rounded-xs bg-ivory-surface border border-stone/20 shadow-xs hover:border-gold/45 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden;
@@ -198,10 +198,10 @@ body {
     outline-offset: 2px;
   }
   .quote-seg-tab {
-    @apply flex min-h-[40px] items-center justify-center rounded-[2px] px-2.5 py-1.5 text-xs sm:text-sm font-sans cursor-pointer transition-all text-center select-none;
+    @apply flex min-h-[44px] items-center justify-center rounded-[2px] px-2.5 py-1.5 text-xs sm:text-sm font-sans cursor-pointer transition-all text-center select-none;
   }
   .quote-pill {
-    @apply inline-flex min-h-[40px] items-center rounded-sm border px-3.5 py-2 text-xs sm:text-sm font-sans cursor-pointer transition-all select-none;
+    @apply inline-flex min-h-[44px] items-center rounded-sm border px-3.5 py-2 text-xs sm:text-sm font-sans cursor-pointer transition-all select-none;
   }
   .quote-pill-active {
     @apply bg-obsidian text-ivory border-obsidian font-semibold ring-1 ring-gold/60 shadow-xs;
@@ -210,7 +210,7 @@ body {
     @apply bg-white text-obsidian border-stone/30 font-medium hover:border-gold/70;
   }
   .quote-input-base {
-    @apply w-full rounded-xs border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
+    @apply w-full min-h-[44px] rounded-xs border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
   }
 
   /* ========================================================================
@@ -443,7 +443,7 @@ body {
    Ensures headline never overlaps the header or facts row */
 @media (max-height: 550px) {
   .hero-container-pad {
-    padding-top: 5rem !important;
+    padding-top: 1.5rem !important;
   }
   .hero-headline-clamp {
     font-size: clamp(1.75rem, 1.35rem + 1.25vw, 2.15rem) !important;

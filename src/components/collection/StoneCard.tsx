@@ -41,10 +41,10 @@ export function StoneCard({ stone, priority = false }: StoneCardProps) {
         {/* Stone Details */}
         <div className="p-6 sm:p-7 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="type-label text-[11px] text-sage font-semibold tracking-wider uppercase block">
+            <span className="type-label text-xs text-sage font-semibold tracking-wider uppercase block">
               {stone.category}
             </span>
-            <span className="text-[11px] font-mono text-stone">
+            <span className="text-xs font-mono text-stone-grey-text">
               Granite
             </span>
           </div>
@@ -59,7 +59,7 @@ export function StoneCard({ stone, priority = false }: StoneCardProps) {
           </Heading>
 
           {/* Unique Card Summary (12-25 words) */}
-          <p className="type-body text-stone-grey-text text-sm sm:text-base line-clamp-2 leading-relaxed">
+          <p className="type-body text-stone-grey-text text-base line-clamp-2 leading-relaxed">
             {stone.cardSummary}
           </p>
         </div>

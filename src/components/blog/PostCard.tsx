@@ -43,7 +43,7 @@ export function PostCard({ post, priority = false }: PostCardProps) {
           </h2>
         </Link>
 
-        <p className="text-sm sm:text-base text-stone-grey-text leading-relaxed line-clamp-3">
+        <p className="text-base text-stone-grey-text leading-relaxed line-clamp-3">
           {post.description}
         </p>
       </div>

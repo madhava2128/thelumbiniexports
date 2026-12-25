@@ -25,7 +25,7 @@ export function CompletedWork({ tasks, taskSummary }: CompletedWorkProps) {
 
         {hasTasks && taskSummary && (
           <div className="bg-emerald-50 border border-emerald-600/30 px-4 py-2 rounded-lg flex items-center gap-3">
-            <span className="text-2xl font-serif font-bold text-emerald-900">
+            <span className="text-2xl font-serif font-semibold text-emerald-900">
               {taskSummary.percentage}%
             </span>
             <div className="text-xs text-emerald-800 font-medium">

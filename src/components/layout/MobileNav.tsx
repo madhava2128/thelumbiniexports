@@ -186,8 +186,8 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
             Request a Quote
           </Button>
 
-          <div className="pt-2 text-xs text-ivory/70 space-y-1">
-            <p className="font-mono text-gold text-[11px] uppercase tracking-wider">
+          <div className="pt-2 text-xs text-ivory/80 space-y-2">
+            <p className="font-mono text-gold text-xs uppercase tracking-wider">
               Direct Inquiries
             </p>
             {siteConfig.contactPerson && (

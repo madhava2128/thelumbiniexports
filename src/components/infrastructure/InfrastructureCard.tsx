@@ -38,7 +38,7 @@ export function InfrastructureCard({
       {/* Caption Content Container */}
       <figcaption className="w-full lg:w-1/2 p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-3.5">
         <div className="flex items-center gap-2">
-          <span className="type-label text-[11px] text-sage font-semibold uppercase tracking-wider">
+          <span className="type-label text-xs text-sage font-semibold uppercase tracking-wider">
             {sectionLabel} &bull; Step {String(index + 1).padStart(2, "0")}
           </span>
         </div>
@@ -52,7 +52,7 @@ export function InfrastructureCard({
         </h3>
 
         {/* One or two lines of descriptive text */}
-        <p className="type-body text-stone-grey-text text-sm sm:text-base leading-relaxed">
+        <p className="type-body text-stone-grey-text text-base leading-relaxed">
           {card.description}
         </p>
       </figcaption>

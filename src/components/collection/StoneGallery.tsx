@@ -73,7 +73,7 @@ export function StoneGallery({ items, stoneName }: StoneGalleryProps) {
               e.stopPropagation();
               setIsLightboxOpen(true);
             }}
-            className="absolute bottom-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-obsidian/85 hover:bg-obsidian text-ivory border border-gold/40 text-xs font-sans tracking-wider uppercase backdrop-blur-xs transition-colors focus-visible:outline-2 focus-visible:outline-gold"
+            className="absolute bottom-3 right-3 flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-3.5 py-2 rounded-xs bg-obsidian/85 hover:bg-obsidian text-ivory border border-gold/40 text-xs font-sans tracking-wider uppercase backdrop-blur-xs transition-colors focus-visible:outline-2 focus-visible:outline-gold"
             aria-label={`Enlarge photo of ${stoneName}`}
           >
             {/* Expand / zoom icon */}
@@ -103,23 +103,26 @@ export function StoneGallery({ items, stoneName }: StoneGalleryProps) {
               type="button"
               onClick={() => setSelectedKey(item.key)}
               aria-pressed={isSelected}
-              aria-label={`Show photo ${index + 1} of ${galleryItems.length}: ${item.photoAlt}`}
+              aria-label={`${item.label} — photo ${index + 1} of ${galleryItems.length}: ${item.photoAlt}`}
               className={cn(
-                "relative overflow-hidden rounded-xs border transition-all duration-200 text-left cursor-pointer",
+                "group relative overflow-hidden rounded-xs border transition-all duration-200 text-left cursor-pointer",
                 isSelected
                   ? "border-gold ring-2 ring-gold/40 scale-[1.02] shadow-sm"
-                  : "border-stone/25 opacity-70 hover:opacity-100 hover:border-gold/50"
+                  : "border-stone/25 hover:border-gold/50"
               )}
             >
               <SiteImage
                 imageKey={item.key}
                 alt={`${stoneName} ${item.label.toLowerCase()} thumbnail`}
                 sizes="(max-width: 640px) 25vw, 150px"
-                className="w-full aspect-[3/2] object-cover"
+                className={cn(
+                  "w-full aspect-[3/2] object-cover transition-opacity",
+                  !isSelected && "opacity-75 group-hover:opacity-100"
+                )}
               />
               <span
                 aria-hidden="true"
-                className="block text-[10px] text-center font-sans uppercase tracking-wider py-1 bg-ivory-surface text-stone-grey-text truncate px-1"
+                className="block text-xs text-center font-sans uppercase tracking-wider py-1 bg-ivory-surface text-stone-grey-text truncate px-1"
               >
                 {item.label}
               </span>

@@ -47,7 +47,7 @@ export function HomeClosingCta() {
 
             {/* Direct Email Secondary Option */}
             <div className="flex items-center gap-2 text-sm text-ivory/80">
-              <span className="text-stone">Or email us at:</span>
+              <span className="text-ivory/80">Or email us at:</span>
               <a
                 href={`mailto:${siteConfig.email}`}
                 className="text-gold font-medium hover:text-gold-light underline underline-offset-4 decoration-gold/50 transition-colors"

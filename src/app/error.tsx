@@ -46,7 +46,7 @@ export default function ErrorBoundary({
             </p>
 
             {error?.digest && (
-              <p className="text-[11px] font-mono text-stone">
+              <p className="text-xs font-mono text-ivory/80">
                 Incident ID: {error.digest}
               </p>
             )}

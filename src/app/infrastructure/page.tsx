@@ -13,8 +13,10 @@ import {
   InfrastructureSubNav,
   InfrastructureCard,
 } from "@/components/infrastructure";
+import { HowGraniteIsMadeSection } from "@/components/infrastructure/ProcessSections";
 import { FaqSection } from "@/components/sections";
 import { infrastructureContent } from "@/content/infrastructure";
+import { getAvailableInfrastructureSteps } from "@/content/process";
 import { infrastructureFaqs } from "@/content/faqs";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -22,6 +24,7 @@ export const metadata: Metadata = buildMetadata("infrastructure");
 
 export default function InfrastructurePage() {
   const { header, sections, closingCta } = infrastructureContent;
+  const suppliedProcessSteps = getAvailableInfrastructureSteps();
 
   return (
     <div className="flex-1">
@@ -70,6 +73,9 @@ export default function InfrastructurePage() {
           </div>
         </Container>
       </Section>
+
+      {/* 1b. Client-Supplied Process Overview (omitted when zero complete steps exist) */}
+      <HowGraniteIsMadeSection steps={suppliedProcessSteps} />
 
       {/* 2. In-Page Sub-Navigation (Sticky below main header) */}
       <InfrastructureSubNav sections={sections} />

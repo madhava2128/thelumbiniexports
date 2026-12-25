@@ -57,7 +57,7 @@ export function CollectionCatalog({
                 aria-controls="collection-tabpanel"
                 onClick={() => setActiveCategory(tab.id)}
                 className={cn(
-                  "px-5 py-2.5 rounded-xs text-xs sm:text-sm font-sans font-medium transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-gold",
+                  "min-h-[44px] px-5 py-2.5 rounded-xs text-xs sm:text-sm font-sans font-medium transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-gold",
                   isActive
                     ? "bg-obsidian text-ivory shadow-xs"
                     : "text-stone-grey-text hover:text-obsidian hover:bg-stone/10"
@@ -78,8 +78,8 @@ export function CollectionCatalog({
       >
         {filteredStones.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
-            {filteredStones.map((stone, idx) => (
-              <StoneCard key={stone.slug} stone={stone} priority={idx === 0} />
+            {filteredStones.map((stone) => (
+              <StoneCard key={stone.slug} stone={stone} />
             ))}
           </div>
         ) : (

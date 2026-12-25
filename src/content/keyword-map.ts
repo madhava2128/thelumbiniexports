@@ -85,18 +85,15 @@ const rawKeywordMap: KeywordMapEntry[] = [
   },
   {
     path: "/collection/peacock-brown",
-    primaryKeyword: "",
-    isBrandPage: true,
+    primaryKeyword: "peacock brown granite",
   },
   {
     path: "/collection/safari-blue",
-    primaryKeyword: "",
-    isBrandPage: true,
+    primaryKeyword: "safari blue granite",
   },
   {
     path: "/collection/honey-blue",
-    primaryKeyword: "",
-    isBrandPage: true,
+    primaryKeyword: "honey blue granite",
   },
   {
     path: "/blog",

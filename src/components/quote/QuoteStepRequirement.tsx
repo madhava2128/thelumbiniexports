@@ -90,7 +90,7 @@ export function QuoteStepRequirement({
           >
             Stone
           </h3>
-          <span className="text-[11px] font-sans text-stone-grey-text">
+          <span className="text-xs font-sans text-stone-grey-text">
             {stones.length} varieties available
           </span>
         </div>
@@ -146,7 +146,7 @@ export function QuoteStepRequirement({
                   </span>
 
                   <span className="px-1 pt-2 pb-1 flex flex-col">
-                    <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-stone-grey-text">
+                    <span className="text-xs font-sans font-semibold uppercase tracking-wider text-stone-grey-text">
                       {stone.category}
                     </span>
                     <span className="text-xs sm:text-sm font-sans font-semibold text-obsidian leading-snug mt-0.5">
@@ -245,7 +245,7 @@ export function QuoteStepRequirement({
               aria-describedby={
                 errors.quantity ? "quote-error-quantity" : undefined
               }
-              className="w-full min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:outline-none"
+              className="w-full min-w-0 min-h-[44px] flex-1 bg-transparent px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:outline-none"
             />
             <div className="w-px bg-stone/25 my-2 shrink-0" aria-hidden="true" />
             <label htmlFor="quote-field-unit" className="sr-only">
@@ -256,7 +256,7 @@ export function QuoteStepRequirement({
               name="unit"
               value={formData.unit}
               onChange={(e) => onValueChange("unit", e.target.value)}
-              className="shrink-0 max-w-[54%] sm:max-w-[235px] bg-transparent pl-3 pr-2.5 py-2.5 text-xs sm:text-sm font-medium text-obsidian focus:outline-none cursor-pointer"
+              className="shrink-0 min-h-[44px] max-w-[54%] sm:max-w-[235px] bg-transparent pl-3 pr-2.5 py-2.5 text-xs sm:text-sm font-medium text-obsidian focus:outline-none cursor-pointer"
             >
               {quantityUnits.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -456,7 +456,7 @@ export function QuoteStepRequirement({
               errors.destination ? "quote-error-destination" : undefined
             }
             className={cn(
-              "w-full rounded-xs border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold",
+              "w-full min-h-[44px] rounded-xs border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold",
               errors.destination ? "border-red-600" : "border-stone/30"
             )}
           />

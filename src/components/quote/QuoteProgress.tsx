@@ -45,7 +45,7 @@ export function QuoteProgress({ currentStep, onStepSelect }: QuoteProgressProps)
           const badge = (
             <span
               className={cn(
-                "flex h-5 w-5 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full text-[11px] sm:text-xs font-sans font-bold transition-colors",
+                "flex h-5 w-5 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full text-xs font-sans font-bold transition-colors",
                 isCurrent && "bg-gold text-obsidian ring-2 ring-gold/30",
                 isCompleted && "bg-obsidian text-gold",
                 !isCurrent && !isCompleted && "bg-stone/15 text-stone-grey-text border border-stone/30"
@@ -62,12 +62,12 @@ export function QuoteProgress({ currentStep, onStepSelect }: QuoteProgressProps)
 
           const labelContent = (
             <span className="min-w-0 flex flex-col">
-              <span className="text-[10px] font-sans uppercase tracking-wider text-stone-grey-text leading-none mb-0.5 hidden sm:block">
+              <span className="text-xs font-sans uppercase tracking-wider text-stone-grey-text leading-none mb-0.5 hidden sm:block">
                 Step {item.step}
               </span>
               <span
                 className={cn(
-                  "text-[11px] sm:text-sm font-sans leading-tight whitespace-nowrap sm:truncate",
+                  "text-xs sm:text-sm font-sans leading-tight whitespace-nowrap sm:truncate",
                   isCurrent && "font-semibold text-obsidian",
                   isCompleted && "font-medium text-obsidian",
                   !isCurrent && !isCompleted && "font-normal text-stone-grey-text"

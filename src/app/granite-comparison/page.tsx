@@ -147,32 +147,40 @@ export default function GraniteComparisonPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <article className="p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3">
+              <article className="group relative p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3 hover:border-gold/50 transition-colors">
                 <h3 className="font-serif text-2xl text-obsidian font-normal">
-                  <Link
-                    href="/collection/tan-brown"
-                    className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    Tan Brown Granite
-                  </Link>
+                  Tan Brown Granite
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
                   Defined by bold contrast between reddish-brown crystal clusters and a deep brown matrix. Commonly chosen where visible mineral character is wanted on kitchen worktops, reception counters, exterior steps, and facade cladding.
                 </p>
+                <div className="pt-1 flex items-center justify-between text-xs font-sans font-semibold uppercase tracking-wider text-obsidian group-hover:text-gold-hover transition-colors">
+                  <Link
+                    href="/collection/tan-brown"
+                    className="underline decoration-gold/60 underline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold rounded-xs"
+                  >
+                    View Tan Brown Granite details
+                  </Link>
+                  <span className="text-gold" aria-hidden="true">&rarr;</span>
+                </div>
               </article>
 
-              <article className="p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3">
+              <article className="group relative p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3 hover:border-gold/50 transition-colors">
                 <h3 className="font-serif text-2xl text-obsidian font-normal">
-                  <Link
-                    href="/collection/peacock-brown"
-                    className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    Peacock Brown Granite
-                  </Link>
+                  Peacock Brown Granite
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
                   Features a tighter, balanced dark-brown mineral grain across the slab face. Favoured on wide commercial corridors, hall flooring, bar counters, and continuous interior wall panelling where adjacent slabs must blend evenly.
                 </p>
+                <div className="pt-1 flex items-center justify-between text-xs font-sans font-semibold uppercase tracking-wider text-obsidian group-hover:text-gold-hover transition-colors">
+                  <Link
+                    href="/collection/peacock-brown"
+                    className="underline decoration-gold/60 underline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold rounded-xs"
+                  >
+                    View Peacock Brown Granite details
+                  </Link>
+                  <span className="text-gold" aria-hidden="true">&rarr;</span>
+                </div>
               </article>
             </div>
           </div>
@@ -196,46 +204,58 @@ export default function GraniteComparisonPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <article className="p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3">
+              <article className="group relative p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3 hover:border-gold/50 transition-colors">
                 <h3 className="font-serif text-xl text-obsidian font-normal">
-                  <Link
-                    href="/collection/royal-blue"
-                    className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    Royal Blue Granite
-                  </Link>
+                  Royal Blue Granite
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
                   Deep dark-blue crystals paired with subtle charcoal grey. Delivers a strong, dark focal surface for feature walls, reception counters, and high-traffic commercial floors.
                 </p>
+                <div className="pt-1 flex items-center justify-between text-xs font-sans font-semibold uppercase tracking-wider text-obsidian group-hover:text-gold-hover transition-colors">
+                  <Link
+                    href="/collection/royal-blue"
+                    className="underline decoration-gold/60 underline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold rounded-xs"
+                  >
+                    View Royal Blue Granite details
+                  </Link>
+                  <span className="text-gold" aria-hidden="true">&rarr;</span>
+                </div>
               </article>
 
-              <article className="p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3">
+              <article className="group relative p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3 hover:border-gold/50 transition-colors">
                 <h3 className="font-serif text-xl text-obsidian font-normal">
-                  <Link
-                    href="/collection/safari-blue"
-                    className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    Safari Blue Granite
-                  </Link>
+                  Safari Blue Granite
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
                   Cool, mid-tone blue-grey hues with steady mineral movement. Well suited to large-format floor tiling, vanity tops, facades, and exterior pathway paving.
                 </p>
+                <div className="pt-1 flex items-center justify-between text-xs font-sans font-semibold uppercase tracking-wider text-obsidian group-hover:text-gold-hover transition-colors">
+                  <Link
+                    href="/collection/safari-blue"
+                    className="underline decoration-gold/60 underline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold rounded-xs"
+                  >
+                    View Safari Blue Granite details
+                  </Link>
+                  <span className="text-gold" aria-hidden="true">&rarr;</span>
+                </div>
               </article>
 
-              <article className="p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3">
+              <article className="group relative p-6 rounded-xs border border-stone/25 bg-ivory-surface space-y-3 hover:border-gold/50 transition-colors">
                 <h3 className="font-serif text-xl text-obsidian font-normal">
-                  <Link
-                    href="/collection/honey-blue"
-                    className="underline decoration-gold/60 underline-offset-4 hover:text-gold-hover transition-colors"
-                  >
-                    Honey Blue Granite
-                  </Link>
+                  Honey Blue Granite
                 </h3>
                 <p className="text-sm text-stone-grey-text leading-relaxed">
                   Blends warm golden honey crystals into a cool blue-grey matrix, pairing naturally with warm wood cabinetry on kitchen islands, decorative panels, and hotel lobbies.
                 </p>
+                <div className="pt-1 flex items-center justify-between text-xs font-sans font-semibold uppercase tracking-wider text-obsidian group-hover:text-gold-hover transition-colors">
+                  <Link
+                    href="/collection/honey-blue"
+                    className="underline decoration-gold/60 underline-offset-4 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-gold rounded-xs"
+                  >
+                    View Honey Blue Granite details
+                  </Link>
+                  <span className="text-gold" aria-hidden="true">&rarr;</span>
+                </div>
               </article>
             </div>
 

@@ -72,7 +72,9 @@ export default function Logo({
         width={738}
         height={338}
         preload={priority}
-        loading={size === "header" && !priority ? "eager" : undefined}
+        loading={
+          size === "footer" ? "lazy" : size === "header" && !priority ? "eager" : undefined
+        }
         sizes={
           size === "header"
             ? "(max-width: 640px) 130px, (max-width: 1024px) 160px, 200px"

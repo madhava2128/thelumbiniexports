@@ -11,6 +11,7 @@ import {
   StrongText,
 } from "@/components/ui";
 import { warangalManufacturersContent } from "@/content/landing-pages";
+import { siteConfig } from "@/content/site";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata("granite-manufacturers-warangal");
@@ -25,8 +26,13 @@ export default function GraniteManufacturersWarangalPage() {
     finishesHeading,
     finishesIntro,
     finishes,
+    formatsHeading,
+    formatsIntro,
+    formatsTable,
     solarHeading,
     solarParagraph,
+    faqsHeading,
+    faqs,
     solarImage,
     unitImage,
   } = warangalManufacturersContent;
@@ -77,10 +83,13 @@ export default function GraniteManufacturersWarangalPage() {
                     <StrongText text={para} />
                   </p>
                 ))}
+                <p>
+                  Processed granite slabs cut at our Elkathurthy plant go to builders and stone stockists {siteConfig.supplyArea}.
+                </p>
               </div>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link href="/infrastructure" className="link-inline">
-                  Explore Cutting Infrastructure
+                  our cutting and polishing unit
                 </Link>
                 <Link href="/collection" className="link-inline">
                   View Granite Varieties
@@ -141,7 +150,7 @@ export default function GraniteManufacturersWarangalPage() {
                     <Heading variant="product" as="h3" className="text-obsidian">
                       {finish.title}
                     </Heading>
-                    <p className="text-sm sm:text-base text-stone-grey-text leading-relaxed">
+                    <p className="text-base text-stone-grey-text leading-relaxed">
                       {finish.summary}
                     </p>
                   </div>
@@ -157,8 +166,53 @@ export default function GraniteManufacturersWarangalPage() {
         </Container>
       </Section>
 
+      {/* 3b. Processed Formats & Standard Thicknesses (Ivory) */}
+      <Section background="ivory" spacing="default" className="border-b border-stone/20">
+        <Container>
+          <div className="max-w-4xl space-y-6">
+            <div className="space-y-3">
+              <Eyebrow accent="gold" withLine>
+                Cutting Specifications
+              </Eyebrow>
+              <Heading variant="section" as="h2" className="text-obsidian">
+                {formatsHeading}
+              </Heading>
+              <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed">
+                {formatsIntro}
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-xs border border-stone/25 bg-ivory-surface shadow-xs">
+              <table className="w-full text-left border-collapse text-sm sm:text-base">
+                <caption className="px-4 py-3 text-left font-sans text-xs font-semibold uppercase tracking-wider text-stone-grey-text bg-ivory border-b border-stone/20">
+                  Granite formats and thicknesses cut at Elkathurthy
+                </caption>
+                <thead>
+                  <tr className="border-b border-stone/25 bg-obsidian text-ivory">
+                    <th scope="col" className="px-4 py-3 font-sans font-semibold">Format</th>
+                    <th scope="col" className="px-4 py-3 font-sans font-semibold">Sizes &amp; Thickness</th>
+                    <th scope="col" className="px-4 py-3 font-sans font-semibold">Typical Uses</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone/20 text-stone-grey-text">
+                  {formatsTable.map((row) => (
+                    <tr key={row.format}>
+                      <th scope="row" className="px-4 py-3.5 font-semibold text-obsidian whitespace-nowrap">
+                        {row.format}
+                      </th>
+                      <td className="px-4 py-3.5">{row.sizesAndThickness}</td>
+                      <td className="px-4 py-3.5">{row.typicalUses}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       {/* 4. Rooftop Solar & Factory Quote CTA (Ivory) */}
-      <Section background="ivory" spacing="spacious">
+      <Section background="ivory" spacing="spacious" className="border-b border-stone/20">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5">
@@ -195,6 +249,37 @@ export default function GraniteManufacturersWarangalPage() {
                   Read Company Profile
                 </Link>
               </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 5. Visible Frequently Asked Questions (Ivory; no FAQPage schema) */}
+      <Section background="ivory" spacing="default">
+        <Container>
+          <div className="max-w-4xl space-y-6">
+            <div className="space-y-2">
+              <Eyebrow accent="gold" withLine>
+                Processing Answers
+              </Eyebrow>
+              <Heading variant="section" as="h2" className="text-obsidian">
+                {faqsHeading}
+              </Heading>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {faqs.map((item) => (
+                <article
+                  key={item.question}
+                  className="p-6 rounded-xs border border-stone/20 bg-ivory-surface shadow-xs space-y-2"
+                >
+                  <h3 className="font-sans text-base font-semibold text-obsidian leading-snug">
+                    {item.question}
+                  </h3>
+                  <p className="text-base text-stone-grey-text leading-relaxed">
+                    {item.answer}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </Container>

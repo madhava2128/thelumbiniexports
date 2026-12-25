@@ -149,7 +149,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
                 placeholder="e.g. 1500"
                 aria-invalid={Boolean(quantityError)}
                 aria-describedby={quantityError ? "quantity-error" : undefined}
-                className="w-full rounded-xs border border-stone/30 bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                className="w-full min-h-[44px] rounded-xs border border-stone/30 bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
               />
             </div>
             <div className="col-span-5 sm:col-span-4">
@@ -158,7 +158,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
                 id="quote-unit"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
-                className="w-full rounded-xs border border-stone/30 bg-white px-3 py-2.5 text-xs sm:text-sm text-obsidian focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                className="w-full min-h-[44px] rounded-xs border border-stone/30 bg-white px-3 py-2.5 text-xs sm:text-sm text-obsidian focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
               >
                 {quantityUnits.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -226,7 +226,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
             <div className="mt-2.5">
               <label
                 htmlFor="quote-custom-size"
-                className="block text-[11px] font-sans font-medium text-stone-grey-text mb-1"
+                className="block text-xs font-sans font-medium text-stone-grey-text mb-1"
               >
                 Specify Custom Dimensions / Project Cut <span className="text-red-700">*</span>
               </label>
@@ -241,7 +241,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
                 placeholder="e.g. 600x600x30mm flamed tiles or staircase risers"
                 aria-invalid={Boolean(customSizeError)}
                 aria-describedby={customSizeError ? "custom-size-error" : undefined}
-                className="w-full rounded-xs border border-stone/30 bg-white px-3 py-2 text-sm text-obsidian placeholder:text-stone/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                className="w-full rounded-xs border border-stone/30 bg-white min-h-[44px] px-3 py-2 text-sm text-obsidian placeholder:text-stone/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
               />
               {customSizeError && (
                 <p id="custom-size-error" role="alert" className="mt-1 text-xs text-red-700 font-medium">
@@ -277,7 +277,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
           <div className="mt-2.5">
             <label
               htmlFor="quote-destination"
-              className="block text-[11px] font-sans font-medium text-stone-grey-text mb-1"
+              className="block text-xs font-sans font-medium text-stone-grey-text mb-1"
             >
               Destination Port or Delivery City
             </label>
@@ -287,7 +287,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
               placeholder="e.g. Port of Rotterdam, Hamburg, or Jebel Ali"
-              className="w-full rounded-xs border border-stone/30 bg-white px-3 py-2 text-sm text-obsidian placeholder:text-stone/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+              className="w-full rounded-xs border border-stone/30 bg-white min-h-[44px] px-3 py-2 text-sm text-obsidian placeholder:text-stone/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
             />
           </div>
         </div>
@@ -303,7 +303,7 @@ export function StoneQuotePanel({ stone }: StoneQuotePanelProps) {
             Request a Quote
           </Button>
 
-          <p className="mt-2.5 text-center text-[11px] text-stone-grey-text leading-tight">
+          <p className="mt-2.5 text-center text-xs text-stone-grey-text leading-tight">
             Direct pricing from The Lumbini Exports in Elkathurthy, Hanamkonda
           </p>
         </div>

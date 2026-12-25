@@ -89,6 +89,10 @@ export default function BlogIndexPage() {
             </div>
           ) : (
             <div className="space-y-10">
+              <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed max-w-3xl">
+                These articles cover natural granite colours from Tan Brown to Honey Blue alongside polished, Lapotra, and flamed finishes processed at our unit. You can compare gangsaw slabs, calibrated tiles, and cut-to-size stone formats across residential and exterior projects, or review how to prepare stone specifications before requesting a quotation.
+              </p>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 {posts.map((post, index) => (
                   <PostCard key={post.slug} post={post} priority={index === 0} />

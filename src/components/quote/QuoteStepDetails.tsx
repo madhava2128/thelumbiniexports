@@ -22,7 +22,7 @@ export function QuoteStepDetails({
   onValueChange,
 }: QuoteStepDetailsProps) {
   const inputBaseClass =
-    "w-full rounded-xs border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold transition-colors";
+    "w-full min-h-[44px] rounded-xs border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-stone-grey-text/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold transition-colors";
 
   return (
     <div className="space-y-6">

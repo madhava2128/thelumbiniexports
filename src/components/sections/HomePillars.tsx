@@ -1,5 +1,6 @@
 import { Container, Section, Heading, Eyebrow } from "@/components/ui";
 import { homeContent, type HomePillarItem } from "@/content/home";
+import { siteConfig } from "@/content/site";
 
 function PillarIcon({ iconName }: { iconName: HomePillarItem["iconName"] }) {
   const symbolId =
@@ -30,6 +31,9 @@ export function HomePillars() {
           <Heading variant="section" as="h2" className="text-obsidian">
             {pillars.heading}
           </Heading>
+          <p className="type-body text-stone-grey-text text-base leading-relaxed">
+            Natural granite cut and polished at our Elkathurthy plant is supplied {siteConfig.supplyArea}.
+          </p>
         </div>
 
         {/* 3 Value Pillar Cards */}
@@ -57,7 +61,7 @@ export function HomePillars() {
                 </Heading>
 
                 {/* Description */}
-                <p className="type-body text-stone-grey-text text-sm sm:text-base leading-relaxed">
+                <p className="type-body text-stone-grey-text text-base leading-relaxed">
                   {item.description}
                 </p>
               </div>

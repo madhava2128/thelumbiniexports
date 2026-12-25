@@ -33,9 +33,9 @@ export function Breadcrumbs({
       <JsonLd data={getBreadcrumbJsonLd(items)} />
       <nav
         aria-label="Breadcrumb"
-        className={cn("font-sans text-[13px] sm:text-sm leading-snug", className)}
+        className={cn("font-sans text-sm leading-snug", className)}
       >
-        <ol className="flex flex-wrap items-center gap-y-1.5">
+        <ol className="flex flex-wrap items-center gap-2">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
 

@@ -35,6 +35,7 @@ export function HomeHowWeWork() {
                   <SiteImage
                     imageKey={block.imageKey}
                     alt={imageSlots[block.imageKey].alt}
+                    sizes="(max-width: 768px) 100vw, 380px"
                     className="w-full aspect-[3/2] object-cover group-hover:scale-103 transition-transform duration-500"
                   />
                   {/* Step Number Tag */}
@@ -53,7 +54,7 @@ export function HomeHowWeWork() {
                     {block.title}
                   </Heading>
 
-                  <p className="type-body text-stone-grey-text text-sm leading-relaxed">
+                  <p className="type-body text-stone-grey-text text-base leading-relaxed">
                     {block.oneLiner}
                   </p>
                 </div>

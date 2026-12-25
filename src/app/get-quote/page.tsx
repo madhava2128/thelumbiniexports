@@ -4,6 +4,7 @@ import { QuoteForm, QuoteContactCard } from "@/components/quote";
 import { FaqSection } from "@/components/sections";
 import { quoteFaqs } from "@/content/faqs";
 import { quotePageContent } from "@/content/quote-options";
+import { siteConfig } from "@/content/site";
 import { type QuoteFormInput } from "@/lib/quote-schema";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -59,6 +60,9 @@ export default async function GetQuotePage({ searchParams }: GetQuotePageProps) 
             </Heading>
             <p className="type-body text-ivory/80 text-lg sm:text-xl font-normal leading-relaxed">
               <StrongText text={quotePageContent.headerIntro} />
+            </p>
+            <p className="type-body text-ivory/80 text-base sm:text-lg font-normal leading-relaxed">
+              We prepare factory quotations for granite orders supplied {siteConfig.supplyArea} from our Telangana unit.
             </p>
           </div>
         </Container>

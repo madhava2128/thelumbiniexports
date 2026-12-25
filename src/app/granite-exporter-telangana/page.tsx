@@ -26,11 +26,19 @@ export default function GraniteExporterTelanganaPage() {
     overviewParagraphs,
     unitAddressLabel,
     unitAddressFull,
+    packingHeading,
+    packingParagraph,
+    formatsLine,
     varietiesHeading,
     varietiesIntro,
+    quoteChecklistHeading,
+    quoteChecklistIntro,
+    quoteChecklistItems,
     enquiryHeading,
     enquiryIntro,
     enquirySteps,
+    faqsHeading,
+    faqs,
     contactHeading,
     imageKeys,
   } = telanganaExporterContent;
@@ -84,13 +92,25 @@ export default function GraniteExporterTelanganaPage() {
                     <StrongText text={para} />
                   </p>
                 ))}
+                <p>
+                  In addition to ocean container dispatch, slabs processed at our Hanamkonda plant reach contractors and dealers {siteConfig.supplyArea}.
+                </p>
+              </div>
+
+              <div className="rounded-xs border border-stone/20 bg-ivory-surface p-5 space-y-2">
+                <span className="text-xs font-sans font-semibold uppercase tracking-wider text-sage block">
+                  {packingHeading}
+                </span>
+                <p className="text-base text-obsidian leading-relaxed">
+                  {packingParagraph}
+                </p>
               </div>
 
               <div className="rounded-xs border border-stone/20 bg-ivory-surface p-5 space-y-1.5">
                 <span className="text-xs font-sans font-semibold uppercase tracking-wider text-sage block">
                   {unitAddressLabel}
                 </span>
-                <p className="text-sm sm:text-base text-obsidian leading-relaxed">
+                <p className="text-base text-obsidian leading-relaxed">
                   {unitAddressFull}
                 </p>
               </div>
@@ -151,6 +171,9 @@ export default function GraniteExporterTelanganaPage() {
             <p className="type-body text-stone-grey-text text-base sm:text-lg leading-relaxed">
               <StrongText text={varietiesIntro} />
             </p>
+            <p className="type-body text-stone-grey-text text-base leading-relaxed">
+              {formatsLine}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -158,13 +181,13 @@ export default function GraniteExporterTelanganaPage() {
               <Heading variant="product" as="h3" className="text-obsidian border-b border-stone/15 pb-2">
                 Granite Colours (5 Varieties)
               </Heading>
-              <ul className="space-y-2.5 text-sm sm:text-base">
+              <ul className="space-y-3 text-base">
                 {colourStones.map((stone) => (
-                  <li key={stone.slug} className="flex items-baseline justify-between gap-3">
+                  <li key={stone.slug} className="flex flex-wrap items-baseline justify-between gap-2">
                     <Link href={`/collection/${stone.slug}`} className="link-inline">
                       {stone.name} Granite Export Guide
                     </Link>
-                    <span className="text-xs text-stone-grey-text">
+                    <span className="text-base text-stone-grey-text">
                       {stone.specifications.availableForms}
                     </span>
                   </li>
@@ -176,13 +199,13 @@ export default function GraniteExporterTelanganaPage() {
               <Heading variant="product" as="h3" className="text-obsidian border-b border-stone/15 pb-2">
                 Granite Finishes (2 Options)
               </Heading>
-              <ul className="space-y-2.5 text-sm sm:text-base">
+              <ul className="space-y-3 text-base">
                 {finishStones.map((stone) => (
-                  <li key={stone.slug} className="flex items-baseline justify-between gap-3">
+                  <li key={stone.slug} className="flex flex-wrap items-baseline justify-between gap-2">
                     <Link href={`/collection/${stone.slug}`} className="link-inline">
                       {stone.name} Finish Specifications
                     </Link>
-                    <span className="text-xs text-stone-grey-text">
+                    <span className="text-base text-stone-grey-text">
                       {stone.specifications.surfaceFinish}
                     </span>
                   </li>
@@ -194,7 +217,7 @@ export default function GraniteExporterTelanganaPage() {
       </Section>
 
       {/* 4. Real Quote Form Steps & Verified Contacts (Ivory) */}
-      <Section background="ivory" spacing="spacious">
+      <Section background="ivory" spacing="spacious" className="border-b border-stone/20">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-7 space-y-6">
@@ -210,6 +233,27 @@ export default function GraniteExporterTelanganaPage() {
                 </p>
               </div>
 
+              <div className="rounded-xs border border-stone/20 bg-ivory-surface p-5 shadow-xs space-y-2.5">
+                <h3 className="font-sans text-base font-semibold text-obsidian">
+                  {quoteChecklistHeading}
+                </h3>
+                <p className="text-base text-stone-grey-text leading-relaxed">
+                  {quoteChecklistIntro}
+                </p>
+                <ul className="list-disc pl-5 space-y-1.5 text-base text-stone-grey-text">
+                  {quoteChecklistItems.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="text-base text-stone-grey-text pt-1">
+                  Read our walkthrough on{" "}
+                  <Link href="/blog/how-to-request-a-granite-quote" className="link-inline">
+                    how to request a granite quote
+                  </Link>{" "}
+                  before opening the form.
+                </p>
+              </div>
+
               <ol className="space-y-4">
                 {enquirySteps.map((step) => (
                   <li
@@ -222,7 +266,7 @@ export default function GraniteExporterTelanganaPage() {
                     <Heading variant="product" as="h3" className="text-obsidian">
                       {step.title}
                     </Heading>
-                    <p className="text-sm sm:text-base text-stone-grey-text leading-relaxed">
+                    <p className="text-base text-stone-grey-text leading-relaxed">
                       {step.detail}
                     </p>
                   </li>
@@ -240,7 +284,7 @@ export default function GraniteExporterTelanganaPage() {
               <Heading variant="product" as="h2" className="text-obsidian border-b border-stone/15 pb-3">
                 {contactHeading}
               </Heading>
-              <dl className="space-y-3 text-sm text-obsidian">
+              <dl className="space-y-3 text-base text-obsidian">
                 {siteConfig.contactPerson && (
                   <div>
                     <dt className="text-xs uppercase tracking-wider text-stone-grey-text">
@@ -282,12 +326,43 @@ export default function GraniteExporterTelanganaPage() {
                   <dt className="text-xs uppercase tracking-wider text-stone-grey-text">
                     Registered Office
                   </dt>
-                  <dd className="text-stone-grey-text">
+                  <dd className="text-stone-grey-text text-sm sm:text-base">
                     {siteConfig.addresses.registeredOffice.fullAddress}
                   </dd>
                 </div>
               </dl>
             </aside>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 5. Visible Frequently Asked Questions (Ivory; no FAQPage schema) */}
+      <Section background="ivory" spacing="default">
+        <Container>
+          <div className="max-w-4xl space-y-6">
+            <div className="space-y-2">
+              <Eyebrow accent="gold" withLine>
+                Export Questions
+              </Eyebrow>
+              <Heading variant="section" as="h2" className="text-obsidian">
+                {faqsHeading}
+              </Heading>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {faqs.map((item) => (
+                <article
+                  key={item.question}
+                  className="p-6 rounded-xs border border-stone/20 bg-ivory-surface shadow-xs space-y-2"
+                >
+                  <h3 className="font-sans text-base font-semibold text-obsidian leading-snug">
+                    {item.question}
+                  </h3>
+                  <p className="text-base text-stone-grey-text leading-relaxed">
+                    {item.answer}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </Container>
       </Section>

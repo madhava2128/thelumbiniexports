@@ -82,7 +82,7 @@ export function InfrastructureSubNav({ sections }: InfrastructureSubNavProps) {
     >
       <Container>
         <div className="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar py-2.5 sm:py-3 gap-2 sm:gap-3">
-          <span className="text-[11px] font-mono text-ivory/50 uppercase tracking-wider hidden md:inline-block mr-2 select-none">
+          <span className="text-xs font-mono text-ivory/80 uppercase tracking-wider hidden md:inline-block mr-2 select-none">
             Jump to:
           </span>
           {sections.map((section) => {

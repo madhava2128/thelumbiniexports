@@ -53,6 +53,7 @@ export function HomeAboutTeaser() {
               <SiteImage
                 imageKey={aboutTeaser.imageKey}
                 alt={imageSlots[aboutTeaser.imageKey].alt}
+                sizes="(max-width: 1024px) 100vw, 520px"
                 className="w-full aspect-[4/3] rounded-xs object-cover"
               />
               <figcaption className="sr-only">
